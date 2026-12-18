@@ -19,3 +19,38 @@ Sentence case stays for body copy, descriptions, helper text, and placeholders t
 Chord chart document content (the song title and songwriter line on the page) stays in sentence case.
 
 Do not rewrite Title Case labels into sentence case.
+
+## Adding a song
+
+The live library is in the browser. To add a chart that survives another browser, write a project song file.
+
+```bash
+pnpm song:import <file-or-url> --songbook family-singalong
+pnpm song:import <file-or-url> --songbook potluck --replace
+pnpm song:index
+```
+
+`--songbook` is a collection id: `family-singalong` or `potluck`. `--replace` overwrites `content/songs/<slug>.json`. It does not overwrite a song already stored in this browser.
+
+Song files are `content/songs/<slug>.json`:
+
+```json
+{
+  "id": "song-slug",
+  "title": "Song Title",
+  "artist": "Songwriter and/or Artist",
+  "collectionIds": ["family-singalong"],
+  "key": "C",
+  "timeSignature": "4/4",
+  "bpm": "96",
+  "sourceLabel": "Ultimate Guitar",
+  "sourceUrl": "https://example.com/chart",
+  "sections": [{ "label": "[Verse]", "lines": ["C        G", "Lyric line"] }]
+}
+```
+
+After writing or editing a song file by hand, run `pnpm song:index`. The app inserts a bundled song on load only when that id is not already in local storage.
+
+Accepted inputs: a `.pages` file, PDF, saved HTML page, or one `http`/`https` URL. On a Mac, a Pages file with no preview PDF is converted with `textutil`.
+
+If a URL returns no readable chart, or the site refuses the fetch, stop. Ask for a saved file or pasted chart text. Do not retry through a private API, a login, or a bot check. Pasted chart text can be written straight to the JSON shape above, then `pnpm song:index`.
