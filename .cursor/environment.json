@@ -1,0 +1,10 @@
+{
+  "install": "[ ! -d '/agent/repos/song-library' ] || cd '/agent/repos/song-library' || exit $?\npnpm install --frozen-lockfile",
+  "start": "[ ! -d '/agent/repos/song-library' ] || cd '/agent/repos/song-library' || exit $?\nexec pnpm dev --hostname 0.0.0.0 --port 3000",
+  "ports": [
+    {
+      "name": "songbook",
+      "port": 3000
+    }
+  ]
+}
