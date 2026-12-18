@@ -1,0 +1,111 @@
+export const PAGE_WIDTH = 612
+export const PAGE_HEIGHT = 792
+export const MARGIN_LEFT = 90
+export const MARGIN_RIGHT = 36
+export const CONTENT_RIGHT = PAGE_WIDTH - MARGIN_RIGHT
+export const TITLE_SIZE = 24
+export const ARTIST_SIZE = 12
+export const BODY_SIZE = 10
+export const LABEL_SIZE = 8
+export const FOOTER_SIZE = 8
+export const LINE_HEIGHT = 12
+export const TITLE_BASELINE = 696.6762
+export const ARTIST_BASELINE = 675.8381
+export const FIRST_LINE_BASELINE = 649.45
+export const CONTINUATION_BASELINE = 720
+export const CONTENT_BOTTOM = 72
+export const FOOTER_BASELINE = 45.15996
+export const FOOTER_LEFT = 90
+export const SECTION_LABEL_RIGHT = 68
+export const SECTION_LABEL_BASELINE_OFFSET = 2.51
+export const PAPER_MONO_ADVANCE = 0.606
+
+export type LaidOutLine = {
+  text: string
+  baseline: number
+  sectionLabel: string | null
+}
+
+export type LaidOutPage = {
+  pageIndex: number
+  showHeader: boolean
+  lines: LaidOutLine[]
+}
+
+export type ChartSectionInput = {
+  label: string
+  lines: string[]
+}
+
+export function paperMonoWidth(text: string, size: number): number {
+  return text.length * PAPER_MONO_ADVANCE * size
+}
+
+export function paginateChart(sections: ChartSectionInput[]): LaidOutPage[] {
+  const pages: LaidOutPage[] = []
+  let pageIndex = 0
+  let baseline = FIRST_LINE_BASELINE
+  let current: LaidOutLine[] = []
+
+  const flush = () => {
+    pages.push({
+      pageIndex,
+      showHeader: pageIndex === 0,
+      lines: current,
+    })
+    pageIndex += 1
+    current = []
+    baseline = CONTINUATION_BASELINE
+  }
+
+  const ensureRoom = () => {
+    if (baseline < CONTENT_BOTTOM) {
+      flush()
+    }
+  }
+
+  sections.forEach((section, sectionIndex) => {
+    const lines = section.lines.length > 0 ? section.lines : [""]
+    lines.forEach((line, lineIndex) => {
+      ensureRoom()
+      current.push({
+        text: line,
+        baseline,
+        sectionLabel: lineIndex === 0 ? section.label : null,
+      })
+      baseline -= LINE_HEIGHT
+    })
+
+    if (sectionIndex < sections.length - 1) {
+      ensureRoom()
+      current.push({
+        text: "",
+        baseline,
+        sectionLabel: null,
+      })
+      baseline -= LINE_HEIGHT
+    }
+  })
+
+  if (current.length > 0 || pages.length === 0) {
+    pages.push({
+      pageIndex,
+      showHeader: pageIndex === 0,
+      lines: current,
+    })
+  }
+
+  return pages
+}
+
+export function footerLeftText(
+  timeSignature: string,
+  bpm: string,
+  key: string,
+): string {
+  return `Time Signature: ${timeSignature}   BPM: ${bpm}   Key: ${key}`
+}
+
+export function footerSourceText(sourceLabel: string): string {
+  return `Sources: ${sourceLabel || "#"}`
+}

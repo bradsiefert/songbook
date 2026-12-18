@@ -1,0 +1,34 @@
+export type ChartSection = {
+  id: string
+  label: string
+  lines: string[]
+}
+
+export type Song = {
+  id: string
+  title: string
+  artist: string
+  collectionId: string
+  key: string
+  originalKey: string
+  timeSignature: string
+  bpm: string
+  sourceLabel: string
+  sourceUrl: string
+  sections: ChartSection[]
+  originalSections: ChartSection[]
+  transposeOffset: number
+}
+
+export type Collection = {
+  id: string
+  name: string
+}
+
+export type LibraryState = {
+  collections: Collection[]
+  songs: Song[]
+  selectedSongId: string | null
+}
+
+export type AccidentalPreference = "auto" | "sharp" | "flat"

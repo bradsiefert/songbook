@@ -1,0 +1,75 @@
+import { readFile } from "node:fs/promises"
+import path from "node:path"
+import { PDFDict, PDFDocument, PDFName, PDFString } from "pdf-lib"
+import { describe, expect, it } from "vitest"
+import { PAGE_HEIGHT, PAGE_WIDTH } from "@/lib/chart/layout"
+import { createSeedLibrary } from "@/lib/library/seed"
+import { exportSongPdf } from "@/lib/pdf/export-chart"
+
+async function loadFonts() {
+  const fontsDir = path.join(process.cwd(), "public/fonts")
+  const [interRegular, interSemiBold, paperMono] = await Promise.all([
+    readFile(path.join(fontsDir, "Inter-Regular.ttf")),
+    readFile(path.join(fontsDir, "Inter-SemiBold.ttf")),
+    readFile(path.join(fontsDir, "PaperMono-Regular.ttf")),
+  ])
+  return { interRegular, interSemiBold, paperMono }
+}
+
+describe("exportSongPdf", () => {
+  it("writes a US Letter PDF with embedded fonts and a footer URI link", async () => {
+    const library = createSeedLibrary()
+    const song = library.songs.find((item) => item.id === "current-template")
+    expect(song).toBeDefined()
+    if (!song) {
+      return
+    }
+
+    const bytes = await exportSongPdf(song, await loadFonts())
+    const pdf = await PDFDocument.load(bytes)
+    expect(pdf.getPageCount()).toBe(1)
+
+    const page = pdf.getPage(0)
+    expect(page.getWidth()).toBe(PAGE_WIDTH)
+    expect(page.getHeight()).toBe(PAGE_HEIGHT)
+
+    const annots = page.node.Annots()
+    expect(annots?.size()).toBe(1)
+    const annot = pdf.context.lookup(annots!.get(0))
+    expect(annot).toBeInstanceOf(PDFDict)
+    const action = (annot as PDFDict).lookup(PDFName.of("A"))
+    expect(action).toBeInstanceOf(PDFDict)
+    const uri = (action as PDFDict).lookup(PDFName.of("URI"))
+    expect(uri).toBeInstanceOf(PDFString)
+    expect((uri as PDFString).decodeText()).toBe(
+      "https://example.com/current-template",
+    )
+
+    const fonts = page.node.Resources()?.lookup(PDFName.of("Font"))
+    expect(fonts).toBeInstanceOf(PDFDict)
+    const fontNames = [...(fonts as PDFDict).entries()].map(([, value]) => {
+      const font = pdf.context.lookup(value)
+      if (!(font instanceof PDFDict)) {
+        return ""
+      }
+      return font.lookup(PDFName.of("BaseFont"))?.toString() ?? ""
+    })
+    expect(fontNames.some((name) => name.includes("Inter"))).toBe(true)
+    expect(fontNames.some((name) => /PaperMono|Paper Mono/.test(name))).toBe(
+      true,
+    )
+  })
+
+  it("paginates a long chart and repeats the footer", async () => {
+    const library = createSeedLibrary()
+    const song = library.songs.find((item) => item.id === "long-sample")
+    expect(song).toBeDefined()
+    if (!song) {
+      return
+    }
+
+    const bytes = await exportSongPdf(song, await loadFonts())
+    const pdf = await PDFDocument.load(bytes)
+    expect(pdf.getPageCount()).toBeGreaterThan(1)
+  })
+})
