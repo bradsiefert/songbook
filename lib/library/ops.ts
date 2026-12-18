@@ -2,27 +2,32 @@ import {
   spellingForPreference,
   transposeKeyName,
   type AccidentalPreference,
-} from "@/lib/chords/keys"
-import { keySemitoneDelta, transposeLines } from "@/lib/chords/transpose"
-import { createId } from "@/lib/library/ids"
-import type { ChartSection, Collection, LibraryState, Song } from "@/lib/library/types"
+} from "@/lib/chords/keys";
+import { keySemitoneDelta, transposeLines } from "@/lib/chords/transpose";
+import { createId } from "@/lib/library/ids";
+import type {
+  ChartSection,
+  Collection,
+  LibraryState,
+  Song,
+} from "@/lib/library/types";
 
 function cloneSections(sections: ChartSection[]): ChartSection[] {
   return sections.map((section) => ({
     ...section,
     lines: [...section.lines],
-  }))
+  }));
 }
 
 export function displayedSections(song: Song): ChartSection[] {
   if (song.transposeOffset === 0) {
-    return cloneSections(song.originalSections)
+    return cloneSections(song.originalSections);
   }
-  const spelling = spellingForPreference("auto", song.key)
+  const spelling = spellingForPreference("auto", song.key);
   return song.originalSections.map((section) => ({
     ...section,
     lines: transposeLines(section.lines, song.transposeOffset, spelling),
-  }))
+  }));
 }
 
 export function applyTranspose(
@@ -30,8 +35,12 @@ export function applyTranspose(
   semitonesFromOriginal: number,
   preference: AccidentalPreference,
 ): Song {
-  const nextKey = transposeKeyName(song.originalKey, semitonesFromOriginal, preference)
-  const spelling = spellingForPreference(preference, nextKey)
+  const nextKey = transposeKeyName(
+    song.originalKey,
+    semitonesFromOriginal,
+    preference,
+  );
+  const spelling = spellingForPreference(preference, nextKey);
   return {
     ...song,
     key: nextKey,
@@ -40,11 +49,11 @@ export function applyTranspose(
       ...section,
       lines: transposeLines(section.lines, semitonesFromOriginal, spelling),
     })),
-  }
+  };
 }
 
 export function resetTranspose(song: Song): Song {
-  return applyTranspose(song, 0, "auto")
+  return applyTranspose(song, 0, "auto");
 }
 
 export function transposeByStep(
@@ -52,7 +61,7 @@ export function transposeByStep(
   step: number,
   preference: AccidentalPreference,
 ): Song {
-  return applyTranspose(song, song.transposeOffset + step, preference)
+  return applyTranspose(song, song.transposeOffset + step, preference);
 }
 
 export function transposeToKey(
@@ -60,31 +69,34 @@ export function transposeToKey(
   targetKey: string,
   preference: AccidentalPreference,
 ): Song {
-  const delta = keySemitoneDelta(song.originalKey, targetKey)
+  const delta = keySemitoneDelta(song.originalKey, targetKey);
   if (delta === null) {
-    return song
+    return song;
   }
-  const next = applyTranspose(song, delta, preference)
+  const next = applyTranspose(song, delta, preference);
   return {
     ...next,
     key: transposeKeyName(targetKey, 0, preference),
-  }
+  };
 }
 
-export function respellSong(song: Song, preference: AccidentalPreference): Song {
-  return applyTranspose(song, song.transposeOffset, preference)
+export function respellSong(
+  song: Song,
+  preference: AccidentalPreference,
+): Song {
+  return applyTranspose(song, song.transposeOffset, preference);
 }
 
 export function commitSongEdits(song: Song, next: Song): Song {
-  const inverse = -song.transposeOffset
-  const spelling = spellingForPreference("auto", song.originalKey)
+  const inverse = -song.transposeOffset;
+  const spelling = spellingForPreference("auto", song.originalKey);
   const originalSections = next.sections.map((section) => ({
     ...section,
     lines:
       inverse === 0
         ? [...section.lines]
         : transposeLines(section.lines, inverse, spelling),
-  }))
+  }));
 
   return {
     ...next,
@@ -92,7 +104,7 @@ export function commitSongEdits(song: Song, next: Song): Song {
     originalSections,
     transposeOffset: next.key === song.key ? song.transposeOffset : 0,
     sections: cloneSections(next.sections),
-  }
+  };
 }
 
 export function createEmptySong(collectionIds: string[] = []): Song {
@@ -102,7 +114,7 @@ export function createEmptySong(collectionIds: string[] = []): Song {
       label: "[Verse]",
       lines: ["C", "New lyric line"],
     },
-  ]
+  ];
   return {
     id: createId("song"),
     title: "Untitled Song",
@@ -117,19 +129,34 @@ export function createEmptySong(collectionIds: string[] = []): Song {
     sections,
     originalSections: cloneSections(sections),
     transposeOffset: 0,
-  }
+  };
 }
 
 export function createCollection(name: string): Collection {
   return {
     id: createId("folder"),
     name,
-  }
+  };
 }
 
 export function replaceSong(library: LibraryState, song: Song): LibraryState {
   return {
     ...library,
     songs: library.songs.map((item) => (item.id === song.id ? song : item)),
-  }
+  };
+}
+
+export function removeSong(
+  library: LibraryState,
+  songId: string,
+): LibraryState {
+  const songs = library.songs.filter((song) => song.id !== songId);
+  return {
+    ...library,
+    songs,
+    selectedSongId:
+      library.selectedSongId === songId
+        ? (songs[0]?.id ?? null)
+        : library.selectedSongId,
+  };
 }
