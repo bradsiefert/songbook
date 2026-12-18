@@ -1,47 +1,54 @@
-import { createSeedLibrary } from "@/lib/library/seed"
-import {
-  loadLibrary,
-  saveLibrary,
-} from "@/lib/library/storage"
-import type { LibraryState } from "@/lib/library/types"
+import { BUNDLED_SONGS } from "@/content/songs";
+import { mergeBundledSongs } from "@/lib/library/bundled";
+import { createSeedLibrary } from "@/lib/library/seed";
+import { loadLibrary, saveLibrary } from "@/lib/library/storage";
+import type { LibraryState } from "@/lib/library/types";
 
-const serverSnapshot: LibraryState = createSeedLibrary()
-let current: LibraryState = serverSnapshot
-let loaded = false
-const listeners = new Set<() => void>()
+function withBundledSongs(library: LibraryState): LibraryState {
+  return mergeBundledSongs(library, BUNDLED_SONGS);
+}
+
+const serverSnapshot: LibraryState = withBundledSongs(createSeedLibrary());
+let current: LibraryState = serverSnapshot;
+let loaded = false;
+const listeners = new Set<() => void>();
 
 function emit(): void {
   for (const listener of listeners) {
-    listener()
+    listener();
   }
 }
 
 export function subscribeLibrary(listener: () => void): () => void {
-  listeners.add(listener)
+  listeners.add(listener);
   return () => {
-    listeners.delete(listener)
-  }
+    listeners.delete(listener);
+  };
 }
 
 export function getLibrarySnapshot(): LibraryState {
   if (!loaded && typeof window !== "undefined") {
-    current = loadLibrary()
-    loaded = true
+    const loadedLibrary = loadLibrary();
+    current = withBundledSongs(loadedLibrary);
+    if (current !== loadedLibrary) {
+      saveLibrary(current);
+    }
+    loaded = true;
   }
-  return current
+  return current;
 }
 
 export function getLibraryServerSnapshot(): LibraryState {
-  return serverSnapshot
+  return serverSnapshot;
 }
 
 export function setLibraryState(
   next: LibraryState | ((current: LibraryState) => LibraryState),
 ): void {
-  current = typeof next === "function" ? next(getLibrarySnapshot()) : next
-  loaded = true
+  current = typeof next === "function" ? next(getLibrarySnapshot()) : next;
+  loaded = true;
   if (typeof window !== "undefined") {
-    saveLibrary(current)
+    saveLibrary(current);
   }
-  emit()
+  emit();
 }

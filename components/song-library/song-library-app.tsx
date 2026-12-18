@@ -1,9 +1,10 @@
-"use client"
+"use client";
 
-import { useMemo, useRef, useState, useSyncExternalStore } from "react"
-import { ChartDocument } from "@/components/song-library/chart-document"
-import { ChartToolbar } from "@/components/song-library/chart-toolbar"
-import { LibrarySidebar } from "@/components/song-library/library-sidebar"
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { ChartDocument } from "@/components/song-library/chart-document";
+import { ChartToolbar } from "@/components/song-library/chart-toolbar";
+import { ImportChartDialog } from "@/components/song-library/import-chart-dialog";
+import { LibrarySidebar } from "@/components/song-library/library-sidebar";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -12,8 +13,8 @@ import {
   AlertDialogHeader,
   AlertDialogPopup,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
-import { Button } from "@/components/ui/button"
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogDescription,
@@ -22,92 +23,101 @@ import {
   DialogPanel,
   DialogPopup,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { Field, FieldLabel } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import { createId } from "@/lib/library/ids"
+} from "@/components/ui/dialog";
+import { Field, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { BUNDLED_SONGS } from "@/content/songs";
+import { mergeBundledSongs } from "@/lib/library/bundled";
+import { createId } from "@/lib/library/ids";
 import {
   commitSongEdits,
   createCollection,
   createEmptySong,
+  removeSong,
   replaceSong,
   resetTranspose,
   transposeByStep,
   transposeToKey,
-} from "@/lib/library/ops"
-import { createSeedLibrary } from "@/lib/library/seed"
+} from "@/lib/library/ops";
+import { createSeedLibrary } from "@/lib/library/seed";
 import {
   getLibraryServerSnapshot,
   getLibrarySnapshot,
   setLibraryState,
   subscribeLibrary,
-} from "@/lib/library/store"
-import { exportLibraryJson, importLibraryJson } from "@/lib/library/storage"
-import type { Song } from "@/lib/library/types"
+} from "@/lib/library/store";
+import { exportLibraryJson, importLibraryJson } from "@/lib/library/storage";
+import type { Song } from "@/lib/library/types";
 import {
   downloadPdf,
   exportSongPdf,
   loadBrowserChartFonts,
-} from "@/lib/pdf/export-chart"
+} from "@/lib/pdf/export-chart";
 
 export function SongLibraryApp() {
   const library = useSyncExternalStore(
     subscribeLibrary,
     getLibrarySnapshot,
     getLibraryServerSnapshot,
-  )
-  const [query, setQuery] = useState("")
-  const [editing, setEditing] = useState(false)
-  const [activeCollectionId, setActiveCollectionId] = useState<string | null>(null)
-  const [zoom, setZoom] = useState(1)
-  const [exporting, setExporting] = useState(false)
-  const [folderOpen, setFolderOpen] = useState(false)
-  const [folderName, setFolderName] = useState("")
-  const [resetOpen, setResetOpen] = useState(false)
-  const importRef = useRef<HTMLInputElement>(null)
+  );
+  const [query, setQuery] = useState("");
+  const [editing, setEditing] = useState(false);
+  const [activeCollectionId, setActiveCollectionId] = useState<string | null>(
+    null,
+  );
+  const [zoom, setZoom] = useState(1);
+  const [exporting, setExporting] = useState(false);
+  const [folderOpen, setFolderOpen] = useState(false);
+  const [folderName, setFolderName] = useState("");
+  const [resetOpen, setResetOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  const [songToDelete, setSongToDelete] = useState<Song | null>(null);
+  const importRef = useRef<HTMLInputElement>(null);
 
   const selectedSong = useMemo(
-    () => library.songs.find((song) => song.id === library.selectedSongId) ?? null,
+    () =>
+      library.songs.find((song) => song.id === library.selectedSongId) ?? null,
     [library],
-  )
+  );
 
   const updateSong = (song: Song) => {
-    setLibraryState((current) => replaceSong(current, song))
-  }
+    setLibraryState((current) => replaceSong(current, song));
+  };
 
   const handleEditChange = (song: Song) => {
     if (!selectedSong) {
-      return
+      return;
     }
-    updateSong(commitSongEdits(selectedSong, song))
-  }
+    updateSong(commitSongEdits(selectedSong, song));
+  };
 
   const handleExportPdf = async () => {
     if (!selectedSong) {
-      return
+      return;
     }
-    setExporting(true)
+    setExporting(true);
     try {
-      const fonts = await loadBrowserChartFonts()
-      const bytes = await exportSongPdf(selectedSong, fonts)
-      const safeName = selectedSong.title.replace(/[^\w.-]+/g, "-") || "chord-chart"
-      downloadPdf(bytes, `${safeName}.pdf`)
+      const fonts = await loadBrowserChartFonts();
+      const bytes = await exportSongPdf(selectedSong, fonts);
+      const safeName =
+        selectedSong.title.replace(/[^\w.-]+/g, "-") || "chord-chart";
+      downloadPdf(bytes, `${safeName}.pdf`);
     } finally {
-      setExporting(false)
+      setExporting(false);
     }
-  }
+  };
 
   const handleExportJson = () => {
     const blob = new Blob([exportLibraryJson(library)], {
       type: "application/json",
-    })
-    const url = URL.createObjectURL(blob)
-    const anchor = document.createElement("a")
-    anchor.href = url
-    anchor.download = "songbook.json"
-    anchor.click()
-    URL.revokeObjectURL(url)
-  }
+    });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "songbook.json";
+    anchor.click();
+    URL.revokeObjectURL(url);
+  };
 
   return (
     <div className="flex h-svh overflow-hidden bg-background">
@@ -119,26 +129,42 @@ export function SongLibraryApp() {
         query={query}
         onQueryChange={setQuery}
         onSelectSong={(songId, collectionId) => {
-          setActiveCollectionId(collectionId)
-          setLibraryState((current) => ({ ...current, selectedSongId: songId }))
-          setEditing(false)
+          setActiveCollectionId(collectionId);
+          setLibraryState((current) => ({
+            ...current,
+            selectedSongId: songId,
+          }));
+          setEditing(false);
         }}
         onSelectAllSongs={() => setActiveCollectionId(null)}
         onSelectCollection={setActiveCollectionId}
         onNewSong={() => {
           const song = createEmptySong(
             activeCollectionId ? [activeCollectionId] : [],
-          )
+          );
           setLibraryState((current) => ({
             ...current,
             songs: [...current.songs, song],
             selectedSongId: song.id,
-          }))
-          setEditing(true)
+          }));
+          setEditing(true);
         }}
         onNewSongbook={() => {
-          setFolderName("")
-          setFolderOpen(true)
+          setFolderName("");
+          setFolderOpen(true);
+        }}
+        onEditSong={(songId, collectionId) => {
+          setActiveCollectionId(collectionId);
+          setLibraryState((current) => ({
+            ...current,
+            selectedSongId: songId,
+          }));
+          setEditing(true);
+        }}
+        onDeleteSong={(songId) => {
+          setSongToDelete(
+            library.songs.find((song) => song.id === songId) ?? null,
+          );
         }}
       />
 
@@ -153,7 +179,7 @@ export function SongLibraryApp() {
           onToggleEdit={() => setEditing((value) => !value)}
           onAddSection={() => {
             if (!selectedSong) {
-              return
+              return;
             }
             handleEditChange({
               ...selectedSong,
@@ -165,41 +191,42 @@ export function SongLibraryApp() {
                   lines: [""],
                 },
               ],
-            })
+            });
           }}
           onToggleSongbook={(collectionId, included) => {
             if (!selectedSong) {
-              return
+              return;
             }
             const collectionIds = included
               ? [...new Set([...selectedSong.collectionIds, collectionId])]
-              : selectedSong.collectionIds.filter((id) => id !== collectionId)
-            updateSong({ ...selectedSong, collectionIds })
+              : selectedSong.collectionIds.filter((id) => id !== collectionId);
+            updateSong({ ...selectedSong, collectionIds });
           }}
           onTransposeStep={(step) => {
             if (!selectedSong) {
-              return
+              return;
             }
-            updateSong(transposeByStep(selectedSong, step, "auto"))
+            updateSong(transposeByStep(selectedSong, step, "auto"));
           }}
           onTransposeToKey={(key) => {
             if (!selectedSong) {
-              return
+              return;
             }
-            updateSong(transposeToKey(selectedSong, key, "auto"))
+            updateSong(transposeToKey(selectedSong, key, "auto"));
           }}
           onResetKey={() => {
             if (!selectedSong) {
-              return
+              return;
             }
-            updateSong(resetTranspose(selectedSong))
+            updateSong(resetTranspose(selectedSong));
           }}
           onZoomChange={setZoom}
           onExportPdf={() => {
-            void handleExportPdf()
+            void handleExportPdf();
           }}
           onExportJson={handleExportJson}
           onResetLibrary={() => setResetOpen(true)}
+          onImportChart={() => setImportOpen(true)}
         />
         <input
           ref={importRef}
@@ -207,21 +234,21 @@ export function SongLibraryApp() {
           accept="application/json"
           className="hidden"
           onChange={async (event) => {
-            const file = event.target.files?.[0]
+            const file = event.target.files?.[0];
             if (!file) {
-              return
+              return;
             }
             try {
-              const imported = importLibraryJson(await file.text())
-              setLibraryState(imported)
+              const imported = importLibraryJson(await file.text());
+              setLibraryState(mergeBundledSongs(imported, BUNDLED_SONGS));
             } catch (error) {
               window.alert(
                 error instanceof Error
                   ? error.message
                   : "Could not import that library file.",
-              )
+              );
             }
-            event.target.value = ""
+            event.target.value = "";
           }}
         />
 
@@ -229,6 +256,11 @@ export function SongLibraryApp() {
           <div className="min-h-0 flex-1 overflow-auto bg-muted/40">
             <ChartDocument
               song={selectedSong}
+              collectionNames={library.collections
+                .filter((collection) =>
+                  selectedSong.collectionIds.includes(collection.id),
+                )
+                .map((collection) => collection.name)}
               zoom={zoom}
               editing={editing}
               onChange={handleEditChange}
@@ -240,6 +272,28 @@ export function SongLibraryApp() {
           </div>
         )}
       </main>
+
+      <ImportChartDialog
+        open={importOpen}
+        songs={library.songs}
+        collectionIds={activeCollectionId ? [activeCollectionId] : []}
+        onOpenChange={setImportOpen}
+        onAdd={(song) => {
+          setLibraryState((current) => ({
+            ...current,
+            songs: [...current.songs, song],
+            selectedSongId: song.id,
+          }));
+          setEditing(false);
+        }}
+        onReplace={(song) => {
+          setLibraryState((current) => ({
+            ...replaceSong(current, song),
+            selectedSongId: song.id,
+          }));
+          setEditing(false);
+        }}
+      />
 
       <Dialog open={folderOpen} onOpenChange={setFolderOpen}>
         <DialogPopup>
@@ -265,17 +319,17 @@ export function SongLibraryApp() {
             </Button>
             <Button
               onClick={() => {
-                const name = folderName.trim()
+                const name = folderName.trim();
                 if (!name) {
-                  return
+                  return;
                 }
-                const collection = createCollection(name)
+                const collection = createCollection(name);
                 setLibraryState((current) => ({
                   ...current,
                   collections: [...current.collections, collection],
-                }))
-                setActiveCollectionId(collection.id)
-                setFolderOpen(false)
+                }));
+                setActiveCollectionId(collection.id);
+                setFolderOpen(false);
               }}
             >
               Create Songbook
@@ -283,6 +337,47 @@ export function SongLibraryApp() {
           </DialogFooter>
         </DialogPopup>
       </Dialog>
+
+      <AlertDialog
+        open={songToDelete !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSongToDelete(null);
+          }
+        }}
+      >
+        <AlertDialogPopup>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Song</AlertDialogTitle>
+            <AlertDialogDescription>
+              {songToDelete
+                ? `“${songToDelete.title}” will be removed from your library.`
+                : "This song will be removed from your library."}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogClose render={<Button variant="outline" />}>
+              Cancel
+            </AlertDialogClose>
+            <Button
+              variant="destructive"
+              onClick={() => {
+                if (!songToDelete) {
+                  return;
+                }
+                const deletedId = songToDelete.id;
+                setLibraryState((current) => removeSong(current, deletedId));
+                if (library.selectedSongId === deletedId) {
+                  setEditing(false);
+                }
+                setSongToDelete(null);
+              }}
+            >
+              Delete
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogPopup>
+      </AlertDialog>
 
       <AlertDialog open={resetOpen} onOpenChange={setResetOpen}>
         <AlertDialogPopup>
@@ -299,10 +394,12 @@ export function SongLibraryApp() {
             <Button
               variant="destructive"
               onClick={() => {
-                setLibraryState(createSeedLibrary())
-                setResetOpen(false)
-                setEditing(false)
-                setActiveCollectionId(null)
+                setLibraryState(
+                  mergeBundledSongs(createSeedLibrary(), BUNDLED_SONGS),
+                );
+                setResetOpen(false);
+                setEditing(false);
+                setActiveCollectionId(null);
               }}
             >
               Reset to Defaults
@@ -311,5 +408,5 @@ export function SongLibraryApp() {
         </AlertDialogPopup>
       </AlertDialog>
     </div>
-  )
+  );
 }

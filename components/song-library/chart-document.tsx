@@ -1,60 +1,66 @@
-"use client"
+"use client";
 
-import type { KeyboardEvent } from "react"
-import { chartMetaLeftText, chartSourceText } from "@/lib/chart/layout"
-import type { ChartSection, Song } from "@/lib/library/types"
-import { safeHttpUrl } from "@/lib/pdf/safe-url"
+import type { KeyboardEvent } from "react";
+import { chartMetaLeftText, chartSourceText } from "@/lib/chart/layout";
+import type { ChartSection, Song } from "@/lib/library/types";
+import { safeHttpUrl } from "@/lib/pdf/safe-url";
 
 function lineSelector(sectionId: string, lineIndex: number): string {
-  return `[data-chart-line="${sectionId}-${lineIndex}"]`
+  return `[data-chart-line="${sectionId}-${lineIndex}"]`;
 }
 
 function focusLine(sectionId: string, lineIndex: number): void {
   requestAnimationFrame(() => {
     const field = document.querySelector<HTMLInputElement>(
       lineSelector(sectionId, lineIndex),
-    )
-    field?.focus()
-    const length = field?.value.length ?? 0
-    field?.setSelectionRange(length, length)
-  })
+    );
+    field?.focus();
+    const length = field?.value.length ?? 0;
+    field?.setSelectionRange(length, length);
+  });
 }
 
 export function ChartDocument({
   song,
+  collectionNames = [],
   zoom,
   editing = false,
   onChange,
 }: {
-  song: Song
-  zoom: number
-  editing?: boolean
-  onChange?: (song: Song) => void
+  song: Song;
+  collectionNames?: string[];
+  zoom: number;
+  editing?: boolean;
+  onChange?: (song: Song) => void;
 }) {
-  const sourceHref = safeHttpUrl(song.sourceUrl)
-  const sourceText = chartSourceText(song.sourceLabel)
+  const sourceHref = safeHttpUrl(song.sourceUrl);
+  const sourceText = chartSourceText(song.sourceLabel);
+  const fileNote = [song.title, song.artist, ...collectionNames]
+    .map((part) => part.trim())
+    .filter((part) => part.length > 0)
+    .join(" · ");
 
   const update = (patch: Partial<Song>) => {
-    onChange?.({ ...song, ...patch })
-  }
+    onChange?.({ ...song, ...patch });
+  };
 
   const updateSection = (sectionId: string, patch: Partial<ChartSection>) => {
     update({
       sections: song.sections.map((section) =>
         section.id === sectionId ? { ...section, ...patch } : section,
       ),
-    })
-  }
+    });
+  };
 
   const updateLine = (sectionId: string, lineIndex: number, text: string) => {
-    const section = song.sections.find((item) => item.id === sectionId)
+    const section = song.sections.find((item) => item.id === sectionId);
     if (!section) {
-      return
+      return;
     }
-    const lines = [...section.lines]
-    lines[lineIndex] = text
-    updateSection(sectionId, { lines })
-  }
+    const lines = [...section.lines];
+    lines[lineIndex] = text;
+    updateSection(sectionId, { lines });
+  };
 
   const insertLine = (
     sectionId: string,
@@ -62,31 +68,31 @@ export function ChartDocument({
     value: string,
     caret: number,
   ) => {
-    const section = song.sections.find((item) => item.id === sectionId)
+    const section = song.sections.find((item) => item.id === sectionId);
     if (!section) {
-      return
+      return;
     }
-    const before = value.slice(0, caret)
-    const after = value.slice(caret)
-    const lines = [...section.lines]
-    lines[lineIndex] = before
-    lines.splice(lineIndex + 1, 0, after)
-    updateSection(sectionId, { lines })
-    focusLine(sectionId, lineIndex + 1)
-  }
+    const before = value.slice(0, caret);
+    const after = value.slice(caret);
+    const lines = [...section.lines];
+    lines[lineIndex] = before;
+    lines.splice(lineIndex + 1, 0, after);
+    updateSection(sectionId, { lines });
+    focusLine(sectionId, lineIndex + 1);
+  };
 
   const removeLine = (sectionId: string, lineIndex: number) => {
-    const section = song.sections.find((item) => item.id === sectionId)
+    const section = song.sections.find((item) => item.id === sectionId);
     if (!section) {
-      return
+      return;
     }
     if (section.lines.length <= 1) {
-      return
+      return;
     }
-    const lines = section.lines.filter((_, index) => index !== lineIndex)
-    updateSection(sectionId, { lines })
-    focusLine(sectionId, Math.max(0, lineIndex - 1))
-  }
+    const lines = section.lines.filter((_, index) => index !== lineIndex);
+    updateSection(sectionId, { lines });
+    focusLine(sectionId, Math.max(0, lineIndex - 1));
+  };
 
   const handleLineKeyDown = (
     event: KeyboardEvent<HTMLInputElement>,
@@ -94,14 +100,14 @@ export function ChartDocument({
     lineIndex: number,
   ) => {
     if (event.key === "Enter") {
-      event.preventDefault()
+      event.preventDefault();
       insertLine(
         sectionId,
         lineIndex,
         event.currentTarget.value,
         event.currentTarget.selectionStart ?? event.currentTarget.value.length,
-      )
-      return
+      );
+      return;
     }
 
     if (
@@ -109,40 +115,16 @@ export function ChartDocument({
       event.currentTarget.value === "" &&
       (event.currentTarget.selectionStart ?? 0) === 0
     ) {
-      event.preventDefault()
-      removeLine(sectionId, lineIndex)
+      event.preventDefault();
+      removeLine(sectionId, lineIndex);
     }
-  }
+  };
 
   return (
     <div className="chart-stage">
-      <p className="chart-stage-caption text-muted-foreground">
-        {song.title} · {song.artist}
-      </p>
+      {fileNote ? <p className="chart-stage-caption">{fileNote}</p> : null}
       <article className="chart-page" style={{ zoom }}>
         <header className="chart-header">
-          {editing ? (
-            <>
-              <input
-                className="chart-title chart-field"
-                value={song.title}
-                aria-label="Title"
-                onChange={(event) => update({ title: event.target.value })}
-              />
-              <input
-                className="chart-artist chart-field"
-                value={song.artist}
-                aria-label="Artist"
-                onChange={(event) => update({ artist: event.target.value })}
-              />
-            </>
-          ) : (
-            <>
-              <h1 className="chart-title">{song.title}</h1>
-              <p className="chart-artist">{song.artist}</p>
-            </>
-          )}
-
           <div className="chart-meta">
             {editing ? (
               <span className="chart-meta-fields">
@@ -201,11 +183,32 @@ export function ChartDocument({
               <span>{sourceText}</span>
             )}
           </div>
+          {editing ? (
+            <>
+              <input
+                className="chart-title chart-field"
+                value={song.title}
+                aria-label="Title"
+                onChange={(event) => update({ title: event.target.value })}
+              />
+              <input
+                className="chart-artist chart-field"
+                value={song.artist}
+                aria-label="Artist"
+                onChange={(event) => update({ artist: event.target.value })}
+              />
+            </>
+          ) : (
+            <>
+              <h1 className="chart-title">{song.title}</h1>
+              <p className="chart-artist">{song.artist}</p>
+            </>
+          )}
         </header>
 
         <div className="chart-body">
           {song.sections.map((section) => {
-            const lines = section.lines.length > 0 ? section.lines : [""]
+            const lines = section.lines.length > 0 ? section.lines : [""];
             return (
               <section key={section.id} className="chart-section">
                 {lines.map((line, lineIndex) => (
@@ -248,10 +251,10 @@ export function ChartDocument({
                   </div>
                 ))}
               </section>
-            )
+            );
           })}
         </div>
       </article>
     </div>
-  )
+  );
 }
