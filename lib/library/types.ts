@@ -8,7 +8,7 @@ export type Song = {
   id: string
   title: string
   artist: string
-  collectionId: string
+  collectionIds: string[]
   key: string
   originalKey: string
   timeSignature: string

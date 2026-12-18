@@ -1,0 +1,45 @@
+import { describe, expect, it } from "vitest"
+import { createSeedLibrary } from "@/lib/library/seed"
+import { migrateLibrary } from "@/lib/library/storage"
+
+describe("migrateLibrary", () => {
+  it("turns a single collectionId into collectionIds", () => {
+    const migrated = migrateLibrary({
+      collections: [{ id: "family-singalong", name: "Family Singalong" }],
+      songs: [
+        {
+          id: "song-1",
+          title: "Biscuits",
+          artist: "Sample chart",
+          collectionId: "family-singalong",
+          key: "C",
+          originalKey: "C",
+          timeSignature: "4/4",
+          bpm: "96",
+          sourceLabel: "Sample Chart",
+          sourceUrl: "https://example.com",
+          sections: [],
+          originalSections: [],
+          transposeOffset: 0,
+        },
+      ],
+      selectedSongId: "song-1",
+    })
+
+    expect(migrated?.collections).toEqual([
+      { id: "family-singalong", name: "Family Songbook" },
+      { id: "potluck", name: "Potluck Songbook" },
+    ])
+    expect(migrated?.songs[0]?.collectionIds).toEqual(["family-singalong"])
+    expect(migrated?.songs[0]).not.toHaveProperty("collectionId")
+  })
+
+  it("keeps an already migrated library", () => {
+    const seed = createSeedLibrary()
+    const migrated = migrateLibrary(seed)
+    expect(migrated?.songs.find((song) => song.id === "biscuits-sample")?.collectionIds).toEqual([
+      "family-singalong",
+      "potluck",
+    ])
+  })
+})

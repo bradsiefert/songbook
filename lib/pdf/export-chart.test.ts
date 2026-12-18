@@ -17,7 +17,7 @@ async function loadFonts() {
 }
 
 describe("exportSongPdf", () => {
-  it("writes a US Letter PDF with embedded fonts and a footer URI link", async () => {
+  it("writes a US Letter PDF with embedded fonts and a header URI link", async () => {
     const library = createSeedLibrary()
     const song = library.songs.find((item) => item.id === "current-template")
     expect(song).toBeDefined()
@@ -60,7 +60,7 @@ describe("exportSongPdf", () => {
     )
   })
 
-  it("paginates a long chart and repeats the footer", async () => {
+  it("paginates a long chart onto letter pages", async () => {
     const library = createSeedLibrary()
     const song = library.songs.find((item) => item.id === "long-sample")
     expect(song).toBeDefined()

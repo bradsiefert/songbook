@@ -1,30 +1,117 @@
-import { createSeedLibrary } from "@/lib/library/seed"
-import type { LibraryState, Song } from "@/lib/library/types"
+import { createSeedLibrary, POTLUCK_SONGBOOK_ID } from "@/lib/library/seed"
+import type { Collection, LibraryState, Song } from "@/lib/library/types"
 
 export const LIBRARY_STORAGE_KEY = "brad-os-song-library"
 
-function isSong(value: unknown): value is Song {
-  if (!value || typeof value !== "object") {
-    return false
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === "object"
+}
+
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === "string")
+}
+
+function uniqueIds(ids: string[]): string[] {
+  return [...new Set(ids)]
+}
+
+function collectionIdsFromSong(song: Record<string, unknown>): string[] | null {
+  if (isStringArray(song.collectionIds)) {
+    return uniqueIds(song.collectionIds)
   }
-  const song = value as Song
-  return (
-    typeof song.id === "string" &&
-    typeof song.title === "string" &&
-    Array.isArray(song.sections)
+  if (typeof song.collectionId === "string") {
+    return [song.collectionId]
+  }
+  if (song.collectionId === undefined && song.collectionIds === undefined) {
+    return []
+  }
+  return null
+}
+
+function migrateSong(value: unknown): Song | null {
+  if (!isRecord(value)) {
+    return null
+  }
+  if (
+    typeof value.id !== "string" ||
+    typeof value.title !== "string" ||
+    !Array.isArray(value.sections)
+  ) {
+    return null
+  }
+
+  const collectionIds = collectionIdsFromSong(value)
+  if (!collectionIds) {
+    return null
+  }
+
+  const rest = { ...value }
+  delete rest.collectionId
+  return {
+    ...(rest as Omit<Song, "collectionIds">),
+    collectionIds,
+  }
+}
+
+function migrateCollections(value: unknown): Collection[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const collections: Collection[] = []
+  for (const item of value) {
+    if (!isRecord(item) || typeof item.id !== "string" || typeof item.name !== "string") {
+      return null
+    }
+    collections.push({
+      id: item.id,
+      name: item.name === "Family Singalong" ? "Family Songbook" : item.name,
+    })
+  }
+
+  const hasPotluck = collections.some(
+    (collection) =>
+      collection.id === POTLUCK_SONGBOOK_ID || collection.name === "Potluck Songbook",
   )
+  if (!hasPotluck) {
+    collections.push({ id: POTLUCK_SONGBOOK_ID, name: "Potluck Songbook" })
+  }
+
+  return collections
+}
+
+export function migrateLibrary(value: unknown): LibraryState | null {
+  if (!isRecord(value) || !Array.isArray(value.songs)) {
+    return null
+  }
+
+  const collections = migrateCollections(value.collections)
+  if (!collections) {
+    return null
+  }
+
+  const songs: Song[] = []
+  for (const item of value.songs) {
+    const song = migrateSong(item)
+    if (!song) {
+      return null
+    }
+    songs.push(song)
+  }
+
+  return {
+    collections,
+    songs,
+    selectedSongId:
+      typeof value.selectedSongId === "string" || value.selectedSongId === null
+        ? value.selectedSongId
+        : songs[0]?.id ?? null,
+  }
 }
 
 export function isLibraryState(value: unknown): value is LibraryState {
-  if (!value || typeof value !== "object") {
-    return false
-  }
-  const library = value as LibraryState
-  return (
-    Array.isArray(library.collections) &&
-    Array.isArray(library.songs) &&
-    library.songs.every(isSong)
-  )
+  const migrated = migrateLibrary(value)
+  return migrated !== null
 }
 
 export function loadLibrary(): LibraryState {
@@ -38,10 +125,11 @@ export function loadLibrary(): LibraryState {
       return createSeedLibrary()
     }
     const parsed: unknown = JSON.parse(raw)
-    if (!isLibraryState(parsed)) {
+    const migrated = migrateLibrary(parsed)
+    if (!migrated) {
       return createSeedLibrary()
     }
-    return parsed
+    return migrated
   } catch {
     return createSeedLibrary()
   }
@@ -60,8 +148,9 @@ export function exportLibraryJson(library: LibraryState): string {
 
 export function importLibraryJson(raw: string): LibraryState {
   const parsed: unknown = JSON.parse(raw)
-  if (!isLibraryState(parsed)) {
+  const migrated = migrateLibrary(parsed)
+  if (!migrated) {
     throw new Error("That file is not a song library export.")
   }
-  return parsed
+  return migrated
 }

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Brad OS Song Library",
+  title: "Songbook",
   description: "Browse, edit, transpose, and export chord charts.",
 }
 

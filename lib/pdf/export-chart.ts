@@ -11,19 +11,19 @@ import {
   ARTIST_SIZE,
   BODY_SIZE,
   CONTENT_RIGHT,
-  FOOTER_BASELINE,
-  FOOTER_LEFT,
-  FOOTER_SIZE,
   LABEL_SIZE,
   MARGIN_LEFT,
+  META_BASELINE,
+  META_LEFT,
+  META_SIZE,
   PAGE_HEIGHT,
   PAGE_WIDTH,
   SECTION_LABEL_BASELINE_OFFSET,
   SECTION_LABEL_RIGHT,
   TITLE_BASELINE,
   TITLE_SIZE,
-  footerLeftText,
-  footerSourceText,
+  chartMetaLeftText,
+  chartSourceText,
   paginateChart,
   paperMonoWidth,
 } from "@/lib/chart/layout"
@@ -59,28 +59,28 @@ function addUriLink(
   page.node.addAnnot(page.doc.context.register(annot))
 }
 
-function drawFooter(
+function drawHeaderMeta(
   page: PDFPage,
   song: Song,
   paperMono: PDFFont,
 ): void {
-  const left = footerLeftText(song.timeSignature, song.bpm, song.key)
-  const source = footerSourceText(song.sourceLabel)
-  const sourceWidth = paperMono.widthOfTextAtSize(source, FOOTER_SIZE)
+  const left = chartMetaLeftText(song.timeSignature, song.bpm, song.key)
+  const source = chartSourceText(song.sourceLabel)
+  const sourceWidth = paperMono.widthOfTextAtSize(source, META_SIZE)
   const sourceX = CONTENT_RIGHT - sourceWidth
 
   page.drawText(left, {
-    x: FOOTER_LEFT,
-    y: FOOTER_BASELINE,
-    size: FOOTER_SIZE,
+    x: META_LEFT,
+    y: META_BASELINE,
+    size: META_SIZE,
     font: paperMono,
     color: rgb(0, 0, 0),
   })
 
   page.drawText(source, {
     x: sourceX,
-    y: FOOTER_BASELINE,
-    size: FOOTER_SIZE,
+    y: META_BASELINE,
+    size: META_SIZE,
     font: paperMono,
     color: rgb(0, 0, 0),
   })
@@ -89,7 +89,7 @@ function drawFooter(
   if (href && song.sourceLabel) {
     addUriLink(
       page,
-      [sourceX, FOOTER_BASELINE - 2, CONTENT_RIGHT, FOOTER_BASELINE + 9],
+      [sourceX, META_BASELINE - 2, CONTENT_RIGHT, META_BASELINE + 9],
       href,
     )
   }
@@ -103,7 +103,7 @@ export async function exportSongPdf(
   pdfDoc.registerFontkit(fontkit as Parameters<PDFDocument["registerFontkit"]>[0])
   pdfDoc.setTitle(song.title)
   pdfDoc.setAuthor(song.artist)
-  pdfDoc.setCreator("Brad OS Song Library")
+  pdfDoc.setCreator("Songbook")
 
   const interRegular = await pdfDoc.embedFont(toUint8Array(fonts.interRegular), {
     subset: true,
@@ -135,6 +135,7 @@ export async function exportSongPdf(
         font: interRegular,
         color: rgb(0, 0, 0),
       })
+      drawHeaderMeta(page, song, paperMono)
     }
 
     for (const line of laidOut.lines) {
@@ -152,15 +153,13 @@ export async function exportSongPdf(
       if (line.text) {
         page.drawText(line.text, {
           x: MARGIN_LEFT,
-          y: laidOut.showHeader ? line.baseline : line.baseline,
+          y: line.baseline,
           size: BODY_SIZE,
           font: paperMono,
           color: rgb(0, 0, 0),
         })
       }
     }
-
-    drawFooter(page, song, paperMono)
   }
 
   return pdfDoc.save()

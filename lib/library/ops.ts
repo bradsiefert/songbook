@@ -64,7 +64,11 @@ export function transposeToKey(
   if (delta === null) {
     return song
   }
-  return applyTranspose(song, delta, preference)
+  const next = applyTranspose(song, delta, preference)
+  return {
+    ...next,
+    key: transposeKeyName(targetKey, 0, preference),
+  }
 }
 
 export function respellSong(song: Song, preference: AccidentalPreference): Song {
@@ -91,7 +95,7 @@ export function commitSongEdits(song: Song, next: Song): Song {
   }
 }
 
-export function createEmptySong(collectionId: string): Song {
+export function createEmptySong(collectionIds: string[] = []): Song {
   const sections = [
     {
       id: createId("section"),
@@ -103,7 +107,7 @@ export function createEmptySong(collectionId: string): Song {
     id: createId("song"),
     title: "Untitled Song",
     artist: "Songwriter and/or Artist",
-    collectionId,
+    collectionIds,
     key: "C",
     originalKey: "C",
     timeSignature: "4/4",

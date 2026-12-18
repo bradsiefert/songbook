@@ -16,9 +16,12 @@ function song(partial: Omit<Song, "originalKey" | "originalSections" | "transpos
   }
 }
 
+export const FAMILY_SONGBOOK_ID = "family-singalong"
+export const POTLUCK_SONGBOOK_ID = "potluck"
+
 export const SEED_COLLECTIONS: Collection[] = [
-  { id: "family-singalong", name: "Family Singalong" },
-  { id: "la-la-land", name: "La La Land" },
+  { id: FAMILY_SONGBOOK_ID, name: "Family Songbook" },
+  { id: POTLUCK_SONGBOOK_ID, name: "Potluck Songbook" },
 ]
 
 export const SEED_SONGS: Song[] = [
@@ -26,7 +29,7 @@ export const SEED_SONGS: Song[] = [
     id: "current-template",
     title: "Song Title",
     artist: "Songwriter and/or Artist",
-    collectionId: "family-singalong",
+    collectionIds: [FAMILY_SONGBOOK_ID],
     key: "C",
     timeSignature: "#/#",
     bpm: "##",
@@ -45,7 +48,7 @@ export const SEED_SONGS: Song[] = [
     id: "country-roads-sample",
     title: "Take Me Home, Country Roads",
     artist: "Sample chart",
-    collectionId: "family-singalong",
+    collectionIds: [FAMILY_SONGBOOK_ID],
     key: "G",
     timeSignature: "4/4",
     bpm: "82",
@@ -82,7 +85,7 @@ export const SEED_SONGS: Song[] = [
     id: "biscuits-sample",
     title: "Biscuits",
     artist: "Sample chart",
-    collectionId: "family-singalong",
+    collectionIds: [FAMILY_SONGBOOK_ID, POTLUCK_SONGBOOK_ID],
     key: "C",
     timeSignature: "4/4",
     bpm: "96",
@@ -111,7 +114,7 @@ export const SEED_SONGS: Song[] = [
     id: "another-day-sample",
     title: "Another Day of Sun",
     artist: "Sample chart",
-    collectionId: "la-la-land",
+    collectionIds: [POTLUCK_SONGBOOK_ID],
     key: "A",
     timeSignature: "4/4",
     bpm: "120",
@@ -154,7 +157,7 @@ export const SEED_SONGS: Song[] = [
     id: "long-sample",
     title: "Porchlight Round",
     artist: "Sample chart",
-    collectionId: "family-singalong",
+    collectionIds: [FAMILY_SONGBOOK_ID],
     key: "D",
     timeSignature: "3/4",
     bpm: "88",
@@ -180,6 +183,7 @@ export function createSeedLibrary(): LibraryState {
     collections: SEED_COLLECTIONS.map((collection) => ({ ...collection })),
     songs: SEED_SONGS.map((item) => ({
       ...item,
+      collectionIds: [...item.collectionIds],
       sections: item.sections.map((sectionItem) => ({
         ...sectionItem,
         lines: [...sectionItem.lines],

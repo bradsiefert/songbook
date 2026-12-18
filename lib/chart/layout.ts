@@ -7,15 +7,15 @@ export const TITLE_SIZE = 24
 export const ARTIST_SIZE = 12
 export const BODY_SIZE = 10
 export const LABEL_SIZE = 8
-export const FOOTER_SIZE = 8
+export const META_SIZE = 8
 export const LINE_HEIGHT = 12
 export const TITLE_BASELINE = 696.6762
 export const ARTIST_BASELINE = 675.8381
-export const FIRST_LINE_BASELINE = 649.45
+export const META_BASELINE = 656.5
+export const FIRST_LINE_BASELINE = 634
 export const CONTINUATION_BASELINE = 720
-export const CONTENT_BOTTOM = 72
-export const FOOTER_BASELINE = 45.15996
-export const FOOTER_LEFT = 90
+export const CONTENT_BOTTOM = 48
+export const META_LEFT = 90
 export const SECTION_LABEL_RIGHT = 68
 export const SECTION_LABEL_BASELINE_OFFSET = 2.51
 export const PAPER_MONO_ADVANCE = 0.606
@@ -24,6 +24,10 @@ export type LaidOutLine = {
   text: string
   baseline: number
   sectionLabel: string | null
+  sectionId: string | null
+  sectionIndex: number | null
+  lineIndex: number | null
+  isGap: boolean
 }
 
 export type LaidOutPage = {
@@ -33,6 +37,7 @@ export type LaidOutPage = {
 }
 
 export type ChartSectionInput = {
+  id?: string
   label: string
   lines: string[]
 }
@@ -72,6 +77,10 @@ export function paginateChart(sections: ChartSectionInput[]): LaidOutPage[] {
         text: line,
         baseline,
         sectionLabel: lineIndex === 0 ? section.label : null,
+        sectionId: section.id ?? null,
+        sectionIndex,
+        lineIndex,
+        isGap: false,
       })
       baseline -= LINE_HEIGHT
     })
@@ -82,6 +91,10 @@ export function paginateChart(sections: ChartSectionInput[]): LaidOutPage[] {
         text: "",
         baseline,
         sectionLabel: null,
+        sectionId: null,
+        sectionIndex: null,
+        lineIndex: null,
+        isGap: true,
       })
       baseline -= LINE_HEIGHT
     }
@@ -98,7 +111,7 @@ export function paginateChart(sections: ChartSectionInput[]): LaidOutPage[] {
   return pages
 }
 
-export function footerLeftText(
+export function chartMetaLeftText(
   timeSignature: string,
   bpm: string,
   key: string,
@@ -106,6 +119,6 @@ export function footerLeftText(
   return `Time Signature: ${timeSignature}   BPM: ${bpm}   Key: ${key}`
 }
 
-export function footerSourceText(sourceLabel: string): string {
+export function chartSourceText(sourceLabel: string): string {
   return `Sources: ${sourceLabel || "#"}`
 }

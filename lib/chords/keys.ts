@@ -119,20 +119,6 @@ export const KEY_OPTIONS = [
   "A#",
   "Bb",
   "B",
-  "Am",
-  "A#m",
-  "Bbm",
-  "Bm",
-  "Cm",
-  "C#m",
-  "Dm",
-  "D#m",
-  "Ebm",
-  "Em",
-  "Fm",
-  "F#m",
-  "Gm",
-  "G#m",
 ] as const
 
 export function normalizeKey(key: string): string {
