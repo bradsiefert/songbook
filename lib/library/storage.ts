@@ -80,19 +80,18 @@ function migrateCollections(value: unknown): Collection[] | null {
     });
   }
 
-  const hasPotluck = collections.some(
-    (collection) =>
-      collection.id === POTLUCK_SONGBOOK_ID ||
-      collection.name === "Potluck Songbook",
-  );
-  if (!hasPotluck) {
-    collections.push({ id: POTLUCK_SONGBOOK_ID, name: "Potluck Songbook" });
-  }
-
   const hasFavorites = collections.some(
     (collection) => collection.id === FAVORITES_COLLECTION_ID,
   );
   if (!hasFavorites) {
+    const hasPotluck = collections.some(
+      (collection) =>
+        collection.id === POTLUCK_SONGBOOK_ID ||
+        collection.name === "Potluck Songbook",
+    );
+    if (!hasPotluck) {
+      collections.push({ id: POTLUCK_SONGBOOK_ID, name: "Potluck Songbook" });
+    }
     collections.unshift({
       id: FAVORITES_COLLECTION_ID,
       name: "Favorites",

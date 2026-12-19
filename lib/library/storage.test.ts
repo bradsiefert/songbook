@@ -45,4 +45,17 @@ describe("migrateLibrary", () => {
       migrated?.songs.find((song) => song.id === "biscuits")?.collectionIds,
     ).toEqual(["family-singalong"]);
   });
+
+  it("does not restore a deleted Potluck Songbook", () => {
+    const seed = createSeedLibrary();
+    const migrated = migrateLibrary({
+      ...seed,
+      collections: seed.collections.filter(
+        (collection) => collection.id !== "potluck",
+      ),
+    });
+    expect(
+      migrated?.collections.some((collection) => collection.id === "potluck"),
+    ).toBe(false);
+  });
 });

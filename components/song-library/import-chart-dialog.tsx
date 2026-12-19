@@ -263,7 +263,7 @@ export function ImportChartDialog({
               ) : null}
               <div>
                 <p className="mb-2 text-sm font-medium">Preview</p>
-                <pre className="bg-muted max-h-56 overflow-auto rounded-lg p-3 font-mono text-xs leading-5 whitespace-pre-wrap">
+                <pre className="bg-muted max-h-56 overflow-auto rounded-lg p-3 font-mono text-xs leading-[1.67] whitespace-pre-wrap">
                   {previewLines(draft).join("\n")}
                 </pre>
               </div>
@@ -289,7 +289,7 @@ export function ImportChartDialog({
                   <Input
                     value={url}
                     onChange={(event) => setUrl(event.target.value)}
-                    placeholder="https://tabs.ultimate-guitar.com/..."
+                    placeholder="https://tabs.ultimate-guitar.com/…"
                     aria-label="Chart URL"
                   />
                   <Button

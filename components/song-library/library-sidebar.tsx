@@ -12,8 +12,10 @@ import {
   Star,
   Upload,
 } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { SongbookMark } from "@/components/song-library/songbook-mark";
+import { ThemeSelector } from "@/components/song-library/theme-selector";
 import { Button } from "@/components/ui/button";
 import {
   Collapsible,
@@ -79,9 +81,14 @@ function SongRow({
       >
         <Music className="size-4 shrink-0" />
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-semibold">{song.title}</span>
+          <span className="block truncate font-semibold" title={song.title}>
+            {song.title}
+          </span>
           {artist ? (
-            <span className="song-row-artist block truncate text-xs font-normal">
+            <span
+              className="song-row-artist block truncate text-xs font-normal"
+              title={artist}
+            >
               {artist}
             </span>
           ) : null}
@@ -131,6 +138,8 @@ function SongGroup({
   onEditSong,
   onDeleteSong,
   onToggleFavorite,
+  onRenameCollection,
+  onDeleteCollection,
 }: {
   label: string;
   icon: ReactNode;
@@ -144,20 +153,57 @@ function SongGroup({
   onEditSong: (songId: string) => void;
   onDeleteSong: (songId: string) => void;
   onToggleFavorite: (songId: string) => void;
+  onRenameCollection?: () => void;
+  onDeleteCollection?: () => void;
 }) {
   const [open, setOpen] = useState(defaultOpen);
+  const hasCollectionActions = Boolean(
+    onRenameCollection || onDeleteCollection,
+  );
 
   return (
     <Collapsible open={forceOpen || open} onOpenChange={setOpen}>
-      <CollapsibleTrigger
-        aria-current={active ? "true" : undefined}
-        className="library-group-trigger library-nav-item flex w-full items-center gap-2 px-2 py-1.5 text-left text-sm"
-        onClick={onSelectGroup}
-      >
-        <ChevronRight className="library-group-caret size-3.5" />
-        {icon}
-        <span className="truncate font-semibold">{label}</span>
-      </CollapsibleTrigger>
+      <div className={hasCollectionActions ? "collection-row" : undefined}>
+        <CollapsibleTrigger
+          aria-current={active ? "true" : undefined}
+          className={cn(
+            "library-group-trigger library-nav-item flex w-full items-center gap-2 px-2 py-1.5 text-left text-sm",
+            hasCollectionActions && "collection-row-main pe-8",
+          )}
+          onClick={onSelectGroup}
+        >
+          <ChevronRight className="library-group-caret size-3.5" />
+          {icon}
+          <span className="truncate font-semibold">{label}</span>
+        </CollapsibleTrigger>
+        {hasCollectionActions ? (
+          <div className="collection-row-actions">
+            <Menu>
+              <MenuTrigger
+                render={
+                  <Button
+                    size="icon-xs"
+                    variant="ghost"
+                    aria-label="Songbook Actions"
+                  />
+                }
+              >
+                <Ellipsis />
+              </MenuTrigger>
+              <MenuPopup align="end">
+                {onRenameCollection ? (
+                  <MenuItem onClick={onRenameCollection}>Rename</MenuItem>
+                ) : null}
+                {onDeleteCollection ? (
+                  <MenuItem variant="destructive" onClick={onDeleteCollection}>
+                    Delete
+                  </MenuItem>
+                ) : null}
+              </MenuPopup>
+            </Menu>
+          </div>
+        ) : null}
+      </div>
       <CollapsiblePanel>
         <ul className="library-song-list mb-1 flex flex-col gap-0.5">
           {songs.map((song) => (
@@ -191,6 +237,8 @@ export function LibrarySidebar({
   onEditSong,
   onDeleteSong,
   onToggleFavorite,
+  onRenameCollection,
+  onDeleteCollection,
   className,
 }: {
   collections: Collection[];
@@ -207,6 +255,8 @@ export function LibrarySidebar({
   onEditSong: (songId: string, collectionId: string | null) => void;
   onDeleteSong: (songId: string) => void;
   onToggleFavorite: (songId: string) => void;
+  onRenameCollection: (collectionId: string) => void;
+  onDeleteCollection: (collectionId: string) => void;
 }) {
   const searchId = useId();
   const searchRef = useRef<HTMLInputElement>(null);
@@ -265,9 +315,15 @@ export function LibrarySidebar({
       )}
     >
       <div className="flex flex-col gap-2 p-3">
-        <div className="flex items-center gap-2 px-1 text-sm font-medium">
-          <SongbookMark className="size-5" />
-          Songbook
+        <div className="library-brand">
+          <Link
+            href="/"
+            className="flex items-center gap-2 px-1 text-sm font-medium"
+          >
+            <SongbookMark className="size-5" />
+            Songbook
+          </Link>
+          <ThemeSelector />
         </div>
         <search>
           <Label htmlFor={searchId} className="sr-only">
@@ -374,6 +430,7 @@ export function LibrarySidebar({
                   onEditSong={(songId) => onEditSong(songId, favorites.id)}
                   onDeleteSong={onDeleteSong}
                   onToggleFavorite={onToggleFavorite}
+                  onRenameCollection={() => onRenameCollection(favorites.id)}
                 />
               ) : null}
 
@@ -406,6 +463,8 @@ export function LibrarySidebar({
                     onEditSong={(songId) => onEditSong(songId, collection.id)}
                     onDeleteSong={onDeleteSong}
                     onToggleFavorite={onToggleFavorite}
+                    onRenameCollection={() => onRenameCollection(collection.id)}
+                    onDeleteCollection={() => onDeleteCollection(collection.id)}
                   />
                 );
               })}

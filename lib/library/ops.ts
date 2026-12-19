@@ -62,8 +62,11 @@ export function applyTranspose(
   };
 }
 
-export function resetTranspose(song: Song): Song {
-  return applyTranspose(song, 0, "auto");
+export function resetTranspose(
+  song: Song,
+  preference: AccidentalPreference = "auto",
+): Song {
+  return applyTranspose(song, 0, preference);
 }
 
 export function transposeByStep(
@@ -97,9 +100,23 @@ export function respellSong(
   return applyTranspose(song, song.transposeOffset, preference);
 }
 
-export function commitSongEdits(song: Song, next: Song): Song {
+export function commitOriginalKey(song: Song): Song {
+  return {
+    ...song,
+    originalKey: song.key,
+    originalSections: cloneSections(song.sections),
+    sections: cloneSections(song.sections),
+    transposeOffset: 0,
+  };
+}
+
+export function commitSongEdits(
+  song: Song,
+  next: Song,
+  preference: AccidentalPreference = "auto",
+): Song {
   const inverse = -song.transposeOffset;
-  const spelling = spellingForPreference("auto", song.originalKey);
+  const spelling = spellingForPreference(preference, song.originalKey);
   const originalSections = next.sections.map((section) => ({
     ...section,
     lines:
@@ -146,6 +163,50 @@ export function createCollection(name: string): Collection {
   return {
     id: createId("folder"),
     name,
+  };
+}
+
+export function renameCollection(
+  library: LibraryState,
+  collectionId: string,
+  name: string,
+): LibraryState {
+  const nextName = name.trim();
+  if (!nextName) {
+    return library;
+  }
+  return {
+    ...library,
+    collections: library.collections.map((collection) =>
+      collection.id === collectionId
+        ? { ...collection, name: nextName }
+        : collection,
+    ),
+  };
+}
+
+export function removeCollection(
+  library: LibraryState,
+  collectionId: string,
+): LibraryState {
+  if (collectionId === FAVORITES_COLLECTION_ID) {
+    return library;
+  }
+  return {
+    ...library,
+    collections: library.collections.filter(
+      (collection) => collection.id !== collectionId,
+    ),
+    songs: library.songs.map((song) =>
+      song.collectionIds.includes(collectionId)
+        ? {
+            ...song,
+            collectionIds: song.collectionIds.filter(
+              (id) => id !== collectionId,
+            ),
+          }
+        : song,
+    ),
   };
 }
 

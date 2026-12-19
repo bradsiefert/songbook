@@ -64,28 +64,30 @@ export function ThemeSelector() {
   const current = mounted && isThemeOption(theme) ? theme : DEFAULT_THEME;
 
   return (
-    <Menu>
-      <MenuTrigger
-        render={<Button size="icon-sm" variant="outline" aria-label="Theme" />}
-      >
-        <ThemeIcon theme={current} />
-      </MenuTrigger>
-      <MenuPopup align="end">
-        <MenuRadioGroup
-          value={current}
-          onValueChange={(value) => {
-            if (typeof value === "string" && isThemeOption(value)) {
-              setTheme(value);
-            }
-          }}
+    <div className="theme-selector">
+      <Menu>
+        <MenuTrigger
+          render={<Button size="icon-sm" variant="outline" aria-label="Theme" />}
         >
-          {THEME_OPTIONS.map((option) => (
-            <MenuRadioItem key={option} value={option}>
-              {THEME_LABELS[option]}
-            </MenuRadioItem>
-          ))}
-        </MenuRadioGroup>
-      </MenuPopup>
-    </Menu>
+          <ThemeIcon theme={current} />
+        </MenuTrigger>
+        <MenuPopup align="end">
+          <MenuRadioGroup
+            value={current}
+            onValueChange={(value) => {
+              if (typeof value === "string" && isThemeOption(value)) {
+                setTheme(value);
+              }
+            }}
+          >
+            {THEME_OPTIONS.map((option) => (
+              <MenuRadioItem key={option} value={option}>
+                {THEME_LABELS[option]}
+              </MenuRadioItem>
+            ))}
+          </MenuRadioGroup>
+        </MenuPopup>
+      </Menu>
+    </div>
   );
 }

@@ -12,9 +12,8 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { chartSourceText } from "@/lib/chart/layout";
+import { isChordLine } from "@/lib/chords/parse";
 import type { ChartSection, Song } from "@/lib/library/types";
-import { safeHttpUrl } from "@/lib/pdf/safe-url";
 
 function lineSelector(sectionId: string, lineIndex: number): string {
   return `[data-chart-line="${sectionId}-${lineIndex}"]`;
@@ -35,15 +34,15 @@ export function ChartDocument({
   song,
   zoom,
   editing = false,
+  lyricsOnly = false,
   onChange,
 }: {
   song: Song;
   zoom: number;
   editing?: boolean;
+  lyricsOnly?: boolean;
   onChange?: (song: Song) => void;
 }) {
-  const sourceHref = safeHttpUrl(song.sourceUrl);
-  const sourceText = chartSourceText(song.sourceLabel, song.sourceUrl);
   const [sectionToDelete, setSectionToDelete] = useState<string | null>(null);
   const pendingSection = song.sections.find(
     (section) => section.id === sectionToDelete,
@@ -202,25 +201,6 @@ export function ChartDocument({
                 <span>Original Key: {song.key}</span>
               </span>
             )}
-            {editing ? (
-              <label>
-                Source:{" "}
-                <input
-                  className="chart-meta-field"
-                  value={song.sourceLabel}
-                  aria-label="Source Label"
-                  onChange={(event) =>
-                    update({ sourceLabel: event.target.value })
-                  }
-                />
-              </label>
-            ) : sourceHref && sourceText ? (
-              <a href={sourceHref} target="_blank" rel="noreferrer">
-                {sourceText}
-              </a>
-            ) : sourceText ? (
-              <span>{sourceText}</span>
-            ) : null}
           </div>
           {editing ? (
             <>
@@ -248,26 +228,24 @@ export function ChartDocument({
         <div className="chart-body">
           {song.sections.map((section) => {
             const lines = section.lines.length > 0 ? section.lines : [""];
+            const visibleLines =
+              lyricsOnly && !editing
+                ? lines.filter((line) => !isChordLine(line))
+                : lines;
             return (
               <section key={section.id} className="chart-section">
-                {lines.map((line, lineIndex) => (
+                {editing && song.sections.length > 1 ? (
+                  <button
+                    type="button"
+                    className="chart-section-delete"
+                    aria-label="Delete Section"
+                    onClick={() => requestDeleteSection(section.id)}
+                  >
+                    <Trash />
+                  </button>
+                ) : null}
+                {visibleLines.map((line, lineIndex) => (
                   <div key={`${section.id}-${lineIndex}`} className="chart-row">
-                    {editing && lineIndex === 0 ? (
-                      song.sections.length > 1 ? (
-                        <button
-                          type="button"
-                          className="chart-section-delete"
-                          aria-label="Delete Section"
-                          onClick={() => requestDeleteSection(section.id)}
-                        >
-                          <Trash />
-                        </button>
-                      ) : (
-                        <span className="chart-section-delete" />
-                      )
-                    ) : editing ? (
-                      <span className="chart-section-delete" />
-                    ) : null}
                     {lineIndex === 0 ? (
                       editing ? (
                         <input
