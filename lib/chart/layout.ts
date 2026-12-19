@@ -18,7 +18,6 @@ export const CONTENT_BOTTOM = 48
 export const META_LEFT = 90
 export const SECTION_LABEL_RIGHT = 68
 export const SECTION_LABEL_BASELINE_OFFSET = 2.51
-export const PAPER_MONO_ADVANCE = 0.606
 
 export type LaidOutLine = {
   text: string
@@ -40,10 +39,6 @@ export type ChartSectionInput = {
   id?: string
   label: string
   lines: string[]
-}
-
-export function paperMonoWidth(text: string, size: number): number {
-  return text.length * PAPER_MONO_ADVANCE * size
 }
 
 export function paginateChart(sections: ChartSectionInput[]): LaidOutPage[] {
@@ -116,9 +111,31 @@ export function chartMetaLeftText(
   bpm: string,
   key: string,
 ): string {
-  return `Time Signature: ${timeSignature}   BPM: ${bpm}   Key: ${key}`
+  return `Time Signature: ${timeSignature}      BPM: ${bpm}      Original Key: ${key}`
 }
 
-export function chartSourceText(sourceLabel: string): string {
-  return `Sources: ${sourceLabel || "#"}`
+function firstSourceName(sourceLabel: string): string {
+  const trimmed = sourceLabel.trim()
+  if (!trimmed || trimmed === "#") {
+    return ""
+  }
+  return trimmed.split(/[;.]/)[0]?.trim() ?? ""
+}
+
+export function chartSourceText(
+  sourceLabel: string,
+  sourceUrl = "",
+): string {
+  const first = firstSourceName(sourceLabel)
+  if (first) {
+    return first
+  }
+  if (!sourceUrl) {
+    return ""
+  }
+  try {
+    return new URL(sourceUrl).hostname.replace(/^www\./, "")
+  } catch {
+    return ""
+  }
 }

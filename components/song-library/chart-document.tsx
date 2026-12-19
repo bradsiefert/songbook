@@ -1,7 +1,7 @@
 "use client";
 
 import type { KeyboardEvent } from "react";
-import { chartMetaLeftText, chartSourceText } from "@/lib/chart/layout";
+import { chartSourceText } from "@/lib/chart/layout";
 import type { ChartSection, Song } from "@/lib/library/types";
 import { safeHttpUrl } from "@/lib/pdf/safe-url";
 
@@ -22,23 +22,17 @@ function focusLine(sectionId: string, lineIndex: number): void {
 
 export function ChartDocument({
   song,
-  collectionNames = [],
   zoom,
   editing = false,
   onChange,
 }: {
   song: Song;
-  collectionNames?: string[];
   zoom: number;
   editing?: boolean;
   onChange?: (song: Song) => void;
 }) {
   const sourceHref = safeHttpUrl(song.sourceUrl);
-  const sourceText = chartSourceText(song.sourceLabel);
-  const fileNote = [song.title, song.artist, ...collectionNames]
-    .map((part) => part.trim())
-    .filter((part) => part.length > 0)
-    .join(" · ");
+  const sourceText = chartSourceText(song.sourceLabel, song.sourceUrl);
 
   const update = (patch: Partial<Song>) => {
     onChange?.({ ...song, ...patch });
@@ -122,7 +116,6 @@ export function ChartDocument({
 
   return (
     <div className="chart-stage">
-      {fileNote ? <p className="chart-stage-caption">{fileNote}</p> : null}
       <article className="chart-page" style={{ zoom }}>
         <header className="chart-header">
           <div className="chart-meta">
@@ -149,23 +142,25 @@ export function ChartDocument({
                   />
                 </label>
                 <label>
-                  Key:{" "}
+                  Original Key:{" "}
                   <input
                     className="chart-meta-field"
                     value={song.key}
-                    aria-label="Key"
+                    aria-label="Original Key"
                     onChange={(event) => update({ key: event.target.value })}
                   />
                 </label>
               </span>
             ) : (
-              <span>
-                {chartMetaLeftText(song.timeSignature, song.bpm, song.key)}
+              <span className="chart-meta-left">
+                <span>Time Signature: {song.timeSignature}</span>
+                <span>BPM: {song.bpm}</span>
+                <span>Original Key: {song.key}</span>
               </span>
             )}
             {editing ? (
               <label>
-                Sources:{" "}
+                Source:{" "}
                 <input
                   className="chart-meta-field"
                   value={song.sourceLabel}
@@ -175,13 +170,13 @@ export function ChartDocument({
                   }
                 />
               </label>
-            ) : sourceHref && song.sourceLabel ? (
+            ) : sourceHref && sourceText ? (
               <a href={sourceHref} target="_blank" rel="noreferrer">
                 {sourceText}
               </a>
-            ) : (
+            ) : sourceText ? (
               <span>{sourceText}</span>
-            )}
+            ) : null}
           </div>
           {editing ? (
             <>

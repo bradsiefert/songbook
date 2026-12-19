@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { paginateChart } from "@/lib/chart/layout"
+import { chartSourceText, paginateChart } from "@/lib/chart/layout"
 
 describe("paginateChart", () => {
   it("maps editable lines back to sections and marks gaps", () => {
@@ -53,5 +53,22 @@ describe("paginateChart", () => {
     expect(pages.length).toBeGreaterThan(1)
     expect(pages[0]?.showHeader).toBe(true)
     expect(pages[1]?.showHeader).toBe(false)
+  })
+})
+
+describe("chartSourceText", () => {
+  it("keeps the first short source name", () => {
+    expect(
+      chartSourceText("Hooktheory; GuitarTuna; jerous; Acoustic Binder"),
+    ).toBe("Hooktheory")
+    expect(
+      chartSourceText("Ultimate Guitar. Guitar: tune down 1 step, play G shapes"),
+    ).toBe("Ultimate Guitar")
+  })
+
+  it("falls back to the source host when the label is empty", () => {
+    expect(chartSourceText("#", "https://www.example.com/chart")).toBe(
+      "example.com",
+    )
   })
 })

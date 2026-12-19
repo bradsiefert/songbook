@@ -256,11 +256,6 @@ export function SongLibraryApp() {
           <div className="min-h-0 flex-1 overflow-auto bg-muted/40">
             <ChartDocument
               song={selectedSong}
-              collectionNames={library.collections
-                .filter((collection) =>
-                  selectedSong.collectionIds.includes(collection.id),
-                )
-                .map((collection) => collection.name)}
               zoom={zoom}
               editing={editing}
               onChange={handleEditChange}

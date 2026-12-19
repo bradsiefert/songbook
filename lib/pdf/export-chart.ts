@@ -25,7 +25,6 @@ import {
   chartMetaLeftText,
   chartSourceText,
   paginateChart,
-  paperMonoWidth,
 } from "@/lib/chart/layout"
 import type { Song } from "@/lib/library/types"
 import { safeHttpUrl } from "@/lib/pdf/safe-url"
@@ -65,9 +64,7 @@ function drawHeaderMeta(
   paperMono: PDFFont,
 ): void {
   const left = chartMetaLeftText(song.timeSignature, song.bpm, song.key)
-  const source = chartSourceText(song.sourceLabel)
-  const sourceWidth = paperMono.widthOfTextAtSize(source, META_SIZE)
-  const sourceX = CONTENT_RIGHT - sourceWidth
+  const source = chartSourceText(song.sourceLabel, song.sourceUrl)
 
   page.drawText(left, {
     x: META_LEFT,
@@ -76,6 +73,13 @@ function drawHeaderMeta(
     font: paperMono,
     color: rgb(0, 0, 0),
   })
+
+  if (!source) {
+    return
+  }
+
+  const sourceWidth = paperMono.widthOfTextAtSize(source, META_SIZE)
+  const sourceX = CONTENT_RIGHT - sourceWidth
 
   page.drawText(source, {
     x: sourceX,
@@ -86,7 +90,7 @@ function drawHeaderMeta(
   })
 
   const href = safeHttpUrl(song.sourceUrl)
-  if (href && song.sourceLabel) {
+  if (href) {
     addUriLink(
       page,
       [sourceX, META_BASELINE - 2, CONTENT_RIGHT, META_BASELINE + 9],
@@ -140,12 +144,15 @@ export async function exportSongPdf(
 
     for (const line of laidOut.lines) {
       if (line.sectionLabel) {
-        const labelWidth = paperMonoWidth(line.sectionLabel, LABEL_SIZE)
+        const labelWidth = interRegular.widthOfTextAtSize(
+          line.sectionLabel,
+          LABEL_SIZE,
+        )
         page.drawText(line.sectionLabel, {
           x: SECTION_LABEL_RIGHT - labelWidth,
           y: line.baseline + SECTION_LABEL_BASELINE_OFFSET,
           size: LABEL_SIZE,
-          font: paperMono,
+          font: interRegular,
           color: rgb(0, 0, 0),
         })
       }
