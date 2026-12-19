@@ -20,6 +20,15 @@ function cloneSections(sections: ChartSection[]): ChartSection[] {
   }));
 }
 
+export function cloneSong(song: Song): Song {
+  return {
+    ...song,
+    collectionIds: [...song.collectionIds],
+    sections: cloneSections(song.sections),
+    originalSections: cloneSections(song.originalSections),
+  };
+}
+
 export function displayedSections(song: Song): ChartSection[] {
   if (song.transposeOffset === 0) {
     return cloneSections(song.originalSections);

@@ -1,6 +1,17 @@
 "use client";
 
-import type { KeyboardEvent } from "react";
+import { Trash } from "lucide-react";
+import { useState, type CSSProperties, type KeyboardEvent } from "react";
+import {
+  AlertDialog,
+  AlertDialogClose,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogPopup,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
 import { chartSourceText } from "@/lib/chart/layout";
 import type { ChartSection, Song } from "@/lib/library/types";
 import { safeHttpUrl } from "@/lib/pdf/safe-url";
@@ -33,6 +44,10 @@ export function ChartDocument({
 }) {
   const sourceHref = safeHttpUrl(song.sourceUrl);
   const sourceText = chartSourceText(song.sourceLabel, song.sourceUrl);
+  const [sectionToDelete, setSectionToDelete] = useState<string | null>(null);
+  const pendingSection = song.sections.find(
+    (section) => section.id === sectionToDelete,
+  );
 
   const update = (patch: Partial<Song>) => {
     onChange?.({ ...song, ...patch });
@@ -73,6 +88,31 @@ export function ChartDocument({
     lines.splice(lineIndex + 1, 0, after);
     updateSection(sectionId, { lines });
     focusLine(sectionId, lineIndex + 1);
+  };
+
+  const sectionHasContent = (section: ChartSection) =>
+    section.lines.length > 1 || section.lines.some((line) => line.trim() !== "");
+
+  const deleteSection = (sectionId: string) => {
+    if (song.sections.length <= 1) {
+      return;
+    }
+    update({
+      sections: song.sections.filter((section) => section.id !== sectionId),
+    });
+    setSectionToDelete(null);
+  };
+
+  const requestDeleteSection = (sectionId: string) => {
+    const section = song.sections.find((item) => item.id === sectionId);
+    if (!section || song.sections.length <= 1) {
+      return;
+    }
+    if (!sectionHasContent(section)) {
+      deleteSection(sectionId);
+      return;
+    }
+    setSectionToDelete(sectionId);
   };
 
   const removeLine = (sectionId: string, lineIndex: number) => {
@@ -116,7 +156,11 @@ export function ChartDocument({
 
   return (
     <div className="chart-stage">
-      <article className="chart-page" style={{ zoom }}>
+      <article
+        className="chart-page"
+        data-editing={editing ? "true" : undefined}
+        style={{ "--chart-zoom": zoom } as CSSProperties}
+      >
         <header className="chart-header">
           <div className="chart-meta">
             {editing ? (
@@ -208,6 +252,22 @@ export function ChartDocument({
               <section key={section.id} className="chart-section">
                 {lines.map((line, lineIndex) => (
                   <div key={`${section.id}-${lineIndex}`} className="chart-row">
+                    {editing && lineIndex === 0 ? (
+                      song.sections.length > 1 ? (
+                        <button
+                          type="button"
+                          className="chart-section-delete"
+                          aria-label="Delete Section"
+                          onClick={() => requestDeleteSection(section.id)}
+                        >
+                          <Trash />
+                        </button>
+                      ) : (
+                        <span className="chart-section-delete" />
+                      )
+                    ) : editing ? (
+                      <span className="chart-section-delete" />
+                    ) : null}
                     {lineIndex === 0 ? (
                       editing ? (
                         <input
@@ -250,6 +310,43 @@ export function ChartDocument({
           })}
         </div>
       </article>
+
+      <AlertDialog
+        open={sectionToDelete !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSectionToDelete(null);
+          }
+        }}
+      >
+        <AlertDialogPopup>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Section</AlertDialogTitle>
+            <AlertDialogDescription>
+              {pendingSection
+                ? `${pendingSection.label || "This section"} will be removed from the chart.`
+                : "This section will be removed from the chart."}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogClose render={<Button variant="outline" />}>
+              Cancel
+            </AlertDialogClose>
+            <Button
+              variant="destructive"
+              onClick={() => {
+                if (!sectionToDelete) {
+                  return;
+                }
+                deleteSection(sectionToDelete);
+              }}
+            >
+              <Trash />
+              Delete
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogPopup>
+      </AlertDialog>
     </div>
   );
 }

@@ -1,11 +1,8 @@
 "use client";
 
+import { BookPlus, RotateCcw, Trash } from "lucide-react";
 import {
-  ArrowCounterClockwiseIcon,
-  FolderPlusIcon,
-  TrashIcon,
-} from "@phosphor-icons/react";
-import {
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -16,7 +13,11 @@ import { ChartDocument } from "@/components/song-library/chart-document";
 import { ChartToolbar } from "@/components/song-library/chart-toolbar";
 import { ImportChartDialog } from "@/components/song-library/import-chart-dialog";
 import { LibrarySidebar } from "@/components/song-library/library-sidebar";
-import { SongSearchDialog } from "@/components/song-library/song-search-dialog";
+import {
+  Sheet,
+  SheetPopup,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -42,6 +43,7 @@ import { BUNDLED_SONGS } from "@/content/songs";
 import { mergeBundledSongs } from "@/lib/library/bundled";
 import { createId } from "@/lib/library/ids";
 import {
+  cloneSong,
   commitSongEdits,
   createCollection,
   createEmptySong,
@@ -61,6 +63,7 @@ import {
 } from "@/lib/library/store";
 import { exportLibraryJson, importLibraryJson } from "@/lib/library/storage";
 import type { Song } from "@/lib/library/types";
+import { useNarrowViewport } from "@/lib/use-narrow-viewport";
 import {
   downloadPdf,
   exportSongPdf,
@@ -74,7 +77,7 @@ export function SongLibraryApp() {
     getLibraryServerSnapshot,
   );
   const [editing, setEditing] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
+  const [editSnapshot, setEditSnapshot] = useState<Song | null>(null);
   const [activeCollectionId, setActiveCollectionId] = useState<string | null>(
     null,
   );
@@ -85,7 +88,9 @@ export function SongLibraryApp() {
   const [resetOpen, setResetOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const [songToDelete, setSongToDelete] = useState<Song | null>(null);
+  const [libraryOpen, setLibraryOpen] = useState(false);
   const importRef = useRef<HTMLInputElement>(null);
+  const narrowViewport = useNarrowViewport();
 
   const selectedSong = useMemo(
     () =>
@@ -93,21 +98,27 @@ export function SongLibraryApp() {
     [library],
   );
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() !== "k") {
-        return;
-      }
-      if (!(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey) {
-        return;
-      }
-      event.preventDefault();
-      setSearchOpen(true);
-    };
+  const beginEditing = (song: Song) => {
+    setEditSnapshot(cloneSong(song));
+    setEditing(true);
+  };
 
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  const finishEditing = () => {
+    setEditing(false);
+    setEditSnapshot(null);
+  };
+
+  const cancelEditing = useCallback(() => {
+    if (editSnapshot) {
+      setLibraryState((current) => replaceSong(current, editSnapshot));
+    }
+    setEditing(false);
+    setEditSnapshot(null);
+  }, [editSnapshot]);
+
+  const closeLibrary = () => {
+    setLibraryOpen(false);
+  };
 
   const selectSong = (songId: string, collectionId: string | null) => {
     setActiveCollectionId(collectionId);
@@ -115,12 +126,44 @@ export function SongLibraryApp() {
       ...current,
       selectedSongId: songId,
     }));
-    setEditing(false);
+    finishEditing();
+    closeLibrary();
   };
 
   const updateSong = (song: Song) => {
     setLibraryState((current) => replaceSong(current, song));
   };
+
+  useEffect(() => {
+    if (!editing) {
+      return;
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) {
+        return;
+      }
+      if (folderOpen || resetOpen || importOpen || songToDelete !== null) {
+        return;
+      }
+      if (document.querySelector("[data-slot='alert-dialog-popup']")) {
+        return;
+      }
+      event.preventDefault();
+      cancelEditing();
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [
+    editing,
+    editSnapshot,
+    folderOpen,
+    importOpen,
+    resetOpen,
+    songToDelete,
+    cancelEditing,
+  ]);
 
   const handleEditChange = (song: Song) => {
     if (!selectedSong) {
@@ -157,56 +200,82 @@ export function SongLibraryApp() {
     URL.revokeObjectURL(url);
   };
 
-  return (
-    <div className="flex h-svh overflow-hidden bg-background">
-      <LibrarySidebar
-        collections={library.collections}
-        songs={library.songs}
-        selectedSongId={library.selectedSongId}
-        activeCollectionId={activeCollectionId}
-        onOpenSearch={() => setSearchOpen(true)}
-        onSelectSong={selectSong}
-        onSelectAllSongs={() => setActiveCollectionId(null)}
-        onSelectCollection={setActiveCollectionId}
-        onImportChart={() => setImportOpen(true)}
-        onNewSong={() => {
-          const song = createEmptySong(
-            activeCollectionId ? [activeCollectionId] : [],
-          );
-          setLibraryState((current) => ({
-            ...current,
-            songs: [...current.songs, song],
-            selectedSongId: song.id,
-          }));
-          setEditing(true);
-        }}
-        onNewSongbook={() => {
-          setFolderName("");
-          setFolderOpen(true);
-        }}
-        onEditSong={(songId, collectionId) => {
-          setActiveCollectionId(collectionId);
-          setLibraryState((current) => ({
-            ...current,
-            selectedSongId: songId,
-          }));
-          setEditing(true);
-        }}
-        onDeleteSong={(songId) => {
-          setSongToDelete(
-            library.songs.find((song) => song.id === songId) ?? null,
-          );
-        }}
-        onToggleFavorite={(songId) => {
-          const song = library.songs.find((item) => item.id === songId);
-          if (!song) {
-            return;
-          }
-          updateSong(toggleFavorite(song));
-        }}
-      />
+  const sidebarProps = {
+    collections: library.collections,
+    songs: library.songs,
+    selectedSongId: library.selectedSongId,
+    activeCollectionId,
+    onSelectSong: selectSong,
+    onSelectAllSongs: () => setActiveCollectionId(null),
+    onSelectCollection: setActiveCollectionId,
+    onImportChart: () => {
+      closeLibrary();
+      setImportOpen(true);
+    },
+    onNewSong: () => {
+      const song = createEmptySong(
+        activeCollectionId ? [activeCollectionId] : [],
+      );
+      setLibraryState((current) => ({
+        ...current,
+        songs: [...current.songs, song],
+        selectedSongId: song.id,
+      }));
+      beginEditing(song);
+      closeLibrary();
+    },
+    onNewSongbook: () => {
+      setFolderName("");
+      setFolderOpen(true);
+    },
+    onEditSong: (songId: string, collectionId: string | null) => {
+      setActiveCollectionId(collectionId);
+      setLibraryState((current) => ({
+        ...current,
+        selectedSongId: songId,
+      }));
+      const song = library.songs.find((item) => item.id === songId);
+      if (song) {
+        beginEditing(song);
+      }
+      closeLibrary();
+    },
+    onDeleteSong: (songId: string) => {
+      setSongToDelete(
+        library.songs.find((song) => song.id === songId) ?? null,
+      );
+    },
+    onToggleFavorite: (songId: string) => {
+      const song = library.songs.find((item) => item.id === songId);
+      if (!song) {
+        return;
+      }
+      updateSong(toggleFavorite(song));
+    },
+  };
 
-      <main className="flex min-w-0 flex-1 flex-col">
+  return (
+    <div className="library-app-shell flex h-dvh overflow-hidden bg-background">
+      {narrowViewport ? null : <LibrarySidebar {...sidebarProps} />}
+
+      <Sheet
+        open={narrowViewport && libraryOpen}
+        onOpenChange={setLibraryOpen}
+      >
+        <SheetPopup
+          side="left"
+          className="library-sheet w-[min(20rem,calc(100%-3rem))] max-w-none bg-sidebar p-0 text-sidebar-foreground"
+          showCloseButton
+        >
+          <SheetTitle className="sr-only">Library</SheetTitle>
+          <LibrarySidebar
+            {...sidebarProps}
+            className="h-full w-full border-r-0"
+          />
+        </SheetPopup>
+      </Sheet>
+
+      <main className="flex min-h-0 min-w-0 flex-1 flex-col">
         <ChartToolbar
           song={selectedSong}
           collections={library.collections}
@@ -214,7 +283,17 @@ export function SongLibraryApp() {
           zoom={zoom}
           exporting={exporting}
           importRef={importRef}
-          onToggleEdit={() => setEditing((value) => !value)}
+          onOpenLibrary={() => setLibraryOpen(true)}
+          onToggleEdit={() => {
+            if (editing) {
+              finishEditing();
+              return;
+            }
+            if (selectedSong) {
+              beginEditing(selectedSong);
+            }
+          }}
+          onCancelEdit={cancelEditing}
           onAddSection={() => {
             if (!selectedSong) {
               return;
@@ -305,17 +384,6 @@ export function SongLibraryApp() {
         )}
       </main>
 
-      <SongSearchDialog
-        open={searchOpen}
-        songs={library.songs}
-        collections={library.collections}
-        onOpenChange={setSearchOpen}
-        onSelectSong={(songId) => {
-          selectSong(songId, null);
-          setSearchOpen(false);
-        }}
-      />
-
       <ImportChartDialog
         open={importOpen}
         songs={library.songs}
@@ -375,7 +443,7 @@ export function SongLibraryApp() {
                 setFolderOpen(false);
               }}
             >
-              <FolderPlusIcon />
+              <BookPlus />
               Create Songbook
             </Button>
           </DialogFooter>
@@ -417,7 +485,7 @@ export function SongLibraryApp() {
                 setSongToDelete(null);
               }}
             >
-              <TrashIcon />
+              <Trash />
               Delete
             </Button>
           </AlertDialogFooter>
@@ -447,7 +515,7 @@ export function SongLibraryApp() {
                 setActiveCollectionId(null);
               }}
             >
-              <ArrowCounterClockwiseIcon />
+              <RotateCcw />
               Reset to Defaults
             </Button>
           </AlertDialogFooter>

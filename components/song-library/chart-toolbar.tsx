@@ -1,16 +1,18 @@
 "use client";
 
 import {
-  ArrowCounterClockwiseIcon,
-  ArrowsInIcon,
-  BooksIcon,
-  CheckIcon,
-  DownloadSimpleIcon,
-  MagnifyingGlassMinusIcon,
-  MagnifyingGlassPlusIcon,
-  PencilSimpleIcon,
-  PlusIcon,
-} from "@phosphor-icons/react";
+  Check,
+  Download,
+  Library,
+  PanelLeft,
+  Pencil,
+  Plus,
+  RotateCcw,
+  X,
+  Scan,
+  ZoomIn,
+  ZoomOut,
+} from "lucide-react";
 import type { ReactNode, RefObject } from "react";
 import { Button } from "@/components/ui/button";
 import { Group } from "@/components/ui/group";
@@ -75,7 +77,9 @@ export function ChartToolbar({
   exporting,
   importRef,
   onToggleEdit,
+  onCancelEdit,
   onAddSection,
+  onOpenLibrary,
   onToggleSongbook,
   onTransposeStep,
   onTransposeToKey,
@@ -92,7 +96,9 @@ export function ChartToolbar({
   exporting: boolean;
   importRef: RefObject<HTMLInputElement | null>;
   onToggleEdit: () => void;
+  onCancelEdit: () => void;
   onAddSection: () => void;
+  onOpenLibrary: () => void;
   onToggleSongbook: (collectionId: string, included: boolean) => void;
   onTransposeStep: (step: number) => void;
   onTransposeToKey: (key: string) => void;
@@ -112,8 +118,17 @@ export function ChartToolbar({
     : [];
 
   return (
-    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-2 border-b bg-background px-3 py-2">
-      <div className="flex min-w-0 flex-wrap items-center gap-2">
+    <div className="chart-toolbar flex min-w-0 flex-wrap items-start gap-2 border-b bg-background px-3 py-2">
+      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+        <Button
+          size="sm"
+          variant="outline"
+          className="library-open-button"
+          onClick={onOpenLibrary}
+        >
+          <PanelLeft />
+          Library
+        </Button>
         {song ? (
           <>
             <Button
@@ -121,93 +136,103 @@ export function ChartToolbar({
               variant={editing ? "default" : "outline"}
               onClick={onToggleEdit}
             >
-              {editing ? <CheckIcon /> : <PencilSimpleIcon />}
+              {editing ? <Check /> : <Pencil />}
               {editing ? "Done" : "Edit Chart"}
             </Button>
 
             {editing ? (
-              <Button size="sm" variant="outline" onClick={onAddSection}>
-                <PlusIcon />
-                Add Section
-              </Button>
+              <>
+                <Button size="sm" variant="outline" onClick={onCancelEdit}>
+                  <X />
+                  Cancel
+                </Button>
+                <Button size="sm" variant="outline" onClick={onAddSection}>
+                  <Plus />
+                  Add Section
+                </Button>
+              </>
             ) : null}
 
-            <Menu>
-              <MenuTrigger render={<Button size="sm" variant="outline" />}>
-                <BooksIcon />
-                Songbooks
-              </MenuTrigger>
-              <MenuPopup align="start">
-                {collections.length === 0 ? (
-                  <div className="text-muted-foreground px-2 py-1.5 text-sm">
-                    No songbooks yet.
-                  </div>
-                ) : (
-                  collections.map((collection) => (
-                    <MenuCheckboxItem
-                      key={collection.id}
-                      checked={song.collectionIds.includes(collection.id)}
-                      className="data-checked:bg-primary/10 data-checked:data-highlighted:bg-primary/16"
-                      onCheckedChange={(checked) =>
-                        onToggleSongbook(collection.id, checked === true)
-                      }
-                    >
-                      {collection.name}
-                    </MenuCheckboxItem>
-                  ))
-                )}
-              </MenuPopup>
-            </Menu>
+            {editing ? null : (
+              <>
+                <Menu>
+                  <MenuTrigger render={<Button size="sm" variant="outline" />}>
+                    <Library />
+                    Songbooks
+                  </MenuTrigger>
+                  <MenuPopup align="start">
+                    {collections.length === 0 ? (
+                      <div className="text-muted-foreground px-2 py-1.5 text-sm">
+                        No songbooks yet.
+                      </div>
+                    ) : (
+                      collections.map((collection) => (
+                        <MenuCheckboxItem
+                          key={collection.id}
+                          checked={song.collectionIds.includes(collection.id)}
+                          className="data-checked:bg-primary/10 data-checked:data-highlighted:bg-primary/16"
+                          onCheckedChange={(checked) =>
+                            onToggleSongbook(collection.id, checked === true)
+                          }
+                        >
+                          {collection.name}
+                        </MenuCheckboxItem>
+                      ))
+                    )}
+                  </MenuPopup>
+                </Menu>
 
-            <Select
-              items={keyItems}
-              value={song.key}
-              onValueChange={(value) => {
-                if (typeof value === "string") {
-                  onTransposeToKey(value);
-                }
-              }}
-            >
-              <SelectTrigger size="sm" className="w-[4.5rem] min-w-0">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectPopup>
-                {keyItems.map((key) => (
-                  <SelectItem key={key.value} value={key.value}>
-                    {key.label}
-                  </SelectItem>
-                ))}
-              </SelectPopup>
-            </Select>
+                <Select
+                  items={keyItems}
+                  value={song.key}
+                  onValueChange={(value) => {
+                    if (typeof value === "string") {
+                      onTransposeToKey(value);
+                    }
+                  }}
+                >
+                  <SelectTrigger size="sm" className="w-[4.5rem] min-w-0">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectPopup>
+                    {keyItems.map((key) => (
+                      <SelectItem key={key.value} value={key.value}>
+                        {key.label}
+                      </SelectItem>
+                    ))}
+                  </SelectPopup>
+                </Select>
 
-            <div className="flex items-center gap-1">
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => onTransposeStep(-1)}
-                aria-label="Transpose Down"
-              >
-                -1
-              </Button>
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => onTransposeStep(1)}
-                aria-label="Transpose Up"
-              >
-                +1
-              </Button>
-            </div>
+                <div className="flex items-center gap-1">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => onTransposeStep(-1)}
+                    aria-label="Transpose Down"
+                  >
+                    -1
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => onTransposeStep(1)}
+                    aria-label="Transpose Up"
+                  >
+                    +1
+                  </Button>
+                </div>
 
-            <Button size="sm" variant="outline" onClick={onResetKey}>
-              <ArrowCounterClockwiseIcon />
-              Reset to Original Key
-            </Button>
+                <Button size="sm" variant="outline" onClick={onResetKey}>
+                  <RotateCcw />
+                  Reset to Original Key
+                </Button>
+              </>
+            )}
           </>
         ) : null}
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="ms-auto flex flex-wrap items-center gap-2">
         {song ? (
           <TooltipProvider delay={400}>
             <Group aria-label="Zoom">
@@ -217,10 +242,10 @@ export function ChartToolbar({
                   onZoomChange(Math.max(0.5, Number((zoom - 0.1).toFixed(2))))
                 }
               >
-                <MagnifyingGlassMinusIcon />
+                <ZoomOut />
               </ZoomButton>
               <ZoomButton label="Fit" onClick={() => onZoomChange(1)}>
-                <ArrowsInIcon />
+                <Scan />
               </ZoomButton>
               <ZoomButton
                 label="Zoom In"
@@ -228,7 +253,7 @@ export function ChartToolbar({
                   onZoomChange(Math.min(1.6, Number((zoom + 0.1).toFixed(2))))
                 }
               >
-                <MagnifyingGlassPlusIcon />
+                <ZoomIn />
               </ZoomButton>
             </Group>
           </TooltipProvider>
@@ -238,7 +263,7 @@ export function ChartToolbar({
           <MenuTrigger
             render={<Button size="sm" variant="outline" loading={exporting} />}
           >
-            <DownloadSimpleIcon />
+            <Download />
             Export
           </MenuTrigger>
           <MenuPopup align="end">
