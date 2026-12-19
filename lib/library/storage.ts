@@ -1,4 +1,8 @@
-import { createSeedLibrary, POTLUCK_SONGBOOK_ID } from "@/lib/library/seed";
+import {
+  createSeedLibrary,
+  FAVORITES_COLLECTION_ID,
+  POTLUCK_SONGBOOK_ID,
+} from "@/lib/library/seed";
 import type { Collection, LibraryState, Song } from "@/lib/library/types";
 
 export const LIBRARY_STORAGE_KEY = "brad-os-song-library";
@@ -83,6 +87,16 @@ function migrateCollections(value: unknown): Collection[] | null {
   );
   if (!hasPotluck) {
     collections.push({ id: POTLUCK_SONGBOOK_ID, name: "Potluck Songbook" });
+  }
+
+  const hasFavorites = collections.some(
+    (collection) => collection.id === FAVORITES_COLLECTION_ID,
+  );
+  if (!hasFavorites) {
+    collections.unshift({
+      id: FAVORITES_COLLECTION_ID,
+      name: "Favorites",
+    });
   }
 
   return collections;

@@ -5,6 +5,7 @@ import {
 } from "@/lib/chords/keys";
 import { keySemitoneDelta, transposeLines } from "@/lib/chords/transpose";
 import { createId } from "@/lib/library/ids";
+import { FAVORITES_COLLECTION_ID } from "@/lib/library/seed";
 import type {
   ChartSection,
   Collection,
@@ -143,6 +144,16 @@ export function replaceSong(library: LibraryState, song: Song): LibraryState {
   return {
     ...library,
     songs: library.songs.map((item) => (item.id === song.id ? song : item)),
+  };
+}
+
+export function toggleFavorite(song: Song): Song {
+  const included = song.collectionIds.includes(FAVORITES_COLLECTION_ID);
+  return {
+    ...song,
+    collectionIds: included
+      ? song.collectionIds.filter((id) => id !== FAVORITES_COLLECTION_ID)
+      : [...song.collectionIds, FAVORITES_COLLECTION_ID],
   };
 }
 
