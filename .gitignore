@@ -35,6 +35,9 @@ pnpm-debug.log*
 # netlify
 .netlify
 
+# local published catalog
+/.data
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

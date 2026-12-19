@@ -1,0 +1,64 @@
+import { cookies } from "next/headers";
+import { EDITOR_COOKIE, requestHasEditorAccess } from "@/lib/editor-auth";
+import { publishSong } from "@/lib/published/catalog";
+import type { Collection, Song } from "@/lib/library/types";
+
+function isSong(value: unknown): value is Song {
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+  const song = value as Partial<Song>;
+  return (
+    typeof song.id === "string" &&
+    typeof song.title === "string" &&
+    typeof song.originalKey === "string" &&
+    Array.isArray(song.originalSections)
+  );
+}
+
+function isCollectionArray(value: unknown): value is Collection[] {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (item) =>
+        item &&
+        typeof item === "object" &&
+        typeof item.id === "string" &&
+        typeof item.name === "string",
+    )
+  );
+}
+
+export async function POST(request: Request) {
+  const cookieStore = await cookies();
+  const allowed = await requestHasEditorAccess(
+    cookieStore.get(EDITOR_COOKIE)?.value,
+  );
+  if (!allowed) {
+    return Response.json({ error: "Editor access required." }, { status: 401 });
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ error: "Send a song to publish." }, { status: 400 });
+  }
+
+  if (
+    !body ||
+    typeof body !== "object" ||
+    !("song" in body) ||
+    !isSong(body.song)
+  ) {
+    return Response.json({ error: "Send a song to publish." }, { status: 400 });
+  }
+
+  const collections =
+    "collections" in body && isCollectionArray(body.collections)
+      ? body.collections
+      : [];
+
+  const published = await publishSong(body.song, collections);
+  return Response.json({ song: published });
+}

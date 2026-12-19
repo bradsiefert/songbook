@@ -1,5 +1,9 @@
-import { SongLibraryApp } from "@/components/song-library/song-library-app"
+import { PublicSongList } from "@/components/song-library/public-song-list";
+import { readPublishedCatalog } from "@/lib/published/catalog";
 
-export default function HomePage() {
-  return <SongLibraryApp />
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const catalog = await readPublishedCatalog();
+  return <PublicSongList catalog={catalog} />;
 }
