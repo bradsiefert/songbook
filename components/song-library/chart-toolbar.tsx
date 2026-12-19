@@ -1,9 +1,15 @@
 "use client";
 
 import {
+  ArrowCounterClockwiseIcon,
   ArrowsInIcon,
+  BooksIcon,
+  CheckIcon,
+  DownloadSimpleIcon,
   MagnifyingGlassMinusIcon,
   MagnifyingGlassPlusIcon,
+  PencilSimpleIcon,
+  PlusIcon,
 } from "@phosphor-icons/react";
 import type { ReactNode, RefObject } from "react";
 import { Button } from "@/components/ui/button";
@@ -78,7 +84,6 @@ export function ChartToolbar({
   onExportPdf,
   onExportJson,
   onResetLibrary,
-  onImportChart,
 }: {
   song: Song | null;
   collections: Collection[];
@@ -96,7 +101,6 @@ export function ChartToolbar({
   onExportPdf: () => void;
   onExportJson: () => void;
   onResetLibrary: () => void;
-  onImportChart: () => void;
 }) {
   const keyItems = song
     ? [
@@ -117,17 +121,20 @@ export function ChartToolbar({
               variant={editing ? "default" : "outline"}
               onClick={onToggleEdit}
             >
-              {editing ? "Done" : "Edit"}
+              {editing ? <CheckIcon /> : <PencilSimpleIcon />}
+              {editing ? "Done" : "Edit Chart"}
             </Button>
 
             {editing ? (
               <Button size="sm" variant="outline" onClick={onAddSection}>
+                <PlusIcon />
                 Add Section
               </Button>
             ) : null}
 
             <Menu>
               <MenuTrigger render={<Button size="sm" variant="outline" />}>
+                <BooksIcon />
                 Songbooks
               </MenuTrigger>
               <MenuPopup align="start">
@@ -140,6 +147,7 @@ export function ChartToolbar({
                     <MenuCheckboxItem
                       key={collection.id}
                       checked={song.collectionIds.includes(collection.id)}
+                      className="data-checked:bg-primary/10 data-checked:data-highlighted:bg-primary/16"
                       onCheckedChange={(checked) =>
                         onToggleSongbook(collection.id, checked === true)
                       }
@@ -151,23 +159,6 @@ export function ChartToolbar({
               </MenuPopup>
             </Menu>
 
-            <div className="flex items-center gap-1">
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => onTransposeStep(-1)}
-              >
-                -1
-              </Button>
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => onTransposeStep(1)}
-              >
-                +1
-              </Button>
-            </div>
-
             <Select
               items={keyItems}
               value={song.key}
@@ -177,7 +168,7 @@ export function ChartToolbar({
                 }
               }}
             >
-              <SelectTrigger size="sm" className="w-24">
+              <SelectTrigger size="sm" className="w-[4.5rem] min-w-0">
                 <SelectValue />
               </SelectTrigger>
               <SelectPopup>
@@ -189,7 +180,27 @@ export function ChartToolbar({
               </SelectPopup>
             </Select>
 
+            <div className="flex items-center gap-1">
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => onTransposeStep(-1)}
+                aria-label="Transpose Down"
+              >
+                -1
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => onTransposeStep(1)}
+                aria-label="Transpose Up"
+              >
+                +1
+              </Button>
+            </div>
+
             <Button size="sm" variant="outline" onClick={onResetKey}>
+              <ArrowCounterClockwiseIcon />
               Reset to Original Key
             </Button>
           </>
@@ -222,14 +233,12 @@ export function ChartToolbar({
             </Group>
           </TooltipProvider>
         ) : null}
-        <Button size="sm" variant="outline" onClick={onImportChart}>
-          Import Chart
-        </Button>
         <ThemeSelector />
         <Menu>
           <MenuTrigger
             render={<Button size="sm" variant="outline" loading={exporting} />}
           >
+            <DownloadSimpleIcon />
             Export
           </MenuTrigger>
           <MenuPopup align="end">

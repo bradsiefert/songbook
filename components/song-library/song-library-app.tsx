@@ -1,6 +1,11 @@
 "use client";
 
 import {
+  ArrowCounterClockwiseIcon,
+  FolderPlusIcon,
+  TrashIcon,
+} from "@phosphor-icons/react";
+import {
   useEffect,
   useMemo,
   useRef,
@@ -163,6 +168,7 @@ export function SongLibraryApp() {
         onSelectSong={selectSong}
         onSelectAllSongs={() => setActiveCollectionId(null)}
         onSelectCollection={setActiveCollectionId}
+        onImportChart={() => setImportOpen(true)}
         onNewSong={() => {
           const song = createEmptySong(
             activeCollectionId ? [activeCollectionId] : [],
@@ -258,7 +264,6 @@ export function SongLibraryApp() {
           }}
           onExportJson={handleExportJson}
           onResetLibrary={() => setResetOpen(true)}
-          onImportChart={() => setImportOpen(true)}
         />
         <input
           ref={importRef}
@@ -370,6 +375,7 @@ export function SongLibraryApp() {
                 setFolderOpen(false);
               }}
             >
+              <FolderPlusIcon />
               Create Songbook
             </Button>
           </DialogFooter>
@@ -411,6 +417,7 @@ export function SongLibraryApp() {
                 setSongToDelete(null);
               }}
             >
+              <TrashIcon />
               Delete
             </Button>
           </AlertDialogFooter>
@@ -440,6 +447,7 @@ export function SongLibraryApp() {
                 setActiveCollectionId(null);
               }}
             >
+              <ArrowCounterClockwiseIcon />
               Reset to Defaults
             </Button>
           </AlertDialogFooter>

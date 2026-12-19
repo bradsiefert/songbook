@@ -1,5 +1,12 @@
 "use client";
 
+import {
+  ArrowLeftIcon,
+  ArrowsClockwiseIcon,
+  CopyIcon,
+  LinkIcon,
+  PlusIcon,
+} from "@phosphor-icons/react";
 import { useCallback, useMemo, useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -298,6 +305,7 @@ export function ImportChartDialog({
                       void handleUrl();
                     }}
                   >
+                    <LinkIcon />
                     Read URL
                   </Button>
                 </div>
@@ -324,18 +332,32 @@ export function ImportChartDialog({
               onOpenChange(false);
             }}
           >
-            {result ? "Back" : "Cancel"}
+            {result ? (
+              <>
+                <ArrowLeftIcon />
+                Back
+              </>
+            ) : (
+              "Cancel"
+            )}
           </Button>
           {result ? (
             match ? (
               <>
                 <Button variant="outline" onClick={() => commit("add")}>
+                  <CopyIcon />
                   Add Copy
                 </Button>
-                <Button onClick={() => commit("replace")}>Replace</Button>
+                <Button onClick={() => commit("replace")}>
+                  <ArrowsClockwiseIcon />
+                  Replace
+                </Button>
               </>
             ) : (
-              <Button onClick={() => commit("add")}>Add to Songbook</Button>
+              <Button onClick={() => commit("add")}>
+                <PlusIcon />
+                Add to Songbook
+              </Button>
             )
           ) : null}
         </DialogFooter>

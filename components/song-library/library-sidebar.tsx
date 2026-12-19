@@ -9,6 +9,7 @@ import {
   MusicNoteIcon,
   MusicNotesPlusIcon,
   StarIcon,
+  UploadSimpleIcon,
 } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { SongbookMark } from "@/components/song-library/songbook-mark";
@@ -18,6 +19,7 @@ import {
   CollapsiblePanel,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import { Group } from "@/components/ui/group";
 import { Kbd } from "@/components/ui/kbd";
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "@/components/ui/menu";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -159,6 +161,7 @@ export function LibrarySidebar({
   onSelectAllSongs,
   onSelectCollection,
   onNewSong,
+  onImportChart,
   onNewSongbook,
   onEditSong,
   onDeleteSong,
@@ -173,6 +176,7 @@ export function LibrarySidebar({
   onSelectAllSongs: () => void;
   onSelectCollection: (collectionId: string) => void;
   onNewSong: () => void;
+  onImportChart: () => void;
   onNewSongbook: () => void;
   onEditSong: (songId: string, collectionId: string | null) => void;
   onDeleteSong: (songId: string) => void;
@@ -208,15 +212,36 @@ export function LibrarySidebar({
           <Kbd>⌘K</Kbd>
         </Button>
         <div className="flex gap-2">
-          <Button
-            size="sm"
-            variant="outline"
-            className="flex-1"
-            onClick={onNewSong}
-          >
-            <MusicNotesPlusIcon />
-            New Song
-          </Button>
+          <Group className="min-w-0 flex-1">
+            <Button
+              size="sm"
+              variant="outline"
+              className="min-w-0 flex-1"
+              onClick={onNewSong}
+            >
+              <MusicNotesPlusIcon />
+              New Song
+            </Button>
+            <Menu>
+              <MenuTrigger
+                render={
+                  <Button
+                    size="icon-sm"
+                    variant="outline"
+                    aria-label="New Song Menu"
+                  />
+                }
+              >
+                <CaretDownIcon />
+              </MenuTrigger>
+              <MenuPopup align="start">
+                <MenuItem onClick={onImportChart}>
+                  <UploadSimpleIcon />
+                  Import
+                </MenuItem>
+              </MenuPopup>
+            </Menu>
+          </Group>
           <Button
             size="sm"
             variant="outline"
