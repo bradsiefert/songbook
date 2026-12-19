@@ -1,3 +1,5 @@
 import type { BundledSong } from "@/lib/import/types";
 
-export const BUNDLED_SONGS: BundledSong[] = [];
+import song_wildflowers from "./wildflowers.json";
+
+export const BUNDLED_SONGS: BundledSong[] = [song_wildflowers];

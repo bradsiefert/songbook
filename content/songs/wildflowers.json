@@ -1,0 +1,112 @@
+{
+  "id": "wildflowers",
+  "title": "Wildflowers",
+  "artist": "Dolly Parton, Linda Ronstadt & Emmylou Harris",
+  "collectionIds": [
+    "family-singalong"
+  ],
+  "key": "Bb",
+  "timeSignature": "2/2",
+  "bpm": "91",
+  "sourceLabel": "Ultimate Guitar",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/dolly-parton/wildflowers-chords-1468845",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "Bb  Bb  Eb  Bb  Bb  F  Eb  Bb"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "    Bb                          Eb           Bb",
+        "The hills were alive with wild flowers and I",
+        "       Bb          F7     Eb   Bb",
+        "Was as wild, even wilder than they",
+        "       Bb                            Eb           Bb",
+        "For at least I could run, they just died in the sun",
+        "        Bb             F7    Eb   Bb",
+        "And I refused to just wither in place"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "       Eb                          Bb",
+        "Just a wild mountain rose needing freedoms to grow",
+        "     Eb                         Bb    F7",
+        "So I ran fearing not where I'd go-o-o",
+        "       Bb                        Eb         Bb",
+        "When a flower grows wild it can always survive",
+        "    Bb             F7       Eb     Bb",
+        "Wildflowers don't care where they grow"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "        Bb                     Eb              Bb",
+        "And the flowers I knew in the fields where I grew",
+        "        Bb          F7     Eb   Bb",
+        "Were content to be lost in the crowd",
+        "          Bb                       Eb           Bb",
+        "They were common and close, I had no room for growth",
+        "      Bb         F7      Eb     Bb",
+        "And I wanted so much to branch out"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "       Eb                     Bb",
+        "So I uprooted myself from my home ground and left",
+        "        Eb                        Bb      F7",
+        "Took my dreams and I took to the roa-oa-oad",
+        "       Bb                        Eb         Bb",
+        "When a flower grows wild it can always survive",
+        "    Bb             F7       Eb     Bb",
+        "Wildflowers don't care where they grow"
+      ]
+    },
+    {
+      "label": "[Verse 3]",
+      "lines": [
+        "       Bb                      Eb          Bb",
+        "I grew up fast and wild and I never felt right",
+        "     Bb         F7      Eb     Bb",
+        "In a garden so different from me",
+        "       Bb                      Eb            Bb",
+        "I just never belonged, I just longed to be gone",
+        "       Bb          F7    Eb   Bb",
+        "So the garden one day set me free"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "            Eb                            Bb",
+        "I hitched a ride with the wind and since he was my friend",
+        "       Eb                         Bb    F7",
+        "I just let him decide where we'd go-o-o",
+        "       Bb                        Eb         Bb",
+        "When a flower grows wild it can always survive",
+        "    Bb             F7       Eb     Bb",
+        "Wildflowers don't care where they grow"
+      ]
+    },
+    {
+      "label": "[Final Chorus]",
+      "lines": [
+        "       Eb                          Bb",
+        "Just a wild rambling rose seeking mysteries untold",
+        "     Eb                         Bb     F7",
+        "No regrets for the path that I cho-o-ose",
+        "       Bb                        Eb         Bb",
+        "When a flower grows wild it can always survive",
+        "    Bb             F7       Eb     Bb",
+        "Wildflowers don't care where they grow"
+      ]
+    }
+  ]
+}
