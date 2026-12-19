@@ -29,6 +29,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { ThemeSelector } from "@/components/song-library/theme-selector";
 import { KEY_OPTIONS } from "@/lib/chords/keys";
 import type { Collection, Song } from "@/lib/library/types";
 
@@ -224,6 +225,7 @@ export function ChartToolbar({
         <Button size="sm" variant="outline" onClick={onImportChart}>
           Import Chart
         </Button>
+        <ThemeSelector />
         <Menu>
           <MenuTrigger
             render={<Button size="sm" variant="outline" loading={exporting} />}

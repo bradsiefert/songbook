@@ -59,7 +59,9 @@
 }
 
 .dark[data-ui-preset="coss-default"],
-.dark [data-ui-preset="coss-default"] {
+.dark-page[data-ui-preset="coss-default"],
+.dark [data-ui-preset="coss-default"],
+.dark-page [data-ui-preset="coss-default"] {
   --destructive-foreground: var(--color-red-400);
   --destructive-outline-border: var(--input);
   --destructive-outline-foreground: var(--destructive-foreground);

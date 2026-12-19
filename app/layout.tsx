@@ -1,18 +1,18 @@
-import type { Metadata } from "next"
-import { ThemeProvider } from "@/components/theme-provider"
-import { inter, paperMono, sourceSans } from "@/app/fonts"
-import { cn } from "@/lib/utils"
-import "./globals.css"
+import type { Metadata } from "next";
+import { ThemeProvider } from "@/components/theme-provider";
+import { inter, paperMono, sourceSans } from "@/app/fonts";
+import { cn } from "@/lib/utils";
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Songbook",
   description: "Browse, edit, transpose, and export chord charts.",
-}
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   return (
     <html
@@ -30,5 +30,5 @@ export default function RootLayout({
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
-  )
+  );
 }

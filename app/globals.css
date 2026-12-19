@@ -118,7 +118,7 @@
   --color-rose-950: var(--palette-rose-950);
 }
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is(.dark *, .dark-page *));
 
 @theme inline {
   --animate-skeleton: skeleton 2s -1s infinite linear;
@@ -354,7 +354,9 @@
 }
 
 .dark:not([data-ui-preset="coss-default"]),
-.dark [data-ui-preset="custom"] {
+.dark-page:not([data-ui-preset="coss-default"]),
+.dark [data-ui-preset="custom"],
+.dark-page [data-ui-preset="custom"] {
   --destructive-foreground: var(--color-red-500);
   --destructive-outline-border: var(--color-red-400);
   --destructive-outline-foreground: var(--color-red-400);
@@ -690,6 +692,12 @@ html[data-palette="gds"][data-neutral="light"] {
   html {
     @apply font-sans;
     scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark,
+  html.dark-page {
+    color-scheme: dark;
   }
 }
 
@@ -731,9 +739,24 @@ body {
   padding: 52pt 36pt 48pt 0;
   background: #fff;
   color: #111;
+  color-scheme: light;
   box-shadow:
     0 1px 2px rgb(0 0 0 / 6%),
     0 12px 32px rgb(0 0 0 / 8%);
+}
+
+.dark-page .chart-page {
+  background: #161616;
+  color: #f2f2f2;
+  color-scheme: dark;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 24%),
+    0 12px 32px rgb(0 0 0 / 36%);
+}
+
+.dark-page .chart-field:focus,
+.dark-page .chart-meta-field:focus {
+  background: rgb(255 255 255 / 8%);
 }
 
 .chart-header {
