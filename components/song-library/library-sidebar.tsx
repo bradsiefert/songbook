@@ -4,8 +4,13 @@ import {
   CaretDownIcon,
   DotsThreeIcon,
   FolderIcon,
+  FolderPlusIcon,
+  MagnifyingGlassIcon,
   MusicNoteIcon,
+  MusicNotesPlusIcon,
+  StarIcon,
 } from "@phosphor-icons/react";
+import type { ReactNode } from "react";
 import { SongbookMark } from "@/components/song-library/songbook-mark";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,29 +18,12 @@ import {
   CollapsiblePanel,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { Input } from "@/components/ui/input";
+import { Kbd } from "@/components/ui/kbd";
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "@/components/ui/menu";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { FAVORITES_COLLECTION_ID } from "@/lib/library/seed";
 import type { Collection, Song } from "@/lib/library/types";
 import { cn } from "@/lib/utils";
-
-function songMatches(
-  song: Song,
-  query: string,
-  collections: Collection[],
-): boolean {
-  if (!query) {
-    return true;
-  }
-  const songbookNames = collections
-    .filter((collection) => song.collectionIds.includes(collection.id))
-    .map((collection) => collection.name.toLowerCase());
-  return (
-    song.title.toLowerCase().includes(query) ||
-    song.artist.toLowerCase().includes(query) ||
-    songbookNames.some((name) => name.includes(query))
-  );
-}
 
 function SongRow({
   song,
@@ -43,31 +31,31 @@ function SongRow({
   onSelectSong,
   onEditSong,
   onDeleteSong,
+  onToggleFavorite,
 }: {
   song: Song;
   selectedSongId: string | null;
   onSelectSong: (songId: string) => void;
   onEditSong: (songId: string) => void;
   onDeleteSong: (songId: string) => void;
+  onToggleFavorite: (songId: string) => void;
 }) {
   const artist = song.artist.trim();
+  const isFavorite = song.collectionIds.includes(FAVORITES_COLLECTION_ID);
 
   return (
     <li className="song-row">
       <button
         type="button"
+        aria-current={selectedSongId === song.id ? "true" : undefined}
         onClick={() => onSelectSong(song.id)}
-        className={cn(
-          "song-row-main flex w-full min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 pe-8 text-left text-sm hover:bg-sidebar-accent",
-          selectedSongId === song.id &&
-            "bg-sidebar-accent font-medium text-sidebar-accent-foreground",
-        )}
+        className="song-row-main flex w-full min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 pe-8 text-left text-sm hover:bg-sidebar-accent"
       >
-        <MusicNoteIcon className="size-3.5 opacity-70" />
+        <MusicNoteIcon className="size-4 shrink-0 opacity-70" />
         <span className="min-w-0 flex-1">
           <span className="block truncate">{song.title}</span>
           {artist ? (
-            <span className="text-muted-foreground block truncate text-xs font-normal">
+            <span className="song-row-artist text-muted-foreground block truncate text-xs font-normal">
               {artist}
             </span>
           ) : null}
@@ -88,6 +76,9 @@ function SongRow({
           </MenuTrigger>
           <MenuPopup align="end">
             <MenuItem onClick={() => onEditSong(song.id)}>Edit</MenuItem>
+            <MenuItem onClick={() => onToggleFavorite(song.id)}>
+              {isFavorite ? "Remove from Favorites" : "Add to Favorites"}
+            </MenuItem>
             <MenuItem
               variant="destructive"
               onClick={() => onDeleteSong(song.id)}
@@ -101,13 +92,69 @@ function SongRow({
   );
 }
 
+function SongGroup({
+  label,
+  icon,
+  songs,
+  selectedSongId,
+  active,
+  defaultOpen = false,
+  onSelectGroup,
+  onSelectSong,
+  onEditSong,
+  onDeleteSong,
+  onToggleFavorite,
+}: {
+  label: string;
+  icon: ReactNode;
+  songs: Song[];
+  selectedSongId: string | null;
+  active: boolean;
+  defaultOpen?: boolean;
+  onSelectGroup: () => void;
+  onSelectSong: (songId: string) => void;
+  onEditSong: (songId: string) => void;
+  onDeleteSong: (songId: string) => void;
+  onToggleFavorite: (songId: string) => void;
+}) {
+  return (
+    <Collapsible defaultOpen={defaultOpen}>
+      <CollapsibleTrigger
+        className={cn(
+          "library-group-trigger flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm hover:bg-sidebar-accent",
+          active && "bg-sidebar-accent/60",
+        )}
+        onClick={onSelectGroup}
+      >
+        <CaretDownIcon className="library-group-caret size-3.5 opacity-70" />
+        {icon}
+        <span className="truncate font-medium">{label}</span>
+      </CollapsibleTrigger>
+      <CollapsiblePanel>
+        <ul className="library-song-list mb-1 flex flex-col gap-0.5">
+          {songs.map((song) => (
+            <SongRow
+              key={song.id}
+              song={song}
+              selectedSongId={selectedSongId}
+              onSelectSong={onSelectSong}
+              onEditSong={onEditSong}
+              onDeleteSong={onDeleteSong}
+              onToggleFavorite={onToggleFavorite}
+            />
+          ))}
+        </ul>
+      </CollapsiblePanel>
+    </Collapsible>
+  );
+}
+
 export function LibrarySidebar({
   collections,
   songs,
   selectedSongId,
   activeCollectionId,
-  query,
-  onQueryChange,
+  onOpenSearch,
   onSelectSong,
   onSelectAllSongs,
   onSelectCollection,
@@ -115,13 +162,13 @@ export function LibrarySidebar({
   onNewSongbook,
   onEditSong,
   onDeleteSong,
+  onToggleFavorite,
 }: {
   collections: Collection[];
   songs: Song[];
   selectedSongId: string | null;
   activeCollectionId: string | null;
-  query: string;
-  onQueryChange: (value: string) => void;
+  onOpenSearch: () => void;
   onSelectSong: (songId: string, collectionId: string | null) => void;
   onSelectAllSongs: () => void;
   onSelectCollection: (collectionId: string) => void;
@@ -129,10 +176,16 @@ export function LibrarySidebar({
   onNewSongbook: () => void;
   onEditSong: (songId: string, collectionId: string | null) => void;
   onDeleteSong: (songId: string) => void;
+  onToggleFavorite: (songId: string) => void;
 }) {
-  const normalized = query.trim().toLowerCase();
-  const allSongs = songs.filter((song) =>
-    songMatches(song, normalized, collections),
+  const favorites = collections.find(
+    (collection) => collection.id === FAVORITES_COLLECTION_ID,
+  );
+  const songbooks = collections.filter(
+    (collection) => collection.id !== FAVORITES_COLLECTION_ID,
+  );
+  const favoriteSongs = songs.filter((song) =>
+    song.collectionIds.includes(FAVORITES_COLLECTION_ID),
   );
 
   return (
@@ -142,12 +195,18 @@ export function LibrarySidebar({
           <SongbookMark className="size-5" />
           Songbook
         </div>
-        <Input
-          value={query}
-          onChange={(event) => onQueryChange(event.target.value)}
-          placeholder="Search songs and songbooks"
-          aria-label="Search Songs"
-        />
+        <Button
+          size="sm"
+          variant="outline"
+          className="w-full justify-between"
+          onClick={onOpenSearch}
+        >
+          <span className="flex items-center gap-2">
+            <MagnifyingGlassIcon />
+            Search
+          </span>
+          <Kbd>⌘K</Kbd>
+        </Button>
         <div className="flex gap-2">
           <Button
             size="sm"
@@ -155,6 +214,7 @@ export function LibrarySidebar({
             className="flex-1"
             onClick={onNewSong}
           >
+            <MusicNotesPlusIcon />
             New Song
           </Button>
           <Button
@@ -163,6 +223,7 @@ export function LibrarySidebar({
             className="flex-1"
             onClick={onNewSongbook}
           >
+            <FolderPlusIcon />
             New Songbook
           </Button>
         </div>
@@ -170,83 +231,54 @@ export function LibrarySidebar({
 
       <ScrollArea className="min-h-0 flex-1">
         <div className="flex flex-col gap-1 px-2 pb-4">
-          {normalized && allSongs.length === 0 ? null : (
-            <Collapsible defaultOpen>
-              <CollapsibleTrigger
-                className={cn(
-                  "flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm hover:bg-sidebar-accent",
-                  activeCollectionId === null && "bg-sidebar-accent/60",
-                )}
-                onClick={onSelectAllSongs}
-              >
-                <CaretDownIcon className="size-3.5 opacity-70" />
-                <MusicNoteIcon className="size-4 opacity-80" />
-                <span className="truncate font-medium">All Songs</span>
-              </CollapsibleTrigger>
-              <CollapsiblePanel>
-                <ul className="mb-1 ml-4 flex flex-col gap-0.5">
-                  {allSongs.map((song) => (
-                    <SongRow
-                      key={song.id}
-                      song={song}
-                      selectedSongId={selectedSongId}
-                      onSelectSong={(songId) => onSelectSong(songId, null)}
-                      onEditSong={(songId) => onEditSong(songId, null)}
-                      onDeleteSong={onDeleteSong}
-                    />
-                  ))}
-                </ul>
-              </CollapsiblePanel>
-            </Collapsible>
-          )}
+          <SongGroup
+            label="All Songs"
+            icon={<MusicNoteIcon className="size-4 opacity-80" />}
+            songs={songs}
+            selectedSongId={selectedSongId}
+            active={false}
+            onSelectGroup={onSelectAllSongs}
+            onSelectSong={(songId) => onSelectSong(songId, null)}
+            onEditSong={(songId) => onEditSong(songId, null)}
+            onDeleteSong={onDeleteSong}
+            onToggleFavorite={onToggleFavorite}
+          />
 
-          {collections.map((collection) => {
-            const collectionSongs = songs.filter((song) => {
-              if (!song.collectionIds.includes(collection.id)) {
-                return false;
-              }
-              return songMatches(song, normalized, collections);
-            });
+          {favorites ? (
+            <SongGroup
+              label={favorites.name}
+              icon={<StarIcon className="size-4 opacity-80" />}
+              songs={favoriteSongs}
+              selectedSongId={selectedSongId}
+              active={activeCollectionId === favorites.id}
+              onSelectGroup={() => onSelectCollection(favorites.id)}
+              onSelectSong={(songId) => onSelectSong(songId, favorites.id)}
+              onEditSong={(songId) => onEditSong(songId, favorites.id)}
+              onDeleteSong={onDeleteSong}
+              onToggleFavorite={onToggleFavorite}
+            />
+          ) : null}
 
-            if (normalized && collectionSongs.length === 0) {
-              return null;
-            }
+          {songbooks.map((collection) => {
+            const collectionSongs = songs.filter((song) =>
+              song.collectionIds.includes(collection.id),
+            );
 
             return (
-              <Collapsible key={collection.id} defaultOpen>
-                <CollapsibleTrigger
-                  className={cn(
-                    "flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm hover:bg-sidebar-accent",
-                    activeCollectionId === collection.id &&
-                      "bg-sidebar-accent/60",
-                  )}
-                  onClick={() => onSelectCollection(collection.id)}
-                >
-                  <CaretDownIcon className="size-3.5 opacity-70" />
-                  <FolderIcon className="size-4 opacity-80" />
-                  <span className="truncate font-medium">
-                    {collection.name}
-                  </span>
-                </CollapsibleTrigger>
-                <CollapsiblePanel>
-                  <ul className="mb-1 ml-4 flex flex-col gap-0.5">
-                    {collectionSongs.map((song) => (
-                      <SongRow
-                        key={`${collection.id}-${song.id}`}
-                        song={song}
-                        selectedSongId={selectedSongId}
-                        onSelectSong={(songId) =>
-                          onSelectSong(songId, collection.id)
-                        }
-                        onEditSong={(songId) =>
-                          onEditSong(songId, collection.id)
-                        }
-                        onDeleteSong={onDeleteSong}
-                      />
-                    ))}
-                  </ul>
-                </CollapsiblePanel>
-              </Collapsible>
+              <SongGroup
+                key={collection.id}
+                label={collection.name}
+                icon={<FolderIcon className="size-4 opacity-80" />}
+                songs={collectionSongs}
+                selectedSongId={selectedSongId}
+                active={activeCollectionId === collection.id}
+                defaultOpen
+                onSelectGroup={() => onSelectCollection(collection.id)}
+                onSelectSong={(songId) => onSelectSong(songId, collection.id)}
+                onEditSong={(songId) => onEditSong(songId, collection.id)}
+                onDeleteSong={onDeleteSong}
+                onToggleFavorite={onToggleFavorite}
+              />
             );
           })}
         </div>

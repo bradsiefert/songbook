@@ -1,10 +1,17 @@
 "use client";
 
-import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { ChartDocument } from "@/components/song-library/chart-document";
 import { ChartToolbar } from "@/components/song-library/chart-toolbar";
 import { ImportChartDialog } from "@/components/song-library/import-chart-dialog";
 import { LibrarySidebar } from "@/components/song-library/library-sidebar";
+import { SongSearchDialog } from "@/components/song-library/song-search-dialog";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -36,6 +43,7 @@ import {
   removeSong,
   replaceSong,
   resetTranspose,
+  toggleFavorite,
   transposeByStep,
   transposeToKey,
 } from "@/lib/library/ops";
@@ -60,8 +68,8 @@ export function SongLibraryApp() {
     getLibrarySnapshot,
     getLibraryServerSnapshot,
   );
-  const [query, setQuery] = useState("");
   const [editing, setEditing] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [activeCollectionId, setActiveCollectionId] = useState<string | null>(
     null,
   );
@@ -79,6 +87,31 @@ export function SongLibraryApp() {
       library.songs.find((song) => song.id === library.selectedSongId) ?? null,
     [library],
   );
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() !== "k") {
+        return;
+      }
+      if (!(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey) {
+        return;
+      }
+      event.preventDefault();
+      setSearchOpen(true);
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const selectSong = (songId: string, collectionId: string | null) => {
+    setActiveCollectionId(collectionId);
+    setLibraryState((current) => ({
+      ...current,
+      selectedSongId: songId,
+    }));
+    setEditing(false);
+  };
 
   const updateSong = (song: Song) => {
     setLibraryState((current) => replaceSong(current, song));
@@ -126,16 +159,8 @@ export function SongLibraryApp() {
         songs={library.songs}
         selectedSongId={library.selectedSongId}
         activeCollectionId={activeCollectionId}
-        query={query}
-        onQueryChange={setQuery}
-        onSelectSong={(songId, collectionId) => {
-          setActiveCollectionId(collectionId);
-          setLibraryState((current) => ({
-            ...current,
-            selectedSongId: songId,
-          }));
-          setEditing(false);
-        }}
+        onOpenSearch={() => setSearchOpen(true)}
+        onSelectSong={selectSong}
         onSelectAllSongs={() => setActiveCollectionId(null)}
         onSelectCollection={setActiveCollectionId}
         onNewSong={() => {
@@ -165,6 +190,13 @@ export function SongLibraryApp() {
           setSongToDelete(
             library.songs.find((song) => song.id === songId) ?? null,
           );
+        }}
+        onToggleFavorite={(songId) => {
+          const song = library.songs.find((item) => item.id === songId);
+          if (!song) {
+            return;
+          }
+          updateSong(toggleFavorite(song));
         }}
       />
 
@@ -267,6 +299,17 @@ export function SongLibraryApp() {
           </div>
         )}
       </main>
+
+      <SongSearchDialog
+        open={searchOpen}
+        songs={library.songs}
+        collections={library.collections}
+        onOpenChange={setSearchOpen}
+        onSelectSong={(songId) => {
+          selectSong(songId, null);
+          setSearchOpen(false);
+        }}
+      />
 
       <ImportChartDialog
         open={importOpen}

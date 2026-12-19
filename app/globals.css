@@ -873,6 +873,24 @@ body {
   background: rgb(17 17 17 / 5%);
 }
 
+.library-song-list {
+  margin-inline-start: calc(0.875rem + 0.5rem);
+}
+
+.library-group-caret {
+  transform: rotate(-90deg);
+}
+
+.library-group-trigger[data-panel-open] .library-group-caret {
+  transform: rotate(0deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .library-group-caret {
+    transition: transform 160ms ease-out;
+  }
+}
+
 .song-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -886,6 +904,24 @@ body {
 
 .song-row-main {
   min-inline-size: 0;
+}
+
+.song-row-main[aria-current="true"] {
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+  font-weight: 500;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .song-row-main[aria-current="true"]:hover {
+    background: color-mix(in oklab, var(--primary) 16%, transparent);
+  }
+}
+
+@media (forced-colors: active) {
+  .song-row-main[aria-current="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }
 
 .song-row-actions {
