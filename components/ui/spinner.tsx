@@ -1,15 +1,15 @@
 "use client";
 
-import { CircleNotchIcon } from "@phosphor-icons/react";
+import { LoaderCircle } from "lucide-react";
 import type React from "react";
 import { cn } from "@/lib/utils";
 
 export function Spinner({
   className,
   ...props
-}: React.ComponentProps<typeof CircleNotchIcon>): React.ReactElement {
+}: React.ComponentProps<typeof LoaderCircle>): React.ReactElement {
   return (
-    <CircleNotchIcon
+    <LoaderCircle
       aria-label="Loading"
       className={cn("animate-spin", className)}
       role="status"

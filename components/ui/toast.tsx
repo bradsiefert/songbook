@@ -2,22 +2,22 @@
 
 import { Toast } from "@base-ui/react/toast";
 import {
-  CheckCircleIcon,
-  CircleNotchIcon,
-  InfoIcon,
-  WarningCircleIcon,
-  WarningIcon,
-} from "@phosphor-icons/react";
+  CircleAlert,
+  CircleCheck,
+  Info,
+  LoaderCircle,
+  TriangleAlert,
+} from "lucide-react";
 import type React from "react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 
 const TOAST_ICONS = {
-  error: WarningCircleIcon,
-  info: InfoIcon,
-  loading: CircleNotchIcon,
-  success: CheckCircleIcon,
-  warning: WarningIcon,
+  error: CircleAlert,
+  info: Info,
+  loading: LoaderCircle,
+  success: CircleCheck,
+  warning: TriangleAlert,
 } as const;
 
 type SwipeDirection = "up" | "down" | "left" | "right";

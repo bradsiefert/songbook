@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  CaretLeftIcon,
-  CaretRightIcon,
-  CaretUpDownIcon,
-} from "@phosphor-icons/react";
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import type * as React from "react";
 import { DayPicker } from "react-day-picker";
 import { cn } from "@/lib/utils";
@@ -81,7 +77,7 @@ export function Calendar({
     }): React.ReactElement => {
       if (orientation === "left") {
         return (
-          <CaretLeftIcon
+          <ChevronLeft
             className={cn(className, "rtl:rotate-180")}
             {...props}
             aria-hidden="true"
@@ -91,7 +87,7 @@ export function Calendar({
 
       if (orientation === "right") {
         return (
-          <CaretRightIcon
+          <ChevronRight
             className={cn(className, "rtl:rotate-180")}
             {...props}
             aria-hidden="true"
@@ -100,7 +96,7 @@ export function Calendar({
       }
 
       return (
-        <CaretUpDownIcon
+        <ChevronDown
           className={className}
           {...props}
           aria-hidden="true"

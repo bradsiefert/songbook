@@ -2,7 +2,7 @@
 
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { CaretRightIcon, DotsThreeIcon } from "@phosphor-icons/react";
+import { ChevronRight, Ellipsis } from "lucide-react";
 import type * as React from "react";
 import { cn } from "@/lib/utils";
 
@@ -85,7 +85,7 @@ export function BreadcrumbSeparator({
       role="presentation"
       {...props}
     >
-      {children ?? <CaretRightIcon />}
+      {children ?? <ChevronRight />}
     </li>
   );
 }
@@ -102,7 +102,7 @@ export function BreadcrumbEllipsis({
       role="presentation"
       {...props}
     >
-      <DotsThreeIcon className="size-4" />
+      <Ellipsis className="size-4" />
       <span className="sr-only">More</span>
     </span>
   );

@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  ArrowLeftIcon,
-  ArrowsClockwiseIcon,
-  CopyIcon,
-  LinkIcon,
-  PlusIcon,
-} from "@phosphor-icons/react";
+import { ArrowLeft, Copy, Link, Plus, RefreshCw } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -305,7 +299,7 @@ export function ImportChartDialog({
                       void handleUrl();
                     }}
                   >
-                    <LinkIcon />
+                    <Link />
                     Read URL
                   </Button>
                 </div>
@@ -334,7 +328,7 @@ export function ImportChartDialog({
           >
             {result ? (
               <>
-                <ArrowLeftIcon />
+                <ArrowLeft />
                 Back
               </>
             ) : (
@@ -345,17 +339,17 @@ export function ImportChartDialog({
             match ? (
               <>
                 <Button variant="outline" onClick={() => commit("add")}>
-                  <CopyIcon />
+                  <Copy />
                   Add Copy
                 </Button>
                 <Button onClick={() => commit("replace")}>
-                  <ArrowsClockwiseIcon />
+                  <RefreshCw />
                   Replace
                 </Button>
               </>
             ) : (
               <Button onClick={() => commit("add")}>
-                <PlusIcon />
+                <Plus />
                 Add to Songbook
               </Button>
             )

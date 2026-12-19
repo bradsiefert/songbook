@@ -2,11 +2,7 @@
 
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import {
-  CaretLeftIcon,
-  CaretRightIcon,
-  DotsThreeIcon,
-} from "@phosphor-icons/react";
+import { ChevronLeft, ChevronRight, Ellipsis } from "lucide-react";
 import type * as React from "react";
 import { cn } from "@/lib/utils";
 import { type Button, buttonVariants } from "@/components/ui/button";
@@ -89,7 +85,7 @@ export function PaginationPrevious({
       size="default"
       {...props}
     >
-      <CaretLeftIcon className="sm:-ms-1" />
+      <ChevronLeft className="sm:-ms-1" />
       <span className="max-sm:hidden">Previous</span>
     </PaginationLink>
   );
@@ -107,7 +103,7 @@ export function PaginationNext({
       {...props}
     >
       <span className="max-sm:hidden">Next</span>
-      <CaretRightIcon className="sm:-me-1" />
+      <ChevronRight className="sm:-me-1" />
     </PaginationLink>
   );
 }
@@ -123,7 +119,7 @@ export function PaginationEllipsis({
       data-slot="pagination-ellipsis"
       {...props}
     >
-      <DotsThreeIcon className="size-5 sm:size-4" />
+      <Ellipsis className="size-5 sm:size-4" />
       <span className="sr-only">More pages</span>
     </span>
   );

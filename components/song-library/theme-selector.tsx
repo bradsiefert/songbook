@@ -1,6 +1,6 @@
 "use client";
 
-import { MoonIcon, MoonStarsIcon, SunIcon } from "@phosphor-icons/react";
+import { Moon, MoonStar, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
@@ -42,11 +42,11 @@ function getMountedServerSnapshot() {
 function ThemeIcon({ theme }: { theme: ThemeOption }) {
   switch (theme) {
     case "light":
-      return <SunIcon />;
+      return <Sun />;
     case "dark":
-      return <MoonIcon />;
+      return <Moon />;
     case "dark-page":
-      return <MoonStarsIcon />;
+      return <MoonStar />;
     default: {
       const exhaustive: never = theme;
       return exhaustive;

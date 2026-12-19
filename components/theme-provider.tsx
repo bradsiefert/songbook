@@ -1,5 +1,6 @@
 "use client";
 
+import { LucideProvider } from "lucide-react";
 import * as React from "react";
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes";
 
@@ -26,7 +27,7 @@ function ThemeProvider({
     >
       <ThemeHotkey />
       <ThemeMigration />
-      {children}
+      <LucideProvider strokeWidth={1.5}>{children}</LucideProvider>
     </NextThemesProvider>
   );
 }
