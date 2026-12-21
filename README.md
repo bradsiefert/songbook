@@ -1,4 +1,4 @@
-# Songbook
+# Brad's Songbook
 
 Browse, edit, transpose, and export chord charts in Brad Siefert's Current Template layout.
 

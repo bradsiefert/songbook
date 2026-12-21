@@ -107,7 +107,7 @@ export async function exportSongPdf(
   pdfDoc.registerFontkit(fontkit as Parameters<PDFDocument["registerFontkit"]>[0])
   pdfDoc.setTitle(song.title)
   pdfDoc.setAuthor(song.artist)
-  pdfDoc.setCreator("Songbook")
+  pdfDoc.setCreator("Brad's Songbook")
 
   const interRegular = await pdfDoc.embedFont(toUint8Array(fonts.interRegular), {
     subset: true,
