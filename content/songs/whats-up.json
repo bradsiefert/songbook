@@ -1,0 +1,140 @@
+{
+  "id": "whats-up",
+  "title": "What's Up?",
+  "artist": "4 Non Blondes",
+  "collectionIds": [
+    "potluck"
+  ],
+  "key": "A",
+  "timeSignature": "4/4",
+  "bpm": "134",
+  "sourceLabel": "Ultimate Guitar (ver 1 & ver 2); SongBPM",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/4-non-blondes/whats-up-chords-268676",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "| A | Bm | D | Asus2 |",
+        "| A | Bm | D | Asus2 |"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "A",
+        "Twenty-five years and my life is still",
+        "Bm                                      D",
+        "Tryin' to get up that great big hill of hope",
+        "           Asus2",
+        "For a destination",
+        "A",
+        "I realized quickly when I knew I should",
+        "            Bm                                    D",
+        "That the world was made up of this brotherhood of man",
+        "                     Asus2",
+        "For whatever that means"
+      ]
+    },
+    {
+      "label": "[Pre-Chorus]",
+      "lines": [
+        "         A",
+        "And so I cry sometimes when I'm lying in bed",
+        "        Bm                                      D",
+        "Just to get it all out, what's in my head, then I",
+        "                       Asus2",
+        "I'm feeling a little peculiar",
+        "           A",
+        "And so I wake in the morning and I step outside",
+        "      Bm                                       D",
+        "And I take a deep breath and I get real high, and I",
+        "                                               Asus2",
+        "Scream from the top of my lungs, \"What's going on?\""
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "            A                  Bm",
+        "And I say, \"Hey yeah yeah hey, hey yeah yeah\"",
+        "         D                 Asus4",
+        "I said, \"Hey, what's going on?\"",
+        "            A                  Bm",
+        "And I say, \"Hey yeah yeah hey, hey yeah yeah\"",
+        "         D                 Asus2",
+        "I said, \"Hey, what's going on?\""
+      ]
+    },
+    {
+      "label": "[Interlude]",
+      "lines": [
+        "A      Bm    D     Asus4",
+        "Ooh,   ooh,  ooh",
+        "A      Bm    D     Asus4",
+        "Ooh,   ooh,  ooh"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "           A               Bm",
+        "And I try, oh my God, do I try",
+        "               D                 Asus4",
+        "I try all the time in this institution",
+        "A                          Bm",
+        "And I pray, oh my God, do I pray",
+        "                    D              Asus2",
+        "I pray every single day for a revolution"
+      ]
+    },
+    {
+      "label": "[Pre-Chorus]",
+      "lines": [
+        "         A",
+        "And so I cry sometimes when I'm lying in bed",
+        "        Bm                                      D",
+        "Just to get it all out, what's in my head, then I",
+        "                       Asus2",
+        "I'm feeling a little peculiar",
+        "           A",
+        "And so I wake in the morning and I step outside",
+        "      Bm                                       D",
+        "And I take a deep breath and I get real high, and I",
+        "                                               Asus2",
+        "Scream from the top of my lungs, \"What's going on?\""
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "            A                  Bm",
+        "And I say, \"Hey yeah yeah hey, hey yeah yeah\"",
+        "         D                 Asus4",
+        "I said, \"Hey, what's going on?\"",
+        "            A                  Bm",
+        "And I say, \"Hey yeah yeah hey, hey yeah yeah\"",
+        "         D                 Asus2",
+        "I said, \"Hey, what's going on?\"",
+        "            A                  Bm",
+        "And I say, \"Hey yeah yeah hey, hey yeah yeah\"",
+        "         D                 Asus2",
+        "I said, \"Hey, what's going on?\"",
+        "            A                  Bm",
+        "And I say, \"Hey yeah yeah hey, hey yeah yeah\"",
+        "         D                 Asus2",
+        "I said, \"Hey, what's going on?\""
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        "A",
+        "Twenty-five years and my life is still",
+        "Bm                                      D",
+        "Tryin' to get up that great big hill of hope",
+        "           Asus2",
+        "For a destination"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "o-i-love-you",
+  "title": "O, I Love You",
+  "artist": "Essie Jain",
+  "collectionIds": [
+    "potluck"
+  ],
+  "key": "F",
+  "timeSignature": "4/4",
+  "bpm": "67",
+  "sourceLabel": "Ultimate Guitar; Chordify; SongBPM",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/essie-jain/o-i-love-you-chords-5696822",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "| F | Gm7 | F/A | F/A | Bb | C | F | % |"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "| F | Gm7 | F/A | F/A | Bb | C | F | % |"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "        Dm    Dm       Bb    Bb",
+        "Hmm-hmm-hmm,   hmm-hmm-hmm",
+        "        F     F         C    C",
+        "Hmm-hmm-hmm,   hmm, hmm-hmm",
+        "        Dm    Dm       Bb    Bb",
+        "Hmm-hmm-hmm,   hmm-hmm-hmm",
+        "        F     F         C    C",
+        "Hmm-hmm-hmm,   hmm, hmm-hmm",
+        "C    C",
+        "     Hmm-hmm-hmm"
+      ]
+    },
+    {
+      "label": "[Post-Chorus]",
+      "lines": [
+        "| F | F | F | F |"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "F             Gm7           F/A     F/A",
+        "Hmm, hmm-hmm, hmm, hmm-hmm, hmm-hmm",
+        "    Bb   C        F           F",
+        "Hmm-hmm, hmm, hmm-hmm, hmm-hmm",
+        "F             Gm7           F/A     F/A",
+        "Hmm, hmm-hmm, hmm, hmm-hmm, hmm-hmm",
+        "Bb       C        F     F",
+        "Hmm, hmm-hmm, hmm-hmm"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "        Dm    Dm       Bb    Bb",
+        "Hmm-hmm-hmm,   hmm-hmm-hmm",
+        "        F     F         C    C",
+        "Hmm-hmm-hmm,   hmm, hmm-hmm",
+        "        Dm    Dm       Bb    Bb",
+        "Hmm-hmm-hmm,   hmm-hmm-hmm",
+        "        F     F         C    C",
+        "Hmm-hmm-hmm,   hmm, hmm-hmm",
+        "        Dm    Dm       Bb    Bb",
+        "Hmm-hmm-hmm,   hmm-hmm-hmm",
+        "        F     F         C    C",
+        "Hmm-hmm-hmm,   hmm, hmm-hmm",
+        "     Dm      Dm",
+        "O, I love you",
+        "     Bb      Bb",
+        "O, I love you",
+        "     F        F       C    C",
+        "O, I love you most of all",
+        "     Dm      Dm",
+        "O, I love you",
+        "     Bb      Bb",
+        "O, I love you",
+        "     F        F       C    C",
+        "O, I love you most of all",
+        "     Dm      Dm",
+        "O, I love you",
+        "     Bb      Bb",
+        "O, I love you",
+        "     F        F       C    C",
+        "O, I love you most of all",
+        "C    C",
+        "     Oh-oh-oh"
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        "| F | F | F | F |",
+        "| F | F | F |"
+      ]
+    }
+  ]
+}

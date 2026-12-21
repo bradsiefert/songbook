@@ -1,0 +1,34 @@
+{
+  "id": "the-way-knows-the-way",
+  "title": "The Way Knows the Way",
+  "artist": "Lyndsey Scott",
+  "collectionIds": [
+    "potluck"
+  ],
+  "key": "Am",
+  "timeSignature": "4/4",
+  "bpm": "##",
+  "sourceLabel": "Ultimate Guitar (Lyndsey Scott); Bandcamp (Well Held)",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/lyndsey-scott/the-way-knows-chords-5960099",
+  "sections": [
+    {
+      "label": "[Refrain]",
+      "lines": [
+        "Am                 G        Am",
+        "You don't have to know the way",
+        "G                 Am",
+        "The way knows the way",
+        "Am                 G",
+        "You don't have to plan the way",
+        "G               G",
+        "Trust the way, feel your way",
+        "Am",
+        "The way knows",
+        "G        Am",
+        "The way knows",
+        "C       G        Am",
+        "The way knows the way"
+      ]
+    }
+  ]
+}

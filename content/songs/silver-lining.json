@@ -1,0 +1,138 @@
+{
+  "id": "silver-lining",
+  "title": "Silver Lining",
+  "artist": "Mt. Joy",
+  "collectionIds": [
+    "potluck"
+  ],
+  "key": "C",
+  "timeSignature": "4/4",
+  "bpm": "144",
+  "sourceLabel": "Ultimate Guitar (ver 2 transposed Capo 5 to C; ver 1 voicings); SongBPM",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/mt-joy/silver-lining-chords-2753097",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "| Dm7 | Fmaj7 | C | C |",
+        "| Dm7 | Fmaj7 | C | C |"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "Dm7",
+        "Up on the mountain",
+        "Fmaj7              C",
+        "Caught on the rail line",
+        "Dm7",
+        "Up on the mountain",
+        "Fmaj7              C",
+        "Caught on the rail line",
+        "Dm7                            Fmaj7",
+        "My brother, let the hard drugs be",
+        "C",
+        "  Drink your wine, smoke your weed",
+        "Dm7                  Fmaj7     C",
+        "My brother, let the hard stuff be"
+      ]
+    },
+    {
+      "label": "[Pre-Chorus]",
+      "lines": [
+        "Dm7                  Am7",
+        "And wear your silver lining",
+        "        C             G      G6sus4",
+        "Wear it close to your skin"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "                Dm7",
+        "But if it's the drugs, the women, the wine, the weed",
+        "    Am7                         C",
+        "The love that took everything I own",
+        "             G      G6sus4",
+        "Just take it all, oh oh",
+        "    Dm7",
+        "And tell the ones you love you love them",
+        "Am7                           C",
+        "Teach only what you know, and oh",
+        "                   G",
+        "You better know it well"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "Dm7                     Fmaj7",
+        "We drove from coast to coast",
+        "        C",
+        "Down in New Orleans, where the levees broke",
+        "Dm7",
+        "You were tripping",
+        "Fmaj7",
+        "I was driving",
+        "C",
+        "You were running, I was hiding",
+        "Dm7                          Fmaj7",
+        "And you know I know how that feels",
+        "          C",
+        "Don't get cheated, kid, just swing from your heels",
+        "Dm7                     Fmaj7",
+        "And if you get carried away",
+        "         C",
+        "Let the music play you through the pain"
+      ]
+    },
+    {
+      "label": "[Pre-Chorus]",
+      "lines": [
+        "Dm7                  Am7",
+        "And wear that silver lining",
+        "        C             G      G6sus4",
+        "Wear it close to your skin"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "                Dm7",
+        "But if it's the drugs, the women, the wine, the weed",
+        "    Am7                         C",
+        "The love that took everything I own",
+        "             G      G6sus4",
+        "Just take it all, oh oh",
+        "    Dm7",
+        "And tell the ones you love you love them",
+        "Am7                           C",
+        "Teach only what you know, and oh",
+        "                   G",
+        "You better know it well"
+      ]
+    },
+    {
+      "label": "[Instrumental]",
+      "lines": [
+        "| Dm7 | Fmaj7 | C | C |",
+        "| Dm7 | Fmaj7 | C | C |",
+        "| Dm7 | Fmaj7 | C | C |",
+        "| Dm7 | Fmaj7 | C | C |"
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        "Dm7",
+        "Up on the mountain",
+        "Fmaj7              C",
+        "Caught on the rail line",
+        "Dm7",
+        "Up on the mountain",
+        "Fmaj7              C",
+        "Caught on the rail line"
+      ]
+    }
+  ]
+}

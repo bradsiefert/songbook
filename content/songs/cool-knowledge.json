@@ -1,0 +1,36 @@
+{
+  "id": "cool-knowledge",
+  "title": "Cool Knowledge",
+  "artist": "Volcano Choir",
+  "collectionIds": [
+    "potluck"
+  ],
+  "key": "Eb",
+  "timeSignature": "4/4",
+  "bpm": "96",
+  "sourceLabel": "GuitarTuna (transposed Capo 1 to Eb); SongBPM",
+  "sourceUrl": "https://guitartuna.com/chords/cool-knowledge-volcano-choir-easy-guitar-chords-6774af2d5f4419f452cfd1ae",
+  "sections": [
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "Eb",
+        "Hum, hum, hum, hum",
+        "I'm, I'm, I'm, I'm, I'm",
+        "Cold out all alone, I'm cold as stone",
+        "I'm, I'm, I'm",
+        "                       Ab     Eb",
+        "I'm already gone, I'm alone",
+        "I'm, I'm, I'm lost",
+        "                   Ab",
+        "I'm, I'm already gone"
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        "| Eb | Ab | Eb |"
+      ]
+    }
+  ]
+}

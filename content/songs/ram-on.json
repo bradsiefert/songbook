@@ -1,0 +1,66 @@
+{
+  "id": "ram-on",
+  "title": "Ram On",
+  "artist": "Paul & Linda McCartney",
+  "collectionIds": [
+    "potluck"
+  ],
+  "key": "F",
+  "timeSignature": "4/4",
+  "bpm": "128",
+  "sourceLabel": "Ultimate Guitar (maguri); Guvna Guitars",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/paul-mccartney/ram-on-chords-1145181",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "| Dbmaj7 | % | Bbm | % | Dbmaj7 | % | Bbm | % |",
+        "| C  F   | C  F | C  F | C  F  C |"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "    Dbmaj7       Bbm",
+        "Ram on give your heart to somebody",
+        "Dbmaj7      Bbm",
+        "Soon right away, right away",
+        "| C  F | C  F | C  F | C  F  C |"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "    Dbmaj7       Bbm",
+        "Ram on give your heart to somebody",
+        "Dbmaj7      Bbm",
+        "Soon right away, right away",
+        "| C  F | C  F | C  F | C  F  C |"
+      ]
+    },
+    {
+      "label": "[Solo]",
+      "lines": [
+        "| Dbmaj7 | % | Bbm | % | Dbmaj7 | % | Bbm | % |",
+        "| C  F   | C  F | C  F | C  F  C |"
+      ]
+    },
+    {
+      "label": "[Verse 3]",
+      "lines": [
+        "    Dbmaj7       Bbm",
+        "Ram on give your heart to somebody",
+        "Dbmaj7      Bbm",
+        "Soon right away, right away",
+        "| C  F | C  F | C  F | C  F  C |"
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        "| Dbmaj7 | % | Bbm | % | Dbmaj7 | % | Bbm | % |",
+        "| C  F   | C  F | C  F | C  F  C |"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "courage",
+  "title": "Courage",
+  "artist": "Villagers",
+  "collectionIds": [
+    "potluck"
+  ],
+  "key": "C",
+  "timeSignature": "4/4",
+  "bpm": "105",
+  "sourceLabel": "Ultimate Guitar (ver 1 & ver 2); SongBPM",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/villagers/courage-chords-1713177",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "| C  C/G | C  C/G |"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "C     C/G                 Dm      Dm/A",
+        "   It took a little time to get where I wanted",
+        "F     F/C                 Em      Em/B",
+        "   It took a little time to get free",
+        "G     G/B                 F#m     F#m/C#",
+        "   It took a little time to be honest",
+        "F     F/C                 C",
+        "   It took a little time to be me",
+        "C     C/G                   Dm        Dm/A",
+        "   I took a little lover but then we parted",
+        "F     F/C                 Em        Em/B",
+        "   It took a little time to get over this",
+        "G         G/B               F#m         F#m/C#",
+        "   And from time to time, I get heavyhearted",
+        "F         F/C                  C",
+        "   Thinking of how we used to kiss"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "Dm      Dm/A",
+        "Courage",
+        "                       C       C/G",
+        "It's a feeling like no other",
+        "            F",
+        "Let me tell you, yeah",
+        "Dm      Dm/A",
+        "Courage",
+        "                          C         C/G    F",
+        "In harmony with something other than your ego",
+        "Dm      Dm/A",
+        "Courage",
+        "                            C         C/G     Bb   Bb/F  F",
+        "The sweet belief of knowing nothing comes for free",
+        "| F  F/C | F  F/G  F/A | C  C/G |"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "C         C/G          Dm      Dm/A",
+        "   Do you really wanna know",
+        "F         F/C             Em      Em/B",
+        "   About these lines on my face?",
+        "G          G/B                    F#m     F#m/C#",
+        "   Well, each and every one is testament to",
+        "F         F/C                   C",
+        "   All the mistakes I've had to make"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "        Dm      Dm/A",
+        "To find courage",
+        "                       C       C/G",
+        "It's a feeling like no other",
+        "            F",
+        "Let me tell you, yeah",
+        "Dm      Dm/A",
+        "Courage",
+        "                          C         C/G    F",
+        "In harmony with something other than your ego",
+        "Dm      Dm/A",
+        "Courage",
+        "                            C         C/G     Bb   Bb/F  F",
+        "The sweet belief of knowing nothing comes for free"
+      ]
+    },
+    {
+      "label": "[Instrumental]",
+      "lines": [
+        "| F  F/C | F  F/G  F/A | C  C/G | Dm  Dm/A |",
+        "| F  F/C | Em  Em/B    | G  G/B | F#m F#m/C# | F  F/C |"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "        Dm      Dm/A",
+        "To find courage",
+        "                       C       C/G",
+        "It's a feeling like no other",
+        "            F",
+        "Let me tell you, yeah",
+        "Dm      Dm/A",
+        "Courage",
+        "                          C         C/G    F",
+        "In harmony with something other than your ego",
+        "Dm      Dm/A",
+        "Courage",
+        "                            C         C/G     Bb   Bb/F  F",
+        "The sweet belief of knowing nothing comes for free",
+        "| Bb  Bb/F | F  F/C | C |"
+      ]
+    }
+  ]
+}

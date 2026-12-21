@@ -1,0 +1,153 @@
+{
+  "id": "auld-lang-syne-rich-harmony",
+  "title": "Auld Lang Syne (Richer Harmony)",
+  "artist": "Traditional (arr. Rich Harmony)",
+  "collectionIds": [
+    "family-singalong",
+    "potluck"
+  ],
+  "key": "F",
+  "timeSignature": "4/4",
+  "bpm": "78",
+  "sourceLabel": "Ultimate Guitar (ver 5, transposed G to F); Piano String Theory",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/misc-traditional/auld-lang-syne-chords-1203232",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "F   Dm  Gm7  C7    F   F7/A  Bb  Ddim7",
+        "F   Dm  Gm7  C7 A7/C#  Dm  Eb  C7/E  F"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "C7 F        Dm           Gm7 C7",
+        "Should auld acquaintance be forgot,",
+        "F   F/A   Bb         Ddim7",
+        "And never brought to mind?",
+        "Eb     C7/E F       Dm   Gm7 C7",
+        "Should auld acquaintance be forgot,",
+        "A7/C# Dm Eb   C7/E      F",
+        "And auld lang syne!"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "C7 F Dm  Gm7  C7",
+        "For auld lang syne, my dear,",
+        "F   F/A  Bb   Ddim7",
+        "For auld lang syne,",
+        "Eb    C7/E F Dm Gm7 C7",
+        "We'll tak a cup o' kindness yet,",
+        "A7/C# Dm Eb   C7/E      F",
+        "For auld lang syne."
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "C7   F     Dm    Gm7 C7",
+        "And surely ye'll be your pint-stowp!",
+        "F   F/A         Bb Ddim7",
+        "And surely I'll be mine!",
+        "Eb  C7/E  F     Dm  Gm7 C7",
+        "And we'll tak a cup o' kindness yet,",
+        "A7/C# Dm Eb   C7/E      F",
+        "For auld lang syne."
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "C7 F Dm  Gm7  C7",
+        "For auld lang syne, my dear,",
+        "F   F/A  Bb   Ddim7",
+        "For auld lang syne,",
+        "Eb    C7/E F Dm Gm7 C7",
+        "We'll tak a cup o' kindness yet,",
+        "A7/C# Dm Eb   C7/E      F",
+        "For auld lang syne."
+      ]
+    },
+    {
+      "label": "[Verse 3]",
+      "lines": [
+        "C7   F     Dm  Gm7   C7",
+        "We twa hae run about the braes,",
+        "F   F/A      Bb     Ddim7",
+        "And pu'd the gowans fine;",
+        "Eb  C7/E  F        Dm Gm7 C7",
+        "But we've wander'd mony a weary foot,",
+        "A7/C# Dm Eb   C7/E      F",
+        "Sin auld lang syne."
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "C7 F Dm  Gm7  C7",
+        "For auld lang syne, my dear,",
+        "F   F/A  Bb   Ddim7",
+        "For auld lang syne,",
+        "Eb    C7/E F Dm Gm7 C7",
+        "We'll tak a cup o' kindness yet,",
+        "A7/C# Dm Eb   C7/E      F",
+        "For auld lang syne."
+      ]
+    },
+    {
+      "label": "[Verse 4]",
+      "lines": [
+        "C7   F     Dm      Gm7 C7",
+        "We twa hae paidl'd i' the burn,",
+        "F    F/A         Bb   Ddim7",
+        "Frae mornin' sun till dine;",
+        "Eb  C7/E F       Dm Gm7       C7",
+        "But seas between us braid hae roar'd,",
+        "A7/C# Dm Eb   C7/E      F",
+        "Sin auld lang syne."
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "C7 F Dm  Gm7  C7",
+        "For auld lang syne, my dear,",
+        "F   F/A  Bb   Ddim7",
+        "For auld lang syne,",
+        "Eb    C7/E F Dm Gm7 C7",
+        "We'll tak a cup o' kindness yet,",
+        "A7/C# Dm Eb   C7/E      F",
+        "For auld lang syne."
+      ]
+    },
+    {
+      "label": "[Verse 5]",
+      "lines": [
+        "C7   F        Dm    Gm7 C7",
+        "And there's a hand, my trusty fiere!",
+        "F   F/A     Bb      Ddim7",
+        "And gie's a hand o' thine!",
+        "Eb  C7/E  F     Dm    Gm7  C7",
+        "And we'll tak a right guid-willie waught,",
+        "A7/C# Dm Eb   C7/E      F",
+        "For auld lang syne."
+      ]
+    },
+    {
+      "label": "[Final Chorus]",
+      "lines": [
+        "C7 F Dm  Gm7  C7",
+        "For auld lang syne, my dear,",
+        "F   F/A  Bb   Ddim7",
+        "For auld lang syne,",
+        "Eb    C7/E F Dm Gm7 C7",
+        "We'll tak a cup o' kindness yet,",
+        "A7/C# Dm Eb   C7/E      F",
+        "For auld lang syne."
+      ]
+    }
+  ]
+}

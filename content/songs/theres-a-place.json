@@ -1,0 +1,84 @@
+{
+  "id": "theres-a-place",
+  "title": "There's a Place",
+  "artist": "The Beatles",
+  "collectionIds": [
+    "potluck"
+  ],
+  "key": "E",
+  "timeSignature": "4/4",
+  "bpm": "140",
+  "sourceLabel": "Ultimate Guitar (ver 3, transposed Capo 2 to E; ver 4); GetSongBPM",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/the-beatles/theres-a-place-chords-1509444",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "| A | Emaj7  E  Emaj7 | A | Emaj7  E  Emaj7 | A |"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "N.C.     B7   B7/D#  E       A             E",
+        "There is a    place,   where I can go",
+        "A            E     C#m             B     B7",
+        "  When I feel low,     when I feel blue",
+        "B7     A/C#  B7/D#  G#m   A",
+        "  And  it's  my     mind",
+        "               Emaj7  A      B7/F#    G#m  A  G#m  C#m",
+        "And there's no time     when I'm   a- lone"
+      ]
+    },
+    {
+      "label": "[Verse]",
+      "lines": [
+        "N.C.    B7   B7/D#  E",
+        "I think of   you",
+        "A                E     A                E",
+        "  And things you do      go 'round my head",
+        "C#m                   B      B7",
+        "  The things you've said",
+        "          A         B      B7",
+        "Like, \"I love only you\""
+      ]
+    },
+    {
+      "label": "[Bridge]",
+      "lines": [
+        "C#m                        F#7",
+        "  In my mind there's no sorrow",
+        "E              E/B            G#m",
+        "  Don't you know that it's so?",
+        "C#m                          F#7",
+        "  There'll be no sad tomorrow",
+        "E              E/B            G#m    E",
+        "  Don't you know that it's so?"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "N.C.     B7   B7/D#  E       A             E",
+        "There is a    place,   where I can go",
+        "A            E     C#m             B     B7",
+        "  When I feel low,     when I feel blue",
+        "B7     A/C#  B7/D#  G#m   A",
+        "  And  it's  my     mind",
+        "               Emaj7  A      B7/F#    G#m  A  G#m  C#m",
+        "And there's no time     when I'm   a- lone"
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        "N.C.      E          Emaj7  E  Emaj7  A",
+        "There's a place",
+        "          E          Emaj7  E  Emaj7  A",
+        "There's a place",
+        "B7        B7/D#  E",
+        "There's a place"
+      ]
+    }
+  ]
+}
