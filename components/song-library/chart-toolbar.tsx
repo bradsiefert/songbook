@@ -149,7 +149,11 @@ export function ChartToolbar({
       className={`chart-toolbar border-b bg-background px-3 py-2${editing ? " chart-toolbar-editing" : ""}`}
     >
       <div className="chart-toolbar-brand">
-        <Link href="/" className="songbook-home-link" aria-label="Songbook">
+        <Link
+          href="/"
+          className="songbook-home-link"
+          aria-label="Brad's Songbook"
+        >
           <SongbookMark className="size-5" />
         </Link>
         <ThemeSelector />
@@ -172,6 +176,7 @@ export function ChartToolbar({
                 size="sm"
                 variant={editing ? "default" : "outline"}
                 onClick={onToggleEdit}
+                aria-keyshortcuts={editing ? undefined : "e"}
               >
                 {editing ? <Check /> : <Pencil />}
                 {editing ? "Done" : "Edit Chart"}

@@ -4,6 +4,7 @@ import {
   BookPlus,
   ChevronRight,
   Ellipsis,
+  FilePenLine,
   Library,
   ListMusic,
   Music,
@@ -13,7 +14,13 @@ import {
   Upload,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import { SongbookMark } from "@/components/song-library/songbook-mark";
 import { ThemeSelector } from "@/components/song-library/theme-selector";
 import { Button } from "@/components/ui/button";
@@ -31,27 +38,27 @@ import {
 import { Label } from "@/components/ui/label";
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "@/components/ui/menu";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { FAVORITES_COLLECTION_ID } from "@/lib/library/seed";
+import { isOverlayOpen, isTypingTarget } from "@/lib/keyboard/guards";
+import {
+  SEARCH_FOCUS_EVENT,
+  focusSearchField,
+} from "@/lib/keyboard/search-focus";
+import { unpublishedSongs } from "@/lib/library/ops";
+import { librarySongsMatchingQuery } from "@/lib/library/visible-songs";
+import {
+  FAVORITES_COLLECTION_ID,
+  UNPUBLISHED_COLLECTION_ID,
+} from "@/lib/library/seed";
+import {
+  ALL_SONGS_TREE_ID,
+  getTreeStateServerSnapshot,
+  getTreeStateSnapshot,
+  setTreeOpen,
+  subscribeTreeState,
+  treeIsOpen,
+} from "@/lib/library/tree-state";
 import type { Collection, Song } from "@/lib/library/types";
 import { cn } from "@/lib/utils";
-
-function songMatches(
-  song: Song,
-  query: string,
-  collections: Collection[],
-): boolean {
-  if (!query) {
-    return true;
-  }
-  const songbookNames = collections
-    .filter((collection) => song.collectionIds.includes(collection.id))
-    .map((collection) => collection.name.toLowerCase());
-  return (
-    song.title.toLowerCase().includes(query) ||
-    song.artist.toLowerCase().includes(query) ||
-    songbookNames.some((name) => name.includes(query))
-  );
-}
 
 function SongRow({
   song,
@@ -126,12 +133,12 @@ function SongRow({
 }
 
 function SongGroup({
+  treeId,
   label,
   icon,
   songs,
   selectedSongId,
   active,
-  defaultOpen = false,
   forceOpen = false,
   onSelectGroup,
   onSelectSong,
@@ -140,13 +147,14 @@ function SongGroup({
   onToggleFavorite,
   onRenameCollection,
   onDeleteCollection,
+  header,
 }: {
+  treeId: string;
   label: string;
   icon: ReactNode;
   songs: Song[];
   selectedSongId: string | null;
   active: boolean;
-  defaultOpen?: boolean;
   forceOpen?: boolean;
   onSelectGroup: () => void;
   onSelectSong: (songId: string) => void;
@@ -155,14 +163,23 @@ function SongGroup({
   onToggleFavorite: (songId: string) => void;
   onRenameCollection?: () => void;
   onDeleteCollection?: () => void;
+  header?: ReactNode;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
+  const treeState = useSyncExternalStore(
+    subscribeTreeState,
+    getTreeStateSnapshot,
+    getTreeStateServerSnapshot,
+  );
+  const open = treeIsOpen(treeState, treeId);
   const hasCollectionActions = Boolean(
     onRenameCollection || onDeleteCollection,
   );
 
   return (
-    <Collapsible open={forceOpen || open} onOpenChange={setOpen}>
+    <Collapsible
+      open={forceOpen || open}
+      onOpenChange={(nextOpen) => setTreeOpen(treeId, nextOpen)}
+    >
       <div className={hasCollectionActions ? "collection-row" : undefined}>
         <CollapsibleTrigger
           aria-current={active ? "true" : undefined}
@@ -205,6 +222,7 @@ function SongGroup({
         ) : null}
       </div>
       <CollapsiblePanel>
+        {header}
         <ul className="library-song-list mb-1 flex flex-col gap-0.5">
           {songs.map((song) => (
             <SongRow
@@ -226,8 +244,12 @@ function SongGroup({
 export function LibrarySidebar({
   collections,
   songs,
+  publishedIds,
+  publishedReady,
   selectedSongId,
   activeCollectionId,
+  query,
+  onQueryChange,
   onSelectSong,
   onSelectAllSongs,
   onSelectCollection,
@@ -239,12 +261,18 @@ export function LibrarySidebar({
   onToggleFavorite,
   onRenameCollection,
   onDeleteCollection,
+  onPublishAll,
+  publishing,
   className,
 }: {
   collections: Collection[];
   songs: Song[];
+  publishedIds: string[];
+  publishedReady: boolean;
   selectedSongId: string | null;
   activeCollectionId: string | null;
+  query: string;
+  onQueryChange: (query: string) => void;
   className?: string;
   onSelectSong: (songId: string, collectionId: string | null) => void;
   onSelectAllSongs: () => void;
@@ -257,24 +285,34 @@ export function LibrarySidebar({
   onToggleFavorite: (songId: string) => void;
   onRenameCollection: (collectionId: string) => void;
   onDeleteCollection: (collectionId: string) => void;
+  onPublishAll: () => void;
+  publishing: boolean;
 }) {
   const searchId = useId();
   const searchRef = useRef<HTMLInputElement>(null);
-  const [query, setQuery] = useState("");
-  const normalized = query.trim().toLowerCase();
-  const searching = normalized.length > 0;
+  const searching = query.trim().length > 0;
   const favorites = collections.find(
     (collection) => collection.id === FAVORITES_COLLECTION_ID,
   );
   const songbooks = collections.filter(
     (collection) => collection.id !== FAVORITES_COLLECTION_ID,
   );
-  const matchingSongs = songs.filter((song) =>
-    songMatches(song, normalized, collections),
+  const matchingSongs = librarySongsMatchingQuery(
+    songs,
+    query,
+    collections,
+    publishedIds,
+    publishedReady,
   );
   const favoriteSongs = matchingSongs.filter((song) =>
     song.collectionIds.includes(FAVORITES_COLLECTION_ID),
   );
+  const unpublished = publishedReady
+    ? unpublishedSongs(matchingSongs, publishedIds)
+    : [];
+  const unpublishedCount = publishedReady
+    ? unpublishedSongs(songs, publishedIds).length
+    : 0;
   const selectedInSongs = (groupSongs: Song[]) =>
     groupSongs.some((song) => song.id === selectedSongId);
 
@@ -285,7 +323,21 @@ export function LibrarySidebar({
         document.activeElement === searchRef.current
       ) {
         event.preventDefault();
-        setQuery("");
+        onQueryChange("");
+        return;
+      }
+      if (
+        event.key === "/" &&
+        !event.shiftKey &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey
+      ) {
+        if (isTypingTarget(event.target) || isOverlayOpen()) {
+          return;
+        }
+        event.preventDefault();
+        focusSearchField(searchRef.current);
         return;
       }
       if (event.key.toLowerCase() !== "k") {
@@ -295,17 +347,20 @@ export function LibrarySidebar({
         return;
       }
       event.preventDefault();
-      const input = searchRef.current;
-      if (!input) {
-        return;
-      }
-      input.focus();
-      input.select();
+      focusSearchField(searchRef.current);
+    };
+
+    const onFocusSearch = () => {
+      focusSearchField(searchRef.current);
     };
 
     window.addEventListener("keydown", onKeyDown, true);
-    return () => window.removeEventListener("keydown", onKeyDown, true);
-  }, []);
+    window.addEventListener(SEARCH_FOCUS_EVENT, onFocusSearch);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown, true);
+      window.removeEventListener(SEARCH_FOCUS_EVENT, onFocusSearch);
+    };
+  }, [onQueryChange]);
 
   return (
     <aside
@@ -321,7 +376,7 @@ export function LibrarySidebar({
             className="flex items-center gap-2 px-1 text-sm font-medium"
           >
             <SongbookMark className="size-5" />
-            Songbook
+            Brad&apos;s Songbook
           </Link>
           <ThemeSelector />
         </div>
@@ -339,7 +394,7 @@ export function LibrarySidebar({
               type="search"
               size="sm"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => onQueryChange(event.target.value)}
               placeholder="Search songs and songbooks"
               autoComplete="off"
               autoCorrect="off"
@@ -401,6 +456,7 @@ export function LibrarySidebar({
           ) : (
             <>
               <SongGroup
+                treeId={ALL_SONGS_TREE_ID}
                 label="All Songs"
                 icon={<ListMusic className="size-4" />}
                 songs={matchingSongs}
@@ -416,6 +472,7 @@ export function LibrarySidebar({
 
               {favorites && (!searching || favoriteSongs.length > 0) ? (
                 <SongGroup
+                  treeId={favorites.id}
                   label={favorites.name}
                   icon={<Star className="size-4" />}
                   songs={favoriteSongs}
@@ -434,6 +491,47 @@ export function LibrarySidebar({
                 />
               ) : null}
 
+              {publishedReady && (!searching || unpublished.length > 0) ? (
+                <SongGroup
+                  treeId={UNPUBLISHED_COLLECTION_ID}
+                  label="Unpublished"
+                  icon={<FilePenLine className="size-4" />}
+                  songs={unpublished}
+                  selectedSongId={selectedSongId}
+                  active={
+                    activeCollectionId === UNPUBLISHED_COLLECTION_ID &&
+                    !selectedInSongs(unpublished)
+                  }
+                  forceOpen={searching}
+                  onSelectGroup={() =>
+                    onSelectCollection(UNPUBLISHED_COLLECTION_ID)
+                  }
+                  onSelectSong={(songId) =>
+                    onSelectSong(songId, UNPUBLISHED_COLLECTION_ID)
+                  }
+                  onEditSong={(songId) =>
+                    onEditSong(songId, UNPUBLISHED_COLLECTION_ID)
+                  }
+                  onDeleteSong={onDeleteSong}
+                  onToggleFavorite={onToggleFavorite}
+                  header={
+                    <div className="library-publish-all">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="w-full"
+                        disabled={unpublishedCount === 0}
+                        loading={publishing}
+                        onClick={onPublishAll}
+                      >
+                        <Upload />
+                        Publish All
+                      </Button>
+                    </div>
+                  }
+                />
+              ) : null}
+
               {songbooks.map((collection) => {
                 const collectionSongs = matchingSongs.filter((song) =>
                   song.collectionIds.includes(collection.id),
@@ -446,6 +544,7 @@ export function LibrarySidebar({
                 return (
                   <SongGroup
                     key={collection.id}
+                    treeId={collection.id}
                     label={collection.name}
                     icon={<Library className="size-4" />}
                     songs={collectionSongs}
@@ -454,7 +553,6 @@ export function LibrarySidebar({
                       activeCollectionId === collection.id &&
                       !selectedInSongs(collectionSongs)
                     }
-                    defaultOpen
                     forceOpen={searching}
                     onSelectGroup={() => onSelectCollection(collection.id)}
                     onSelectSong={(songId) =>

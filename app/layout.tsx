@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import { KeyboardShortcuts } from "@/components/song-library/keyboard-shortcuts";
 import { ThemeProvider } from "@/components/theme-provider";
 import { inter, paperMono, sourceSans } from "@/app/fonts";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Songbook",
+  title: "Brad's Songbook",
   description: "Browse, edit, transpose, and export chord charts.",
 };
 
@@ -33,7 +34,10 @@ export default function RootLayout({
       )}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <KeyboardShortcuts />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

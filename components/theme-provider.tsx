@@ -3,6 +3,7 @@
 import { LucideProvider } from "lucide-react";
 import * as React from "react";
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes";
+import { isOverlayOpen, isTypingTarget } from "@/lib/keyboard/guards";
 
 export const THEME_OPTIONS = ["light", "dark", "dark-page"] as const;
 export type ThemeOption = (typeof THEME_OPTIONS)[number];
@@ -29,19 +30,6 @@ function ThemeProvider({
       <ThemeMigration />
       <LucideProvider strokeWidth={1.5}>{children}</LucideProvider>
     </NextThemesProvider>
-  );
-}
-
-function isTypingTarget(target: EventTarget | null) {
-  if (!(target instanceof HTMLElement)) {
-    return false;
-  }
-
-  return (
-    target.isContentEditable ||
-    target.tagName === "INPUT" ||
-    target.tagName === "TEXTAREA" ||
-    target.tagName === "SELECT"
   );
 }
 
@@ -74,7 +62,7 @@ function ThemeHotkey() {
         return;
       }
 
-      if (isTypingTarget(event.target)) {
+      if (isTypingTarget(event.target) || isOverlayOpen()) {
         return;
       }
 
