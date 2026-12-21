@@ -2,6 +2,8 @@
 
 import { Trash } from "lucide-react";
 import { useState, type CSSProperties, type KeyboardEvent } from "react";
+import { ChordDiagrams } from "@/components/song-library/chord-diagrams";
+import { SongListenLinks } from "@/components/song-library/song-listen-links";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -13,6 +15,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { isChordLine } from "@/lib/chords/parse";
+import type { AccidentalPreference } from "@/lib/chords/keys";
+import { capoMetaText, viewSections } from "@/lib/library/ops";
 import type { ChartSection, Song } from "@/lib/library/types";
 
 function lineSelector(sectionId: string, lineIndex: number): string {
@@ -35,15 +39,27 @@ export function ChartDocument({
   zoom,
   editing = false,
   lyricsOnly = false,
+  preference = "auto",
+  cowboyChords,
+  listenLinks = true,
   onChange,
 }: {
   song: Song;
   zoom: number;
   editing?: boolean;
   lyricsOnly?: boolean;
+  preference?: AccidentalPreference;
+  cowboyChords?: boolean;
+  listenLinks?: boolean;
   onChange?: (song: Song) => void;
 }) {
   const [sectionToDelete, setSectionToDelete] = useState<string | null>(null);
+  const displaySections = viewSections(song, {
+    editing,
+    preference,
+    cowboyChords,
+  });
+  const capoNote = editing ? null : capoMetaText(song, preference);
   const pendingSection = song.sections.find(
     (section) => section.id === sectionToDelete,
   );
@@ -201,6 +217,7 @@ export function ChartDocument({
                 <span>Time Signature: {song.timeSignature}</span>
                 <span>BPM: {song.bpm}</span>
                 <span>Original Key: {song.key}</span>
+                {capoNote ? <span>{capoNote}</span> : null}
               </span>
             )}
           </div>
@@ -228,7 +245,7 @@ export function ChartDocument({
         </header>
 
         <div className="chart-body">
-          {song.sections.map((section) => {
+          {displaySections.map((section) => {
             const lines = section.lines.length > 0 ? section.lines : [""];
             const lyricLines =
               lyricsOnly && !editing
@@ -294,6 +311,15 @@ export function ChartDocument({
           })}
         </div>
       </article>
+
+      <div className="chart-extras">
+        {listenLinks || editing ? (
+          <SongListenLinks song={song} editing={editing} onChange={onChange} />
+        ) : null}
+        {lyricsOnly && !editing ? null : (
+          <ChordDiagrams sections={displaySections} />
+        )}
+      </div>
 
       <AlertDialog
         open={sectionToDelete !== null}
