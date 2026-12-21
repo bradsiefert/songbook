@@ -313,6 +313,7 @@ export function PublicSongList({
                         <Link
                           href={`/songs/${song.id}`}
                           className="public-song-row-link"
+                          transitionTypes={["nav-forward"]}
                         >
                           {song.title}
                         </Link>

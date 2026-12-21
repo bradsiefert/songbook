@@ -10,7 +10,7 @@ export function SongHomeButton() {
       size="icon-sm"
       variant="outline"
       aria-label="Home"
-      render={<Link href="/" />}
+      render={<Link href="/" transitionTypes={["nav-back"]} />}
     >
       <House />
     </Button>

@@ -4,6 +4,7 @@ import { LucideProvider } from "lucide-react";
 import * as React from "react";
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes";
 import { isOverlayOpen, isTypingTarget } from "@/lib/keyboard/guards";
+import { withThemeViewTransition } from "@/lib/theme/with-view-transition";
 
 export const THEME_OPTIONS = ["light", "dark", "dark-page"] as const;
 export type ThemeOption = (typeof THEME_OPTIONS)[number];
@@ -68,7 +69,10 @@ function ThemeHotkey() {
 
       const current = isThemeOption(theme) ? theme : DEFAULT_THEME;
       const index = THEME_OPTIONS.indexOf(current);
-      setTheme(THEME_OPTIONS[(index + 1) % THEME_OPTIONS.length]);
+      const next = THEME_OPTIONS[(index + 1) % THEME_OPTIONS.length];
+      withThemeViewTransition(() => {
+        setTheme(next);
+      });
     }
 
     window.addEventListener("keydown", onKeyDown);

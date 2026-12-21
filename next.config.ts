@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
     // Next 16.2 keeps the Turbopack persistent cache in memory and never
     // evicts it. A warm cache grew until the dev server hit V8's heap limit.
     turbopackFileSystemCacheForDev: false,
+    viewTransition: true,
   },
 };
 

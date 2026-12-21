@@ -16,6 +16,7 @@ import {
   THEME_OPTIONS,
   type ThemeOption,
 } from "@/components/theme-provider";
+import { withThemeViewTransition } from "@/lib/theme/with-view-transition";
 
 const THEME_LABELS: Record<ThemeOption, string> = {
   light: "Light",
@@ -76,7 +77,9 @@ export function ThemeSelector() {
             value={current}
             onValueChange={(value) => {
               if (typeof value === "string" && isThemeOption(value)) {
-                setTheme(value);
+                withThemeViewTransition(() => {
+                  setTheme(value);
+                });
               }
             }}
           >
