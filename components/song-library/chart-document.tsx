@@ -2,7 +2,8 @@
 
 import { Trash } from "lucide-react";
 import { useState, type CSSProperties, type KeyboardEvent } from "react";
-import { ChordDiagrams } from "@/components/song-library/chord-diagrams";
+import { ChartChordLine } from "@/components/song-library/chart-chord-line";
+import { ChordFormSelectionProvider } from "@/components/song-library/chord-diagram-popover";
 import { SongListenLinks } from "@/components/song-library/song-listen-links";
 import {
   AlertDialog,
@@ -41,7 +42,6 @@ export function ChartDocument({
   lyricsOnly = false,
   preference = "auto",
   cowboyChords,
-  listenLinks = true,
   onChange,
 }: {
   song: Song;
@@ -50,7 +50,6 @@ export function ChartDocument({
   lyricsOnly?: boolean;
   preference?: AccidentalPreference;
   cowboyChords?: boolean;
-  listenLinks?: boolean;
   onChange?: (song: Song) => void;
 }) {
   const [sectionToDelete, setSectionToDelete] = useState<string | null>(null);
@@ -171,7 +170,10 @@ export function ChartDocument({
   };
 
   return (
-    <div className="chart-stage">
+    <ChordFormSelectionProvider>
+      <div
+        className={`chart-stage${editing ? " chart-stage-editing" : ""}`}
+      >
       <article
         className="chart-page"
         data-editing={editing ? "true" : undefined}
@@ -179,48 +181,50 @@ export function ChartDocument({
         style={{ "--chart-zoom": zoom } as CSSProperties}
       >
         <header className="chart-header">
-          <div className="chart-meta">
-            {editing ? (
-              <span className="chart-meta-fields">
-                <label>
-                  Time Signature:{" "}
-                  <input
-                    className="chart-meta-field"
-                    value={song.timeSignature}
-                    aria-label="Time Signature"
-                    onChange={(event) =>
-                      update({ timeSignature: event.target.value })
-                    }
-                  />
-                </label>
-                <label>
-                  BPM:{" "}
-                  <input
-                    className="chart-meta-field"
-                    value={song.bpm}
-                    aria-label="BPM"
-                    onChange={(event) => update({ bpm: event.target.value })}
-                  />
-                </label>
-                <label>
-                  Original Key:{" "}
-                  <input
-                    className="chart-meta-field"
-                    value={song.key}
-                    aria-label="Original Key"
-                    onChange={(event) => update({ key: event.target.value })}
-                  />
-                </label>
-              </span>
-            ) : (
-              <span className="chart-meta-left">
-                <span>Time Signature: {song.timeSignature}</span>
-                <span>BPM: {song.bpm}</span>
-                <span>Original Key: {song.key}</span>
-                {capoNote ? <span>{capoNote}</span> : null}
-              </span>
-            )}
-          </div>
+          {lyricsOnly && !editing ? null : (
+            <div className="chart-meta">
+              {editing ? (
+                <span className="chart-meta-fields">
+                  <label>
+                    Time Signature:{" "}
+                    <input
+                      className="chart-meta-field"
+                      value={song.timeSignature}
+                      aria-label="Time Signature"
+                      onChange={(event) =>
+                        update({ timeSignature: event.target.value })
+                      }
+                    />
+                  </label>
+                  <label>
+                    BPM:{" "}
+                    <input
+                      className="chart-meta-field"
+                      value={song.bpm}
+                      aria-label="BPM"
+                      onChange={(event) => update({ bpm: event.target.value })}
+                    />
+                  </label>
+                  <label>
+                    Original Key:{" "}
+                    <input
+                      className="chart-meta-field"
+                      value={song.key}
+                      aria-label="Original Key"
+                      onChange={(event) => update({ key: event.target.value })}
+                    />
+                  </label>
+                </span>
+              ) : (
+                <span className="chart-meta-left">
+                  <span>Time Signature: {song.timeSignature}</span>
+                  <span>BPM: {song.bpm}</span>
+                  <span>Original Key: {song.key}</span>
+                  {capoNote ? <span>{capoNote}</span> : null}
+                </span>
+              )}
+            </div>
+          )}
           {editing ? (
             <>
               <input
@@ -301,6 +305,8 @@ export function ChartDocument({
                           handleLineKeyDown(event, section.id, lineIndex)
                         }
                       />
+                    ) : !lyricsOnly && isChordLine(line) ? (
+                      <ChartChordLine line={line} />
                     ) : (
                       <p className="chart-line">{line || " "}</p>
                     )}
@@ -313,12 +319,9 @@ export function ChartDocument({
       </article>
 
       <div className="chart-extras">
-        {listenLinks || editing ? (
-          <SongListenLinks song={song} editing={editing} onChange={onChange} />
+        {editing ? (
+          <SongListenLinks song={song} editing onChange={onChange} />
         ) : null}
-        {lyricsOnly && !editing ? null : (
-          <ChordDiagrams sections={displaySections} />
-        )}
       </div>
 
       <AlertDialog
@@ -357,6 +360,7 @@ export function ChartDocument({
           </AlertDialogFooter>
         </AlertDialogPopup>
       </AlertDialog>
-    </div>
+      </div>
+    </ChordFormSelectionProvider>
   );
 }

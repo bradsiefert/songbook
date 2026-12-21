@@ -1,48 +1,65 @@
-import { lookupGuitarVoicing } from "@/lib/chords/diagrams"
+import type { GuitarVoicing } from "@/lib/chords/diagrams";
 
-const STRING_COUNT = 6
-const FRET_COUNT = 5
-const WIDTH = 72
-const HEIGHT = 88
-const LEFT = 12
-const TOP = 16
-const STRING_GAP = 9.6
-const FRET_GAP = 12
+const STRING_COUNT = 6;
+const FRET_COUNT = 5;
+const WIDTH = 72;
+const HEIGHT = 88;
+const LEFT = 12;
+const TOP = 16;
+const STRING_GAP = 9.6;
+const FRET_GAP = 12;
 
 function fretWindow(frets: number[]): number {
-  const pressed = frets.filter((fret) => fret > 0)
+  const pressed = frets.filter((fret) => fret > 0);
   if (pressed.length === 0) {
-    return 1
+    return 1;
   }
-  const min = Math.min(...pressed)
-  const max = Math.max(...pressed)
+  const min = Math.min(...pressed);
+  const max = Math.max(...pressed);
   if (max <= FRET_COUNT) {
-    return 1
+    return 1;
   }
-  return min
+  return min;
 }
 
-export function ChordDiagram({ chord }: { chord: string }) {
-  const voicing = lookupGuitarVoicing(chord)
+export function ChordDiagram({
+  chord,
+  voicing,
+  formLabel,
+}: {
+  chord: string;
+  voicing?: GuitarVoicing | null;
+  formLabel?: string;
+}) {
   if (!voicing) {
     return (
       <figure className="chord-diagram">
         <figcaption className="chord-diagram-name">{chord}</figcaption>
+        {formLabel ? (
+          <p className="chord-diagram-form">{formLabel}</p>
+        ) : null}
       </figure>
-    )
+    );
   }
 
-  const baseFret = fretWindow(voicing.frets)
-  const showNut = baseFret === 1
+  const baseFret = fretWindow(voicing.frets);
+  const showNut = baseFret === 1;
+  const label =
+    formLabel ?? (voicing.form ? `${voicing.form} Form` : undefined);
 
   return (
     <figure className="chord-diagram">
       <figcaption className="chord-diagram-name">{chord}</figcaption>
+      {label ? <p className="chord-diagram-form">{label}</p> : null}
       <svg
         className="chord-diagram-svg"
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         role="img"
-        aria-label={`${chord} guitar chord diagram`}
+        aria-label={
+          label
+            ? `${chord} guitar chord diagram, ${label}`
+            : `${chord} guitar chord diagram`
+        }
       >
         {showNut ? (
           <rect
@@ -87,16 +104,14 @@ export function ChordDiagram({ chord }: { chord: string }) {
           <rect
             x={LEFT + voicing.barre.from * STRING_GAP - 3}
             y={TOP + (voicing.barre.fret - baseFret) * FRET_GAP + 3}
-            width={
-              (voicing.barre.to - voicing.barre.from) * STRING_GAP + 6
-            }
+            width={(voicing.barre.to - voicing.barre.from) * STRING_GAP + 6}
             height={6}
             rx={3}
             className="chord-diagram-barre"
           />
         ) : null}
         {voicing.frets.map((fret, index) => {
-          const x = LEFT + index * STRING_GAP
+          const x = LEFT + index * STRING_GAP;
           if (fret < 0) {
             return (
               <text
@@ -107,7 +122,7 @@ export function ChordDiagram({ chord }: { chord: string }) {
               >
                 x
               </text>
-            )
+            );
           }
           if (fret === 0) {
             return (
@@ -118,10 +133,10 @@ export function ChordDiagram({ chord }: { chord: string }) {
                 r={2.4}
                 className="chord-diagram-open"
               />
-            )
+            );
           }
           if (fret < baseFret || fret >= baseFret + FRET_COUNT) {
-            return null
+            return null;
           }
           return (
             <circle
@@ -131,9 +146,9 @@ export function ChordDiagram({ chord }: { chord: string }) {
               r={3.2}
               className="chord-diagram-dot"
             />
-          )
+          );
         })}
       </svg>
     </figure>
-  )
+  );
 }
