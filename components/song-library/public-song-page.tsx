@@ -1,13 +1,29 @@
 "use client";
 
-import { RotateCcw, Scan, ZoomIn, ZoomOut } from "lucide-react";
+import {
+  FileDown,
+  Guitar,
+  RotateCcw,
+  Scan,
+  SlidersHorizontal,
+  ZoomIn,
+  ZoomOut,
+} from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import { ChartDocument } from "@/components/song-library/chart-document";
 import { SongbookMark } from "@/components/song-library/songbook-mark";
+import { SongListenHeader } from "@/components/song-library/song-listen-links";
 import { ThemeSelector } from "@/components/song-library/theme-selector";
 import { Button } from "@/components/ui/button";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { Group } from "@/components/ui/group";
 import {
   Select,
@@ -16,7 +32,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Sheet,
+  SheetHeader,
+  SheetPanel,
+  SheetPopup,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
+import { Toggle } from "@/components/ui/toggle";
 import {
   Tooltip,
   TooltipPopup,
@@ -38,6 +63,8 @@ import {
   transposeToKey,
 } from "@/lib/library/ops";
 import { stepSongId } from "@/lib/library/visible-songs";
+import { CAPO_OPTIONS } from "@/lib/library/capo";
+import { clampCapo } from "@/lib/library/song-defaults";
 import type { Song } from "@/lib/library/types";
 import { orderedPublishedSongs } from "@/lib/published/order";
 import {
@@ -226,20 +253,13 @@ export function PublicSongPage({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [
-    commitSong,
-    neighborSongs,
-    preference,
-    publishedSong,
-    router,
-    song,
-  ]);
+  }, [commitSong, neighborSongs, preference, publishedSong, router, song]);
 
   const handleExportPdf = async () => {
     setExporting(true);
     try {
       const fonts = await loadBrowserChartFonts();
-      const bytes = await exportSongPdf(song, fonts);
+      const bytes = await exportSongPdf(song, fonts, preference);
       const safeName = song.title.replace(/[^\w.-]+/g, "-") || "chord-chart";
       downloadPdf(bytes, `${safeName}.pdf`);
       announce("PDF downloaded");
@@ -286,97 +306,167 @@ export function PublicSongPage({
               role="toolbar"
               aria-label="Singer Tools"
             >
-              <Select
-                items={keyItems}
-                value={song.key}
-                onValueChange={(value) => {
-                  if (typeof value === "string") {
-                    commitSong(transposeToKey(song, value, preference));
-                  }
-                }}
-              >
-                <SelectTrigger
-                  size="sm"
-                  className="w-[4.5rem] min-w-0 shrink-0"
-                  aria-label="Key"
-                >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectPopup>
-                  {keyItems.map((key) => (
-                    <SelectItem key={key.value} value={key.value}>
-                      {key.label}
-                    </SelectItem>
-                  ))}
-                </SelectPopup>
-              </Select>
+              <SongListenHeader song={song} />
+              <Sheet>
+                <SheetTrigger render={<Button size="sm" variant="outline" />}>
+                  <SlidersHorizontal />
+                  Music Options
+                </SheetTrigger>
+                <SheetPopup side="right" className="public-song-music-sheet">
+                  <SheetHeader>
+                    <SheetTitle>Music Options</SheetTitle>
+                  </SheetHeader>
+                  <SheetPanel>
+                    <div className="public-song-music-options">
+                      <Field>
+                        <FieldLabel>Key</FieldLabel>
+                        <Select
+                          items={keyItems}
+                          value={song.key}
+                          onValueChange={(value) => {
+                            if (typeof value === "string") {
+                              commitSong(
+                                transposeToKey(song, value, preference),
+                              );
+                            }
+                          }}
+                        >
+                          <SelectTrigger
+                            size="sm"
+                            className="w-full min-w-0"
+                            aria-label="Key"
+                          >
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectPopup>
+                            {keyItems.map((key) => (
+                              <SelectItem key={key.value} value={key.value}>
+                                {key.label}
+                              </SelectItem>
+                            ))}
+                          </SelectPopup>
+                        </Select>
+                      </Field>
 
-              <Select
-                items={accidentalItems}
-                value={preference}
-                onValueChange={(value) => {
-                  if (
-                    typeof value === "string" &&
-                    isAccidentalPreference(value)
-                  ) {
-                    commitSong(respellSong(song, value), value);
-                  }
-                }}
-              >
-                <SelectTrigger
-                  size="sm"
-                  className="w-[5.75rem] min-w-0 shrink-0"
-                  aria-label="Accidentals"
-                >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectPopup>
-                  {accidentalItems.map((item) => (
-                    <SelectItem key={item.value} value={item.value}>
-                      {item.label}
-                    </SelectItem>
-                  ))}
-                </SelectPopup>
-              </Select>
+                      <Field>
+                        <FieldLabel>Accidentals</FieldLabel>
+                        <Select
+                          items={accidentalItems}
+                          value={preference}
+                          onValueChange={(value) => {
+                            if (
+                              typeof value === "string" &&
+                              isAccidentalPreference(value)
+                            ) {
+                              commitSong(respellSong(song, value), value);
+                            }
+                          }}
+                        >
+                          <SelectTrigger
+                            size="sm"
+                            className="w-full min-w-0"
+                            aria-label="Accidentals"
+                          >
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectPopup>
+                            {accidentalItems.map((item) => (
+                              <SelectItem key={item.value} value={item.value}>
+                                {item.label}
+                              </SelectItem>
+                            ))}
+                          </SelectPopup>
+                        </Select>
+                      </Field>
 
-              <div className="flex items-center gap-1">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() =>
-                    commitSong(transposeByStep(song, -1, preference))
-                  }
-                  aria-label="Transpose Down"
-                >
-                  -1
-                </Button>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() =>
-                    commitSong(transposeByStep(song, 1, preference))
-                  }
-                  aria-label="Transpose Up"
-                >
-                  +1
-                </Button>
-              </div>
+                      <div className="public-song-music-transpose">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() =>
+                            commitSong(transposeByStep(song, -1, preference))
+                          }
+                          aria-label="Transpose Down"
+                        >
+                          -1
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() =>
+                            commitSong(transposeByStep(song, 1, preference))
+                          }
+                          aria-label="Transpose Up"
+                        >
+                          +1
+                        </Button>
+                      </div>
 
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => {
-                  setPreference("auto");
-                  setSong(cloneSong(publishedSong));
-                  router.replace(`/songs/${publishedSong.id}`, {
-                    scroll: false,
-                  });
-                  announce(`Key ${publishedSong.key}`);
-                }}
-              >
-                <RotateCcw />
-                Reset to Original Key
-              </Button>
+                      <Toggle
+                        size="sm"
+                        variant="outline"
+                        className="w-full"
+                        pressed={song.cowboyChords}
+                        onPressedChange={(pressed) => {
+                          setSong({ ...song, cowboyChords: pressed });
+                          announce(
+                            pressed ? "Cowboy Chords on" : "Cowboy Chords off",
+                          );
+                        }}
+                      >
+                        <Guitar />
+                        Cowboy Chords
+                      </Toggle>
+
+                      <Field>
+                        <FieldLabel>Capo</FieldLabel>
+                        <Select
+                          items={CAPO_OPTIONS}
+                          value={String(clampCapo(song.capo))}
+                          onValueChange={(value) => {
+                            if (typeof value === "string") {
+                              const capo = clampCapo(Number(value));
+                              setSong({ ...song, capo });
+                              announce(capo === 0 ? "No Capo" : `Capo ${capo}`);
+                            }
+                          }}
+                        >
+                          <SelectTrigger
+                            size="sm"
+                            className="w-full min-w-0"
+                            aria-label="Capo"
+                          >
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectPopup>
+                            {CAPO_OPTIONS.map((item) => (
+                              <SelectItem key={item.value} value={item.value}>
+                                {item.label}
+                              </SelectItem>
+                            ))}
+                          </SelectPopup>
+                        </Select>
+                      </Field>
+
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => {
+                          setPreference("auto");
+                          setSong(cloneSong(publishedSong));
+                          router.replace(`/songs/${publishedSong.id}`, {
+                            scroll: false,
+                          });
+                          announce(`Key ${publishedSong.key}`);
+                        }}
+                      >
+                        <RotateCcw />
+                        Reset to Original Key
+                      </Button>
+                    </div>
+                  </SheetPanel>
+                </SheetPopup>
+              </Sheet>
 
               <TooltipProvider delay={400}>
                 <Group aria-label="Zoom">
@@ -414,10 +504,13 @@ export function PublicSongPage({
                   void handleExportPdf();
                 }}
               >
+                <FileDown />
                 Export PDF
               </Button>
             </div>
-            <ThemeSelector />
+            <div className="public-song-chrome">
+              <ThemeSelector />
+            </div>
           </div>
         </header>
 
@@ -431,13 +524,24 @@ export function PublicSongPage({
                 <p className="chart-pan-cue">
                   Swipe sideways to see the full chart.
                 </p>
-                <ChartDocument song={song} zoom={zoom} />
+                <ChartDocument
+                  song={song}
+                  zoom={zoom}
+                  preference={preference}
+                  listenLinks={false}
+                />
               </>
             ) : null}
           </TabsPanel>
           <TabsPanel value="lyrics" className="min-h-0">
             {view === "lyrics" ? (
-              <ChartDocument song={song} zoom={zoom} lyricsOnly />
+              <ChartDocument
+                song={song}
+                zoom={zoom}
+                lyricsOnly
+                preference={preference}
+                listenLinks={false}
+              />
             ) : null}
           </TabsPanel>
         </main>
