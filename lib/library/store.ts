@@ -1,11 +1,11 @@
 import { BUNDLED_SONGS } from "@/content/songs";
 import { mergeBundledSongs } from "@/lib/library/bundled";
-import { createSeedLibrary } from "@/lib/library/seed";
+import { createSeedLibrary, SEED_SONGS } from "@/lib/library/seed";
 import { loadLibrary, saveLibrary } from "@/lib/library/storage";
 import type { LibraryState } from "@/lib/library/types";
 
 function withBundledSongs(library: LibraryState): LibraryState {
-  return mergeBundledSongs(library, BUNDLED_SONGS);
+  return mergeBundledSongs(library, BUNDLED_SONGS, SEED_SONGS);
 }
 
 const serverSnapshot: LibraryState = withBundledSongs(createSeedLibrary());

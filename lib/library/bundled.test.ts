@@ -47,3 +47,79 @@ describe("mergeBundledSongs", () => {
     expect(merged.songs).toHaveLength(edited.songs.length);
   });
 });
+
+describe("mergeBundledSongs listen link backfill", () => {
+  const linked: BundledSong = {
+    ...bundled,
+    id: "nine-to-five",
+    youtubeUrl: "https://www.youtube.com/watch?v=project",
+    appleMusicUrl: "https://music.apple.com/us/album/project",
+    spotifyUrl: "https://open.spotify.com/track/project",
+  };
+
+  function withLinks(
+    library: ReturnType<typeof createSeedLibrary>,
+    links: Partial<Record<"youtubeUrl" | "appleMusicUrl" | "spotifyUrl", string>>,
+  ) {
+    return {
+      ...library,
+      songs: library.songs.map((song) =>
+        song.id === "nine-to-five" ? { ...song, ...links } : song,
+      ),
+    };
+  }
+
+  it("fills blank listen links on an existing saved song from the project", () => {
+    const saved = withLinks(createSeedLibrary(), {
+      youtubeUrl: "",
+      appleMusicUrl: "",
+      spotifyUrl: "",
+    });
+    const merged = mergeBundledSongs(saved, [linked]);
+    const song = merged.songs.find((item) => item.id === "nine-to-five");
+    expect(song?.youtubeUrl).toBe(linked.youtubeUrl);
+    expect(song?.appleMusicUrl).toBe(linked.appleMusicUrl);
+    expect(song?.spotifyUrl).toBe(linked.spotifyUrl);
+    expect(merged).not.toBe(saved);
+    expect(merged.songs).toHaveLength(saved.songs.length);
+  });
+
+  it("fills blank links from extra link sources such as seed songs", () => {
+    const saved = withLinks(createSeedLibrary(), {
+      youtubeUrl: "",
+      appleMusicUrl: "",
+      spotifyUrl: "",
+    });
+    const merged = mergeBundledSongs(saved, [], [linked]);
+    const song = merged.songs.find((item) => item.id === "nine-to-five");
+    expect(song?.youtubeUrl).toBe(linked.youtubeUrl);
+    expect(song?.spotifyUrl).toBe(linked.spotifyUrl);
+  });
+
+  it("keeps non-empty custom links and only fills the blank ones", () => {
+    const custom = "https://www.youtube.com/watch?v=custom";
+    const saved = withLinks(createSeedLibrary(), {
+      youtubeUrl: custom,
+      appleMusicUrl: "",
+      spotifyUrl: "https://open.spotify.com/track/custom",
+    });
+    const merged = mergeBundledSongs(saved, [linked]);
+    const song = merged.songs.find((item) => item.id === "nine-to-five");
+    expect(song?.youtubeUrl).toBe(custom);
+    expect(song?.appleMusicUrl).toBe(linked.appleMusicUrl);
+    expect(song?.spotifyUrl).toBe("https://open.spotify.com/track/custom");
+  });
+
+  it("returns the same library when nothing needs adding or filling", () => {
+    const saved = withLinks(createSeedLibrary(), {
+      youtubeUrl: "https://www.youtube.com/watch?v=custom",
+      appleMusicUrl: "https://music.apple.com/us/album/custom",
+      spotifyUrl: "https://open.spotify.com/track/custom",
+    });
+    const nineOnly = {
+      ...saved,
+      songs: saved.songs.filter((song) => song.id === "nine-to-five"),
+    };
+    expect(mergeBundledSongs(nineOnly, [linked])).toBe(nineOnly);
+  });
+});
