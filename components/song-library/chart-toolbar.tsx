@@ -2,6 +2,7 @@
 
 import {
   Check,
+  FileBraces,
   FileDown,
   Library,
   PanelLeft,
@@ -19,6 +20,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { SongbookMark } from "@/components/song-library/songbook-mark";
 import { SongHomeButton } from "@/components/song-library/song-home-button";
+import { SongListenHeader } from "@/components/song-library/song-listen-links";
+import { ThemeSelector } from "@/components/song-library/theme-selector";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Group } from "@/components/ui/group";
 import {
@@ -41,7 +45,6 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { ThemeSelector } from "@/components/song-library/theme-selector";
 import {
   KEY_OPTIONS,
   spellingForPreference,
@@ -109,6 +112,8 @@ export function ChartToolbar({
   onZoomChange,
   onExportPdf,
   onExportJson,
+  canPublishChart,
+  hasUnpublishedChanges,
   onPublishSong,
 }: {
   song: Song | null;
@@ -132,6 +137,8 @@ export function ChartToolbar({
   onZoomChange: (zoom: number) => void;
   onExportPdf: () => void;
   onExportJson: () => void;
+  canPublishChart: boolean;
+  hasUnpublishedChanges: boolean;
   onPublishSong: () => void;
 }) {
   const keyItems = song
@@ -159,6 +166,7 @@ export function ChartToolbar({
           href="/"
           className="songbook-home-link"
           aria-label="Brad's Songbook"
+          transitionTypes={["nav-back"]}
         >
           <SongbookMark className="size-5" />
         </Link>
@@ -190,6 +198,11 @@ export function ChartToolbar({
                 {editing ? <Check /> : <Pencil />}
                 {editing ? "Done" : "Edit Chart"}
               </Button>
+              {!editing && hasUnpublishedChanges ? (
+                <Badge variant="warning" size="lg">
+                  Unpublished Changes
+                </Badge>
+              ) : null}
               {editing ? (
                 <>
                   <Button size="sm" variant="outline" onClick={onCancelEdit}>
@@ -377,6 +390,7 @@ export function ChartToolbar({
             </Group>
           </TooltipProvider>
         ) : null}
+        {song && !editing ? <SongListenHeader song={song} /> : null}
         <Menu>
           <MenuTrigger
             render={
@@ -391,14 +405,21 @@ export function ChartToolbar({
             Publish
           </MenuTrigger>
           <MenuPopup align="end">
-            <MenuItem disabled={!song || publishing} onClick={onPublishSong}>
-              Publish
+            <MenuItem
+              disabled={!song || publishing || !canPublishChart}
+              onClick={onPublishSong}
+            >
+              <Upload />
+              Publish Chart
             </MenuItem>
             <MenuItem disabled={!song || exporting} onClick={onExportPdf}>
               <FileDown />
               Export PDF
             </MenuItem>
-            <MenuItem onClick={onExportJson}>Export JSON</MenuItem>
+            <MenuItem onClick={onExportJson}>
+              <FileBraces />
+              Export JSON
+            </MenuItem>
           </MenuPopup>
         </Menu>
       </div>

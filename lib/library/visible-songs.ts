@@ -5,12 +5,13 @@ import {
   UNPUBLISHED_COLLECTION_ID,
 } from "@/lib/library/seed";
 import type { Collection, Song } from "@/lib/library/types";
+import { hasPublishableChanges } from "@/lib/published/song-publish";
 
 export function librarySongsMatchingQuery(
   songs: Song[],
   query: string,
   collections: Collection[],
-  publishedIds: readonly string[],
+  publishedById: Readonly<Record<string, Song>>,
   publishedReady: boolean,
 ): Song[] {
   const normalized = query.trim().toLowerCase();
@@ -23,14 +24,14 @@ export function librarySongsMatchingQuery(
       songMatches(song, normalized, collections) ||
       (publishedReady &&
         queryNamesUnpublished &&
-        !publishedIds.includes(song.id)),
+        hasPublishableChanges(song, publishedById[song.id])),
   );
 }
 
 export function songsInEditorView(
   matchingSongs: Song[],
   collectionId: string | null,
-  publishedIds: readonly string[],
+  publishedById: Readonly<Record<string, Song>>,
   publishedReady: boolean,
 ): Song[] {
   if (!collectionId) {
@@ -43,7 +44,7 @@ export function songsInEditorView(
   }
   if (collectionId === UNPUBLISHED_COLLECTION_ID) {
     return publishedReady
-      ? unpublishedSongs(matchingSongs, publishedIds)
+      ? unpublishedSongs(matchingSongs, publishedById)
       : [];
   }
   return matchingSongs.filter((song) =>

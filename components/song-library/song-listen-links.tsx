@@ -62,9 +62,16 @@ export function songListenLinks(song: Song) {
 
 export function SongListenHeader({ song }: { song: Song }) {
   const links = songListenLinks(song);
+  const hasLinks = links.length > 0;
 
-  if (links.length === 0) {
-    return null;
+  if (!hasLinks) {
+    return (
+      <Button size="sm" variant="outline" disabled aria-label="Listen">
+        <Headphones />
+        Listen
+        <ChevronDown />
+      </Button>
+    );
   }
 
   return (
@@ -76,7 +83,7 @@ export function SongListenHeader({ song }: { song: Song }) {
         Listen
         <ChevronDown />
       </MenuTrigger>
-      <MenuPopup align="start">
+      <MenuPopup align="end">
         {links.map((item) => (
           <MenuLinkItem
             key={item.key}

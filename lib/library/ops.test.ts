@@ -5,6 +5,7 @@ import {
   commitOriginalKey,
   removeCollection,
   renameCollection,
+  reorderSongbooks,
   transposeByStep,
   unpublishedSongs,
   viewSections,
@@ -82,10 +83,70 @@ describe("removeCollection", () => {
   });
 });
 
+describe("reorderSongbooks", () => {
+  const withSongbooks: LibraryState = {
+    ...library,
+    collections: [
+      { id: "favorites", name: "Favorites" },
+      { id: "family-singalong", name: "Family Songbook" },
+      { id: "potluck", name: "Potluck Songbook" },
+      { id: "folder-jam", name: "Jam Night" },
+    ],
+  };
+
+  it("reorders songbooks and keeps Favorites first", () => {
+    const next = reorderSongbooks(withSongbooks, [
+      "folder-jam",
+      "potluck",
+      "family-singalong",
+    ]);
+    expect(next.collections.map((collection) => collection.id)).toEqual([
+      "favorites",
+      "folder-jam",
+      "potluck",
+      "family-singalong",
+    ]);
+  });
+
+  it("ignores incomplete id lists", () => {
+    expect(reorderSongbooks(withSongbooks, ["potluck"])).toEqual(withSongbooks);
+  });
+
+  it("ignores unknown ids", () => {
+    expect(
+      reorderSongbooks(withSongbooks, [
+        "family-singalong",
+        "potluck",
+        "missing",
+      ]),
+    ).toEqual(withSongbooks);
+  });
+});
+
 describe("unpublishedSongs", () => {
   it("keeps songs that are not published", () => {
     const draft = { ...song, id: "draft", title: "Draft" };
-    expect(unpublishedSongs([song, draft], ["biscuits"])).toEqual([draft]);
+    expect(unpublishedSongs([song, draft], { biscuits: song })).toEqual([
+      draft,
+    ]);
+  });
+
+  it("keeps published songs with local chart changes", () => {
+    const published = { ...song };
+    const edited = {
+      ...song,
+      originalSections: [
+        { id: "verse", label: "[Verse]", lines: ["C G", "Changed"] },
+      ],
+      sections: [{ id: "verse", label: "[Verse]", lines: ["C G", "Changed"] }],
+    };
+    expect(unpublishedSongs([edited], { biscuits: published })).toEqual([
+      edited,
+    ]);
+  });
+
+  it("drops published songs that match the catalog", () => {
+    expect(unpublishedSongs([song], { biscuits: song })).toEqual([]);
   });
 });
 

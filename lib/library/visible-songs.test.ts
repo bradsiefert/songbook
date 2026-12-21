@@ -44,42 +44,87 @@ const songs = [
   song("charlie", [], "Charlie"),
 ];
 
+const publishedById = {
+  alpha: songs[0]!,
+};
+
 describe("librarySongsMatchingQuery", () => {
   it("filters by title and unpublished searches", () => {
     expect(
-      librarySongsMatchingQuery(songs, "alp", collections, ["alpha"], true).map(
-        (item) => item.id,
-      ),
+      librarySongsMatchingQuery(
+        songs,
+        "alp",
+        collections,
+        publishedById,
+        true,
+      ).map((item) => item.id),
     ).toEqual(["alpha"]);
     expect(
       librarySongsMatchingQuery(
         songs,
         "unpublished",
         collections,
-        ["alpha"],
+        publishedById,
         true,
       ).map((item) => item.id),
     ).toEqual(["bravo", "charlie"]);
+  });
+
+  it("includes published songs with local changes in unpublished search", () => {
+    const editedAlpha = {
+      ...songs[0]!,
+      originalSections: [
+        { id: "verse", label: "[Verse]", lines: ["C", "Changed"] },
+      ],
+      sections: [{ id: "verse", label: "[Verse]", lines: ["C", "Changed"] }],
+    };
+    expect(
+      librarySongsMatchingQuery(
+        [editedAlpha, songs[1]!, songs[2]!],
+        "unpublished",
+        collections,
+        publishedById,
+        true,
+      ).map((item) => item.id),
+    ).toEqual(["alpha", "bravo", "charlie"]);
   });
 });
 
 describe("songsInEditorView", () => {
   it("returns the active songbook, favorites, or unpublished songs", () => {
     expect(
-      songsInEditorView(songs, "family-singalong", ["alpha"], true).map(
+      songsInEditorView(songs, "family-singalong", publishedById, true).map(
         (item) => item.id,
       ),
     ).toEqual(["alpha", "bravo"]);
     expect(
-      songsInEditorView(songs, "favorites", ["alpha"], true).map(
+      songsInEditorView(songs, "favorites", publishedById, true).map(
         (item) => item.id,
       ),
     ).toEqual(["alpha"]);
     expect(
-      songsInEditorView(songs, "unpublished", ["alpha"], true).map(
+      songsInEditorView(songs, "unpublished", publishedById, true).map(
         (item) => item.id,
       ),
     ).toEqual(["bravo", "charlie"]);
+  });
+
+  it("includes published songs with local changes in unpublished", () => {
+    const editedAlpha = {
+      ...songs[0]!,
+      originalSections: [
+        { id: "verse", label: "[Verse]", lines: ["C", "Changed"] },
+      ],
+      sections: [{ id: "verse", label: "[Verse]", lines: ["C", "Changed"] }],
+    };
+    expect(
+      songsInEditorView(
+        [editedAlpha, songs[1]!, songs[2]!],
+        "unpublished",
+        publishedById,
+        true,
+      ).map((item) => item.id),
+    ).toEqual(["alpha", "bravo", "charlie"]);
   });
 });
 

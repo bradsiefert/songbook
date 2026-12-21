@@ -45,6 +45,7 @@ import {
   removeCollection,
   removeSong,
   renameCollection,
+  reorderSongbooks,
   replaceSong,
   resetTranspose,
   respellSong,
@@ -69,13 +70,21 @@ import {
   stepSongId,
 } from "@/lib/library/visible-songs";
 import { clampCapo } from "@/lib/library/song-defaults";
-import type { AccidentalPreference, Song } from "@/lib/library/types";
+import type {
+  AccidentalPreference,
+  Collection,
+  Song,
+} from "@/lib/library/types";
 import { useNarrowViewport } from "@/lib/use-narrow-viewport";
 import {
   downloadPdf,
   exportSongPdf,
   loadBrowserChartFonts,
 } from "@/lib/pdf/export-chart";
+import {
+  hasPublishableChanges,
+  songForPublish,
+} from "@/lib/published/song-publish";
 
 export function SongLibraryApp() {
   const library = useSyncExternalStore(
@@ -93,6 +102,9 @@ export function SongLibraryApp() {
   const [exporting, setExporting] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [publishedIds, setPublishedIds] = useState<string[]>([]);
+  const [publishedSongs, setPublishedSongs] = useState<Record<string, Song>>(
+    {},
+  );
   const [publishedReady, setPublishedReady] = useState(false);
   const [folderOpen, setFolderOpen] = useState(false);
   const [folderName, setFolderName] = useState("");
@@ -120,26 +132,34 @@ export function SongLibraryApp() {
       library.songs.find((song) => song.id === library.selectedSongId) ?? null,
     [library],
   );
+  const hasUnpublishedChanges = Boolean(
+    selectedSong &&
+      publishedReady &&
+      hasPublishableChanges(selectedSong, publishedSongs[selectedSong.id]),
+  );
+  const canPublishChart = Boolean(
+    selectedSong && (!publishedReady || hasUnpublishedChanges),
+  );
   const visibleSongs = useMemo(() => {
     const matchingSongs = librarySongsMatchingQuery(
       library.songs,
       query,
       library.collections,
-      publishedIds,
+      publishedSongs,
       publishedReady,
     );
     return songsInEditorView(
       matchingSongs,
       activeCollectionId,
-      publishedIds,
+      publishedSongs,
       publishedReady,
     );
   }, [
     activeCollectionId,
     library.collections,
     library.songs,
-    publishedIds,
     publishedReady,
+    publishedSongs,
     query,
   ]);
 
@@ -153,13 +173,69 @@ export function SongLibraryApp() {
     setEditSnapshot(null);
   };
 
+  const syncPublishedKey = useCallback(
+    async (song: Song) => {
+      if (!publishedIds.includes(song.id)) {
+        return;
+      }
+      await fetch(`/api/published/${song.id}/key`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          key: song.key,
+          transposeOffset: song.transposeOffset,
+        }),
+      });
+    },
+    [publishedIds],
+  );
+
+  const syncPublishedTitle = useCallback(
+    async (song: Song) => {
+      if (!publishedIds.includes(song.id) || !song.title.trim()) {
+        return;
+      }
+      const response = await fetch(`/api/published/${song.id}/title`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: song.title }),
+      });
+      if (!response.ok) {
+        return;
+      }
+      setPublishedSongs((current) => {
+        const published = current[song.id];
+        if (!published) {
+          return current;
+        }
+        return {
+          ...current,
+          [song.id]: { ...published, title: song.title },
+        };
+      });
+    },
+    [publishedIds],
+  );
+
+  const syncPublishedCollections = useCallback(
+    async (collections: Collection[]) => {
+      await fetch("/api/published/collections", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ collections }),
+      });
+    },
+    [],
+  );
+
   const cancelEditing = useCallback(() => {
     if (editSnapshot) {
       setLibraryState((current) => replaceSong(current, editSnapshot));
+      void syncPublishedTitle(editSnapshot);
     }
     setEditing(false);
     setEditSnapshot(null);
-  }, [editSnapshot]);
+  }, [editSnapshot, syncPublishedTitle]);
 
   const closeLibrary = () => {
     setLibraryOpen(false);
@@ -183,23 +259,6 @@ export function SongLibraryApp() {
     setLibraryState((current) => replaceSong(current, song));
   };
 
-  const syncPublishedKey = useCallback(
-    async (song: Song) => {
-      if (!publishedIds.includes(song.id)) {
-        return;
-      }
-      await fetch(`/api/published/${song.id}/key`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          key: song.key,
-          transposeOffset: song.transposeOffset,
-        }),
-      });
-    },
-    [publishedIds],
-  );
-
   useEffect(() => {
     void fetch("/api/published")
       .then(async (response) => {
@@ -213,22 +272,23 @@ export function SongLibraryApp() {
           "songs" in payload &&
           Array.isArray(payload.songs)
         ) {
-          setPublishedIds(
-            payload.songs
-              .filter(
-                (song): song is { id: string } =>
-                  Boolean(song) &&
-                  typeof song === "object" &&
-                  "id" in song &&
-                  typeof song.id === "string",
-              )
-              .map((song) => song.id),
+          const songs = payload.songs.filter(
+            (song): song is Song =>
+              Boolean(song) &&
+              typeof song === "object" &&
+              "id" in song &&
+              typeof song.id === "string",
+          );
+          setPublishedIds(songs.map((song) => song.id));
+          setPublishedSongs(
+            Object.fromEntries(songs.map((song) => [song.id, song])),
           );
           setPublishedReady(true);
         }
       })
       .catch(() => {
         setPublishedIds([]);
+        setPublishedSongs({});
       });
   }, []);
 
@@ -394,7 +454,11 @@ export function SongLibraryApp() {
     if (!selectedSong) {
       return;
     }
-    updateSong(commitSongEdits(selectedSong, song, preference));
+    const next = commitSongEdits(selectedSong, song, preference);
+    updateSong(next);
+    if (next.title !== selectedSong.title) {
+      void syncPublishedTitle(next);
+    }
   };
 
   const handlePublishSong = async () => {
@@ -430,11 +494,16 @@ export function SongLibraryApp() {
         return;
       }
 
+      const published = songForPublish(selectedSong);
       setPublishedIds((current) =>
         current.includes(selectedSong.id)
           ? current
           : [...current, selectedSong.id],
       );
+      setPublishedSongs((current) => ({
+        ...current,
+        [selectedSong.id]: published,
+      }));
       setPublishResult({
         status: "success",
         title: "Song Published",
@@ -455,7 +524,7 @@ export function SongLibraryApp() {
   };
 
   const handlePublishAll = async () => {
-    const songsToPublish = unpublishedSongs(library.songs, publishedIds);
+    const songsToPublish = unpublishedSongs(library.songs, publishedSongs);
     if (songsToPublish.length === 0) {
       return;
     }
@@ -491,6 +560,12 @@ export function SongLibraryApp() {
       setPublishedIds((current) => [
         ...new Set([...current, ...songsToPublish.map((song) => song.id)]),
       ]);
+      setPublishedSongs((current) => ({
+        ...current,
+        ...Object.fromEntries(
+          songsToPublish.map((song) => [song.id, songForPublish(song)]),
+        ),
+      }));
       setPublishResult({
         status: "success",
         title: "Songs Published",
@@ -548,7 +623,7 @@ export function SongLibraryApp() {
   const sidebarProps = {
     collections: library.collections,
     songs: library.songs,
-    publishedIds,
+    publishedSongs,
     publishedReady,
     selectedSongId: library.selectedSongId,
     activeCollectionId,
@@ -596,6 +671,28 @@ export function SongLibraryApp() {
         return;
       }
       updateSong(toggleFavorite(song));
+    },
+    onToggleSongbook: (
+      songId: string,
+      collectionId: string,
+      included: boolean,
+    ) => {
+      const song = library.songs.find((item) => item.id === songId);
+      if (!song) {
+        return;
+      }
+      const collectionIds = included
+        ? [...new Set([...song.collectionIds, collectionId])]
+        : song.collectionIds.filter((id) => id !== collectionId);
+      updateSong({ ...song, collectionIds });
+    },
+    onReorderSongbooks: (orderedSongbookIds: string[]) => {
+      const next = reorderSongbooks(
+        getLibrarySnapshot(),
+        orderedSongbookIds,
+      );
+      setLibraryState(next);
+      void syncPublishedCollections(next.collections);
     },
     onPublishAll: () => {
       void handlePublishAll();
@@ -657,6 +754,7 @@ export function SongLibraryApp() {
             if (editing) {
               if (selectedSong) {
                 void syncPublishedKey(selectedSong);
+                void syncPublishedTitle(selectedSong);
               }
               finishEditing();
               return;
@@ -745,6 +843,8 @@ export function SongLibraryApp() {
             void handleExportPdf();
           }}
           onExportJson={handleExportJson}
+          canPublishChart={canPublishChart}
+          hasUnpublishedChanges={hasUnpublishedChanges}
           onPublishSong={() => {
             void handlePublishSong();
           }}
@@ -854,9 +954,13 @@ export function SongLibraryApp() {
               if (!name) {
                 return;
               }
-              setLibraryState((current) =>
-                renameCollection(current, collectionToRename, name),
+              const next = renameCollection(
+                getLibrarySnapshot(),
+                collectionToRename,
+                name,
               );
+              setLibraryState(next);
+              void syncPublishedCollections(next.collections);
               setCollectionToRename(null);
             }}
           >

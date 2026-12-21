@@ -17,6 +17,7 @@ import type {
   LibraryState,
   Song,
 } from "@/lib/library/types";
+import { hasPublishableChanges } from "@/lib/published/song-publish";
 
 function cloneSections(sections: ChartSection[]): ChartSection[] {
   return sections.map((section) => ({
@@ -249,16 +250,49 @@ export function collectionIdsForNewSong(collectionId: string | null): string[] {
 
 export function unpublishedSongs(
   songs: Song[],
-  publishedIds: readonly string[],
+  publishedById: Readonly<Record<string, Song>>,
 ): Song[] {
-  const published = new Set(publishedIds);
-  return songs.filter((song) => !published.has(song.id));
+  return songs.filter((song) =>
+    hasPublishableChanges(song, publishedById[song.id]),
+  );
 }
 
 export function createCollection(name: string): Collection {
   return {
     id: createId("folder"),
     name,
+  };
+}
+
+export function songbookCollections(
+  collections: Collection[],
+): Collection[] {
+  return collections.filter(
+    (collection) => collection.id !== FAVORITES_COLLECTION_ID,
+  );
+}
+
+export function reorderSongbooks(
+  library: LibraryState,
+  orderedSongbookIds: string[],
+): LibraryState {
+  const favorites = library.collections.filter(
+    (collection) => collection.id === FAVORITES_COLLECTION_ID,
+  );
+  const songbooks = songbookCollections(library.collections);
+  if (orderedSongbookIds.length !== songbooks.length) {
+    return library;
+  }
+  const byId = new Map(
+    songbooks.map((collection) => [collection.id, collection]),
+  );
+  if (!orderedSongbookIds.every((id) => byId.has(id))) {
+    return library;
+  }
+  const reordered = orderedSongbookIds.map((id) => byId.get(id)!);
+  return {
+    ...library,
+    collections: [...favorites, ...reordered],
   };
 }
 

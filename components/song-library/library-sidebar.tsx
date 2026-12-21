@@ -1,13 +1,19 @@
 "use client";
 
+import { move } from "@dnd-kit/helpers";
+import { DragDropProvider } from "@dnd-kit/react";
+import { useSortable } from "@dnd-kit/react/sortable";
 import {
   BookPlus,
+  ChevronDown,
   ChevronRight,
   Ellipsis,
   FilePenLine,
-  Library,
+  FileText,
+  Folder,
+  FolderOpen,
+  GripVertical,
   ListMusic,
-  Music,
   Plus,
   Search,
   Star,
@@ -18,6 +24,7 @@ import {
   useEffect,
   useId,
   useRef,
+  useState,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
@@ -30,14 +37,22 @@ import {
   CollapsiblePanel,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { Group } from "@/components/ui/group";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
 import { Label } from "@/components/ui/label";
-import { Menu, MenuItem, MenuPopup, MenuTrigger } from "@/components/ui/menu";
+import {
+  Menu,
+  MenuCheckboxItem,
+  MenuItem,
+  MenuPopup,
+  MenuSub,
+  MenuSubPopup,
+  MenuSubTrigger,
+  MenuTrigger,
+} from "@/components/ui/menu";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { isOverlayOpen, isTypingTarget } from "@/lib/keyboard/guards";
 import {
@@ -61,20 +76,30 @@ import {
 import type { Collection, Song } from "@/lib/library/types";
 import { cn } from "@/lib/utils";
 
+const SONGBOOK_SORT_TYPE = "songbook";
+
 function SongRow({
   song,
+  songbooks,
   selectedSongId,
   onSelectSong,
   onEditSong,
   onDeleteSong,
   onToggleFavorite,
+  onToggleSongbook,
 }: {
   song: Song;
+  songbooks: Collection[];
   selectedSongId: string | null;
   onSelectSong: (songId: string) => void;
   onEditSong: (songId: string) => void;
   onDeleteSong: (songId: string) => void;
   onToggleFavorite: (songId: string) => void;
+  onToggleSongbook: (
+    songId: string,
+    collectionId: string,
+    included: boolean,
+  ) => void;
 }) {
   const artist = song.artist.trim();
   const isFavorite = song.collectionIds.includes(FAVORITES_COLLECTION_ID);
@@ -85,9 +110,9 @@ function SongRow({
         type="button"
         aria-current={selectedSongId === song.id ? "true" : undefined}
         onClick={() => onSelectSong(song.id)}
-        className="song-row-main library-nav-item flex w-full min-w-0 items-center gap-2.5 px-2 py-1.5 pe-8 text-left text-sm"
+        className="song-row-main library-nav-item flex w-full min-w-0 items-center gap-2.5 px-2.5 py-1.5 pe-8 text-left text-sm"
       >
-        <Music className="size-4 shrink-0" />
+        <FileText className="size-4 shrink-0" />
         <span className="min-w-0 flex-1">
           <span className="block truncate font-semibold" title={song.title}>
             {song.title}
@@ -120,6 +145,33 @@ function SongRow({
             <MenuItem onClick={() => onToggleFavorite(song.id)}>
               {isFavorite ? "Remove from Favorites" : "Add to Favorites"}
             </MenuItem>
+            <MenuSub>
+              <MenuSubTrigger>Move to Songbook</MenuSubTrigger>
+              <MenuSubPopup>
+                {songbooks.length === 0 ? (
+                  <div className="text-muted-foreground px-2 py-1.5 text-sm">
+                    No songbooks yet.
+                  </div>
+                ) : (
+                  songbooks.map((collection) => (
+                    <MenuCheckboxItem
+                      key={collection.id}
+                      checked={song.collectionIds.includes(collection.id)}
+                      className="data-checked:bg-primary/10 data-checked:data-highlighted:bg-primary/16"
+                      onCheckedChange={(checked) =>
+                        onToggleSongbook(
+                          song.id,
+                          collection.id,
+                          checked === true,
+                        )
+                      }
+                    >
+                      {collection.name}
+                    </MenuCheckboxItem>
+                  ))
+                )}
+              </MenuSubPopup>
+            </MenuSub>
             <MenuItem
               variant="destructive"
               onClick={() => onDeleteSong(song.id)}
@@ -137,15 +189,21 @@ function SongGroup({
   treeId,
   label,
   icon,
+  iconOpen,
   songs,
+  songbooks,
   selectedSongId,
   active,
   forceOpen = false,
+  collapseSongs = false,
+  dragHandleRef,
+  isDragging = false,
   onSelectGroup,
   onSelectSong,
   onEditSong,
   onDeleteSong,
   onToggleFavorite,
+  onToggleSongbook,
   onRenameCollection,
   onDeleteCollection,
   header,
@@ -153,15 +211,25 @@ function SongGroup({
   treeId: string;
   label: string;
   icon: ReactNode;
+  iconOpen?: ReactNode;
   songs: Song[];
+  songbooks: Collection[];
   selectedSongId: string | null;
   active: boolean;
   forceOpen?: boolean;
+  collapseSongs?: boolean;
+  dragHandleRef?: (element: Element | null) => void;
+  isDragging?: boolean;
   onSelectGroup: () => void;
   onSelectSong: (songId: string) => void;
   onEditSong: (songId: string) => void;
   onDeleteSong: (songId: string) => void;
   onToggleFavorite: (songId: string) => void;
+  onToggleSongbook: (
+    songId: string,
+    collectionId: string,
+    included: boolean,
+  ) => void;
   onRenameCollection?: () => void;
   onDeleteCollection?: () => void;
   header?: ReactNode;
@@ -173,28 +241,58 @@ function SongGroup({
   );
   const open = treeIsOpen(treeState, treeId);
   const hasCollectionActions = Boolean(
-    onRenameCollection || onDeleteCollection,
+    onRenameCollection || onDeleteCollection || dragHandleRef,
   );
+  const panelOpen = collapseSongs ? false : forceOpen || open;
+  const groupIcon = panelOpen && iconOpen ? iconOpen : icon;
 
   return (
     <Collapsible
-      open={forceOpen || open}
-      onOpenChange={(nextOpen) => setTreeOpen(treeId, nextOpen)}
+      open={panelOpen}
+      onOpenChange={(nextOpen) => {
+        if (collapseSongs) {
+          return;
+        }
+        setTreeOpen(treeId, nextOpen);
+      }}
     >
-      <div className={hasCollectionActions ? "collection-row" : undefined}>
+      <div
+        className={cn(
+          "library-group-row",
+          hasCollectionActions && "collection-row",
+          dragHandleRef && "collection-row-sortable",
+          isDragging && "collection-row-dragging",
+        )}
+      >
+        <div className="library-group-leading">
+          {dragHandleRef ? (
+            <button
+              type="button"
+              ref={dragHandleRef}
+              className="collection-row-handle"
+              aria-label={`Reorder ${label}`}
+            >
+              <GripVertical className="size-3.5" />
+            </button>
+          ) : (
+            <span className="library-group-leading-spacer" aria-hidden />
+          )}
+        </div>
         <CollapsibleTrigger
           aria-current={active ? "true" : undefined}
           className={cn(
-            "library-group-trigger library-nav-item flex w-full items-center gap-2 px-2 py-1.5 text-left text-sm",
+            "library-group-trigger library-nav-item flex min-w-0 flex-1 items-center gap-1.5 py-1.5 pe-2 ps-1 text-left text-sm",
             hasCollectionActions && "collection-row-main pe-8",
           )}
           onClick={onSelectGroup}
         >
-          <ChevronRight className="library-group-caret size-3.5" />
-          {icon}
+          <ChevronRight className="library-group-caret size-3.5 shrink-0" />
+          <span className="inline-flex size-4 shrink-0 items-center justify-center">
+            {groupIcon}
+          </span>
           <span className="truncate font-semibold">{label}</span>
         </CollapsibleTrigger>
-        {hasCollectionActions ? (
+        {onRenameCollection || onDeleteCollection ? (
           <div className="collection-row-actions">
             <Menu>
               <MenuTrigger
@@ -222,18 +320,20 @@ function SongGroup({
           </div>
         ) : null}
       </div>
-      <CollapsiblePanel>
+      <CollapsiblePanel className={forceOpen ? "duration-0" : undefined}>
         {header}
         <ul className="library-song-list mb-1 flex flex-col gap-0.5">
           {songs.map((song) => (
             <SongRow
               key={song.id}
               song={song}
+              songbooks={songbooks}
               selectedSongId={selectedSongId}
               onSelectSong={onSelectSong}
               onEditSong={onEditSong}
               onDeleteSong={onDeleteSong}
               onToggleFavorite={onToggleFavorite}
+              onToggleSongbook={onToggleSongbook}
             />
           ))}
         </ul>
@@ -242,10 +342,40 @@ function SongGroup({
   );
 }
 
+function SortableSongGroup({
+  id,
+  index,
+  ...props
+}: {
+  id: string;
+  index: number;
+} & Omit<
+  Parameters<typeof SongGroup>[0],
+  "dragHandleRef" | "isDragging" | "treeId"
+>) {
+  const { ref, handleRef, isDragging } = useSortable({
+    id,
+    index,
+    type: SONGBOOK_SORT_TYPE,
+    accept: SONGBOOK_SORT_TYPE,
+  });
+
+  return (
+    <div ref={ref} className="collection-sortable-item">
+      <SongGroup
+        {...props}
+        treeId={id}
+        dragHandleRef={handleRef}
+        isDragging={isDragging}
+      />
+    </div>
+  );
+}
+
 export function LibrarySidebar({
   collections,
   songs,
-  publishedIds,
+  publishedSongs,
   publishedReady,
   selectedSongId,
   activeCollectionId,
@@ -260,6 +390,8 @@ export function LibrarySidebar({
   onEditSong,
   onDeleteSong,
   onToggleFavorite,
+  onToggleSongbook,
+  onReorderSongbooks,
   onRenameCollection,
   onDeleteCollection,
   onPublishAll,
@@ -268,7 +400,7 @@ export function LibrarySidebar({
 }: {
   collections: Collection[];
   songs: Song[];
-  publishedIds: string[];
+  publishedSongs: Record<string, Song>;
   publishedReady: boolean;
   selectedSongId: string | null;
   activeCollectionId: string | null;
@@ -284,6 +416,12 @@ export function LibrarySidebar({
   onEditSong: (songId: string, collectionId: string | null) => void;
   onDeleteSong: (songId: string) => void;
   onToggleFavorite: (songId: string) => void;
+  onToggleSongbook: (
+    songId: string,
+    collectionId: string,
+    included: boolean,
+  ) => void;
+  onReorderSongbooks: (orderedSongbookIds: string[]) => void;
   onRenameCollection: (collectionId: string) => void;
   onDeleteCollection: (collectionId: string) => void;
   onPublishAll: () => void;
@@ -291,6 +429,10 @@ export function LibrarySidebar({
 }) {
   const searchId = useId();
   const searchRef = useRef<HTMLInputElement>(null);
+  const songbookDragOrderRef = useRef<string[] | null>(null);
+  const [songbookDragOrder, setSongbookDragOrder] = useState<string[] | null>(
+    null,
+  );
   const searching = query.trim().length > 0;
   const favorites = collections.find(
     (collection) => collection.id === FAVORITES_COLLECTION_ID,
@@ -298,21 +440,27 @@ export function LibrarySidebar({
   const songbooks = collections.filter(
     (collection) => collection.id !== FAVORITES_COLLECTION_ID,
   );
+  const songbookIds = songbooks.map((collection) => collection.id);
+  const orderedSongbooks = (songbookDragOrder ?? songbookIds).flatMap((id) => {
+    const collection = songbooks.find((item) => item.id === id);
+    return collection ? [collection] : [];
+  });
+  const reorderingSongbooks = songbookDragOrder !== null;
   const matchingSongs = librarySongsMatchingQuery(
     songs,
     query,
     collections,
-    publishedIds,
+    publishedSongs,
     publishedReady,
   );
   const favoriteSongs = matchingSongs.filter((song) =>
     song.collectionIds.includes(FAVORITES_COLLECTION_ID),
   );
   const unpublished = publishedReady
-    ? unpublishedSongs(matchingSongs, publishedIds)
+    ? unpublishedSongs(matchingSongs, publishedSongs)
     : [];
   const unpublishedCount = publishedReady
-    ? unpublishedSongs(songs, publishedIds).length
+    ? unpublishedSongs(songs, publishedSongs).length
     : 0;
   const selectedInSongs = (groupSongs: Song[]) =>
     groupSongs.some((song) => song.id === selectedSongId);
@@ -375,6 +523,7 @@ export function LibrarySidebar({
           <Link
             href="/"
             className="flex items-center gap-2 px-1 text-sm font-medium"
+            transitionTypes={["nav-back"]}
           >
             <SongbookMark className="size-5" />
             Brad&apos;s Songbook
@@ -408,47 +557,29 @@ export function LibrarySidebar({
             />
           </InputGroup>
         </search>
-        <div className="flex gap-2">
-          <Group className="min-w-0 flex-1">
-            <Button
-              size="sm"
-              variant="outline"
-              className="min-w-0 flex-1"
-              onClick={onNewSong}
-            >
-              <Plus />
-              New Song
-            </Button>
-            <Menu>
-              <MenuTrigger
-                render={
-                  <Button
-                    size="icon-sm"
-                    variant="outline"
-                    aria-label="New Song Menu"
-                  />
-                }
-              >
-                <ChevronRight className="rotate-90" />
-              </MenuTrigger>
-              <MenuPopup align="start">
-                <MenuItem onClick={onImportChart}>
-                  <Upload />
-                  Import
-                </MenuItem>
-              </MenuPopup>
-            </Menu>
-          </Group>
-          <Button
-            size="sm"
-            variant="outline"
-            className="flex-1"
-            onClick={onNewSongbook}
+        <Menu>
+          <MenuTrigger
+            render={<Button size="sm" variant="outline" className="w-full" />}
           >
-            <BookPlus />
-            New Songbook
-          </Button>
-        </div>
+            <Plus />
+            New Song
+            <ChevronDown />
+          </MenuTrigger>
+          <MenuPopup align="start" className="w-(--anchor-width)">
+            <MenuItem onClick={onNewSong}>
+              <Plus />
+              Blank Song
+            </MenuItem>
+            <MenuItem onClick={onImportChart}>
+              <Upload />
+              Import Chart
+            </MenuItem>
+            <MenuItem onClick={onNewSongbook}>
+              <BookPlus />
+              New Songbook
+            </MenuItem>
+          </MenuPopup>
+        </Menu>
       </div>
 
       <ScrollArea className="min-h-0 flex-1">
@@ -464,6 +595,7 @@ export function LibrarySidebar({
                 label="All Songs"
                 icon={<ListMusic className="size-4" />}
                 songs={matchingSongs}
+                songbooks={songbooks}
                 selectedSongId={selectedSongId}
                 active={activeCollectionId === null && !selectedSongId}
                 forceOpen={searching}
@@ -472,6 +604,7 @@ export function LibrarySidebar({
                 onEditSong={(songId) => onEditSong(songId, null)}
                 onDeleteSong={onDeleteSong}
                 onToggleFavorite={onToggleFavorite}
+                onToggleSongbook={onToggleSongbook}
               />
 
               {favorites && (!searching || favoriteSongs.length > 0) ? (
@@ -480,6 +613,7 @@ export function LibrarySidebar({
                   label={favorites.name}
                   icon={<Star className="size-4" />}
                   songs={favoriteSongs}
+                  songbooks={songbooks}
                   selectedSongId={selectedSongId}
                   active={
                     activeCollectionId === favorites.id &&
@@ -491,6 +625,7 @@ export function LibrarySidebar({
                   onEditSong={(songId) => onEditSong(songId, favorites.id)}
                   onDeleteSong={onDeleteSong}
                   onToggleFavorite={onToggleFavorite}
+                  onToggleSongbook={onToggleSongbook}
                   onRenameCollection={() => onRenameCollection(favorites.id)}
                 />
               ) : null}
@@ -501,6 +636,7 @@ export function LibrarySidebar({
                   label="Unpublished"
                   icon={<FilePenLine className="size-4" />}
                   songs={unpublished}
+                  songbooks={songbooks}
                   selectedSongId={selectedSongId}
                   active={
                     activeCollectionId === UNPUBLISHED_COLLECTION_ID &&
@@ -518,6 +654,7 @@ export function LibrarySidebar({
                   }
                   onDeleteSong={onDeleteSong}
                   onToggleFavorite={onToggleFavorite}
+                  onToggleSongbook={onToggleSongbook}
                   header={
                     <div className="library-publish-all">
                       <Button
@@ -536,40 +673,123 @@ export function LibrarySidebar({
                 />
               ) : null}
 
-              {songbooks.map((collection) => {
-                const collectionSongs = matchingSongs.filter((song) =>
-                  song.collectionIds.includes(collection.id),
-                );
+              {searching ? (
+                songbooks.map((collection) => {
+                  const collectionSongs = matchingSongs.filter((song) =>
+                    song.collectionIds.includes(collection.id),
+                  );
 
-                if (searching && collectionSongs.length === 0) {
-                  return null;
-                }
+                  if (collectionSongs.length === 0) {
+                    return null;
+                  }
 
-                return (
-                  <SongGroup
-                    key={collection.id}
-                    treeId={collection.id}
-                    label={collection.name}
-                    icon={<Library className="size-4" />}
-                    songs={collectionSongs}
-                    selectedSongId={selectedSongId}
-                    active={
-                      activeCollectionId === collection.id &&
-                      !selectedInSongs(collectionSongs)
+                  return (
+                    <SongGroup
+                      key={collection.id}
+                      treeId={collection.id}
+                      label={collection.name}
+                      icon={<Folder className="size-4" />}
+                      iconOpen={<FolderOpen className="size-4" />}
+                      songs={collectionSongs}
+                      songbooks={songbooks}
+                      selectedSongId={selectedSongId}
+                      active={
+                        activeCollectionId === collection.id &&
+                        !selectedInSongs(collectionSongs)
+                      }
+                      forceOpen
+                      onSelectGroup={() => onSelectCollection(collection.id)}
+                      onSelectSong={(songId) =>
+                        onSelectSong(songId, collection.id)
+                      }
+                      onEditSong={(songId) =>
+                        onEditSong(songId, collection.id)
+                      }
+                      onDeleteSong={onDeleteSong}
+                      onToggleFavorite={onToggleFavorite}
+                      onToggleSongbook={onToggleSongbook}
+                      onRenameCollection={() =>
+                        onRenameCollection(collection.id)
+                      }
+                      onDeleteCollection={() =>
+                        onDeleteCollection(collection.id)
+                      }
+                    />
+                  );
+                })
+              ) : (
+                <DragDropProvider
+                  onDragStart={() => {
+                    songbookDragOrderRef.current = songbookIds;
+                    setSongbookDragOrder(songbookIds);
+                  }}
+                  onDragOver={(event) => {
+                    setSongbookDragOrder((current) => {
+                      const next = current ? move(current, event) : current;
+                      songbookDragOrderRef.current = next;
+                      return next;
+                    });
+                  }}
+                  onDragEnd={(event) => {
+                    const nextOrder = songbookDragOrderRef.current;
+                    songbookDragOrderRef.current = null;
+                    setSongbookDragOrder(null);
+                    if (
+                      event.canceled ||
+                      !nextOrder ||
+                      !nextOrder.some(
+                        (id, index) => id !== songbookIds[index],
+                      )
+                    ) {
+                      return;
                     }
-                    forceOpen={searching}
-                    onSelectGroup={() => onSelectCollection(collection.id)}
-                    onSelectSong={(songId) =>
-                      onSelectSong(songId, collection.id)
-                    }
-                    onEditSong={(songId) => onEditSong(songId, collection.id)}
-                    onDeleteSong={onDeleteSong}
-                    onToggleFavorite={onToggleFavorite}
-                    onRenameCollection={() => onRenameCollection(collection.id)}
-                    onDeleteCollection={() => onDeleteCollection(collection.id)}
-                  />
-                );
-              })}
+                    onReorderSongbooks(nextOrder);
+                  }}
+                >
+                  {orderedSongbooks.map((collection, index) => {
+                    const collectionSongs = matchingSongs.filter((song) =>
+                      song.collectionIds.includes(collection.id),
+                    );
+
+                    return (
+                      <SortableSongGroup
+                        key={collection.id}
+                        id={collection.id}
+                        index={index}
+                        label={collection.name}
+                        icon={<Folder className="size-4" />}
+                        iconOpen={<FolderOpen className="size-4" />}
+                        songs={collectionSongs}
+                        songbooks={songbooks}
+                        selectedSongId={selectedSongId}
+                        active={
+                          activeCollectionId === collection.id &&
+                          !selectedInSongs(collectionSongs)
+                        }
+                        collapseSongs={reorderingSongbooks}
+                        onSelectGroup={() =>
+                          onSelectCollection(collection.id)
+                        }
+                        onSelectSong={(songId) =>
+                          onSelectSong(songId, collection.id)
+                        }
+                        onEditSong={(songId) =>
+                          onEditSong(songId, collection.id)
+                        }
+                        onDeleteSong={onDeleteSong}
+                        onToggleFavorite={onToggleFavorite}
+                        onToggleSongbook={onToggleSongbook}
+                        onRenameCollection={() =>
+                          onRenameCollection(collection.id)
+                        }
+                        onDeleteCollection={() =>
+                          onDeleteCollection(collection.id)
+                        }
+                      />
+                    );
+                  })}
+                </DragDropProvider>
+              )}
             </>
           )}
         </div>

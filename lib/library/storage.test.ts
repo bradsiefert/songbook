@@ -28,7 +28,7 @@ describe("migrateLibrary", () => {
 
     expect(migrated?.collections).toEqual([
       { id: "favorites", name: "Favorites" },
-      { id: "family-singalong", name: "Family Songbook" },
+      { id: "family-singalong", name: "Family Singalong" },
       { id: "potluck", name: "Potluck Songbook" },
     ]);
     expect(migrated?.songs[0]?.collectionIds).toEqual(["family-singalong"]);

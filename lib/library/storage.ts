@@ -79,7 +79,7 @@ function migrateCollections(value: unknown): Collection[] | null {
     }
     collections.push({
       id: item.id,
-      name: item.name === "Family Singalong" ? "Family Songbook" : item.name,
+      name: item.name,
     });
   }
 
