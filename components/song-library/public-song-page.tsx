@@ -280,7 +280,7 @@ export function PublicSongPage({
         onValueChange={(value) => {
           if (value === "chart" || value === "lyrics") {
             setView(value);
-            announce(value === "chart" ? "Chart view" : "Lyrics view");
+            announce(value === "chart" ? "Chord Chart" : "Lyrics Only");
           }
         }}
         className="flex min-h-dvh flex-col gap-0"
@@ -291,15 +291,21 @@ export function PublicSongPage({
               href="/"
               className="public-song-home"
               aria-label="Brad's Songbook"
+              transitionTypes={["nav-back"]}
             >
               <SongbookMark className="size-6" />
               <span className="public-song-home-label">
                 Brad&apos;s Songbook
               </span>
             </Link>
-            <TabsList aria-label="Chart View" className="public-song-view">
-              <TabsTab value="chart">Chart</TabsTab>
-              <TabsTab value="lyrics">Lyrics</TabsTab>
+            <TabsList
+              aria-label="Chart View"
+              className="public-song-view"
+              size="sm"
+              variant="primary-outline"
+            >
+              <TabsTab value="chart">Chord Chart</TabsTab>
+              <TabsTab value="lyrics">Lyrics Only</TabsTab>
             </TabsList>
             <div
               className="public-song-tools"
@@ -528,7 +534,6 @@ export function PublicSongPage({
                   song={song}
                   zoom={zoom}
                   preference={preference}
-                  listenLinks={false}
                 />
               </>
             ) : null}
@@ -540,7 +545,6 @@ export function PublicSongPage({
                 zoom={zoom}
                 lyricsOnly
                 preference={preference}
-                listenLinks={false}
               />
             ) : null}
           </TabsPanel>

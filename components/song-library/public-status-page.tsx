@@ -1,6 +1,6 @@
+import { CircleAlert, CircleArrowLeft } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SongbookMark } from "@/components/song-library/songbook-mark";
 import { Button } from "@/components/ui/button";
 
 export function PublicStatusPage({
@@ -13,23 +13,41 @@ export function PublicStatusPage({
   children?: ReactNode;
 }) {
   return (
-    <div className="public-status-page mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-8 px-4 py-8">
+    <div className="public-status-page flex min-h-dvh w-full flex-col items-center justify-center bg-background px-4 py-8">
       <a className="skip-link" href="#main-content">
         Skip to Main Content
       </a>
-      <header className="flex items-center gap-2 text-lg font-medium">
-        <SongbookMark className="size-6" />
-        <p>Brad&apos;s Songbook</p>
-      </header>
-      <main id="main-content" tabIndex={-1} className="flex flex-col gap-4">
-        <h1 id="status-heading" tabIndex={-1} className="text-2xl font-medium">
-          {title}
-        </h1>
-        <p className="text-base">{description}</p>
-        <div className="flex flex-wrap gap-2">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="public-status-content flex w-full max-w-md flex-col items-center gap-4 text-center"
+      >
+        <div
+          className="public-status-icon flex size-14 items-center justify-center rounded-2xl bg-destructive/10 text-destructive-foreground"
+          aria-hidden="true"
+        >
+          <CircleAlert className="size-7" strokeWidth={2} />
+        </div>
+        <div className="flex flex-col gap-2">
+          <h1
+            id="status-heading"
+            tabIndex={-1}
+            className="text-2xl font-semibold tracking-tight text-foreground"
+          >
+            {title}
+          </h1>
+          <p className="text-muted-foreground text-sm leading-relaxed text-pretty sm:text-base">
+            {description}
+          </p>
+        </div>
+        <div className="public-status-actions mt-2 flex flex-wrap items-center justify-center gap-2">
           {children}
-          <Button variant="outline" render={<Link href="/" />}>
-            Back to Brad&apos;s Songbook
+          <Button
+            variant="primary-outline"
+            render={<Link href="/" transitionTypes={["nav-back"]} />}
+          >
+            <CircleArrowLeft />
+            Go Home
           </Button>
         </div>
       </main>

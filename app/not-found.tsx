@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { PublicStatusPage } from "@/components/song-library/public-status-page";
 
 export const metadata: Metadata = {
-  title: "Song Not Found · Brad's Songbook",
+  title: "Page Not Found · Brad's Songbook",
 };
 
 export default function NotFound() {
   return (
     <PublicStatusPage
-      title="Song Not Found"
-      description="That song is not in the songbook."
+      title="Page Not Found"
+      description="We can't find the page you requested. It may have moved, or you don't have permission to view it."
     />
   );
 }
