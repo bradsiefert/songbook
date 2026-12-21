@@ -2,6 +2,7 @@
 
 import {
   Check,
+  FileDown,
   Library,
   PanelLeft,
   Pencil,
@@ -17,6 +18,7 @@ import {
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SongbookMark } from "@/components/song-library/songbook-mark";
+import { SongHomeButton } from "@/components/song-library/song-home-button";
 import { Button } from "@/components/ui/button";
 import { Group } from "@/components/ui/group";
 import {
@@ -45,6 +47,8 @@ import {
   spellingForPreference,
   type AccidentalPreference,
 } from "@/lib/chords/keys";
+import { CAPO_OPTIONS } from "@/lib/library/capo";
+import { clampCapo } from "@/lib/library/song-defaults";
 import type { Collection, Song } from "@/lib/library/types";
 
 function isAccidentalPreference(value: string): value is AccidentalPreference {
@@ -101,6 +105,7 @@ export function ChartToolbar({
   onPreferenceChange,
   onResetKey,
   onSaveOriginalKey,
+  onCapoChange,
   onZoomChange,
   onExportPdf,
   onExportJson,
@@ -123,6 +128,7 @@ export function ChartToolbar({
   onPreferenceChange: (preference: AccidentalPreference) => void;
   onResetKey: () => void;
   onSaveOriginalKey: () => void;
+  onCapoChange: (capo: number) => void;
   onZoomChange: (zoom: number) => void;
   onExportPdf: () => void;
   onExportJson: () => void;
@@ -156,7 +162,10 @@ export function ChartToolbar({
         >
           <SongbookMark className="size-5" />
         </Link>
-        <ThemeSelector />
+        <div className="chart-toolbar-brand-chrome">
+          <SongHomeButton />
+          <ThemeSelector />
+        </div>
       </div>
 
       <div className="chart-toolbar-start">
@@ -297,6 +306,31 @@ export function ChartToolbar({
               </Button>
             </div>
 
+            <Select
+              items={CAPO_OPTIONS}
+              value={String(clampCapo(song.capo))}
+              onValueChange={(value) => {
+                if (typeof value === "string") {
+                  onCapoChange(clampCapo(Number(value)));
+                }
+              }}
+            >
+              <SelectTrigger
+                size="sm"
+                className="w-[6.5rem] min-w-0 shrink-0"
+                aria-label="Capo"
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectPopup>
+                {CAPO_OPTIONS.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectPopup>
+            </Select>
+
             <Button size="sm" variant="outline" onClick={onResetKey}>
               <RotateCcw />
               Reset to Original Key
@@ -361,6 +395,7 @@ export function ChartToolbar({
               Publish
             </MenuItem>
             <MenuItem disabled={!song || exporting} onClick={onExportPdf}>
+              <FileDown />
               Export PDF
             </MenuItem>
             <MenuItem onClick={onExportJson}>Export JSON</MenuItem>

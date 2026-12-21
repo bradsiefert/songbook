@@ -68,6 +68,7 @@ import {
   songsInEditorView,
   stepSongId,
 } from "@/lib/library/visible-songs";
+import { clampCapo } from "@/lib/library/song-defaults";
 import type { AccidentalPreference, Song } from "@/lib/library/types";
 import { useNarrowViewport } from "@/lib/use-narrow-viewport";
 import {
@@ -519,7 +520,11 @@ export function SongLibraryApp() {
     setExporting(true);
     try {
       const fonts = await loadBrowserChartFonts();
-      const bytes = await exportSongPdf(selectedSong, fonts);
+      const bytes = await exportSongPdf(
+        { ...selectedSong, cowboyChords: false },
+        fonts,
+        preference,
+      );
       const safeName =
         selectedSong.title.replace(/[^\w.-]+/g, "-") || "chord-chart";
       downloadPdf(bytes, `${safeName}.pdf`);
@@ -627,7 +632,7 @@ export function SongLibraryApp() {
       <Sheet open={narrowViewport && libraryOpen} onOpenChange={setLibraryOpen}>
         <SheetPopup
           side="left"
-          className="library-sheet w-[min(20rem,calc(100%-3rem))] max-w-none bg-sidebar p-0 text-sidebar-foreground"
+          className="library-sheet w-[min(18rem,calc(100%-3rem))] max-w-none bg-sidebar p-0 text-sidebar-foreground"
           showCloseButton
         >
           <SheetTitle className="sr-only">Library</SheetTitle>
@@ -729,6 +734,12 @@ export function SongLibraryApp() {
             }
             updateSong(commitOriginalKey(selectedSong));
           }}
+          onCapoChange={(capo) => {
+            if (!selectedSong) {
+              return;
+            }
+            updateSong({ ...selectedSong, capo: clampCapo(capo) });
+          }}
           onZoomChange={setZoom}
           onExportPdf={() => {
             void handleExportPdf();
@@ -745,6 +756,8 @@ export function SongLibraryApp() {
               song={selectedSong}
               zoom={zoom}
               editing={editing}
+              preference={preference}
+              cowboyChords={false}
               onChange={handleEditChange}
             />
           </div>

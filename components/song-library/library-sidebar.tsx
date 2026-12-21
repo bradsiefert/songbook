@@ -22,6 +22,7 @@ import {
   type ReactNode,
 } from "react";
 import { SongbookMark } from "@/components/song-library/songbook-mark";
+import { SongHomeButton } from "@/components/song-library/song-home-button";
 import { ThemeSelector } from "@/components/song-library/theme-selector";
 import { Button } from "@/components/ui/button";
 import {
@@ -365,7 +366,7 @@ export function LibrarySidebar({
   return (
     <aside
       className={cn(
-        "library-sidebar flex h-full w-72 shrink-0 flex-col border-r bg-sidebar text-sidebar-foreground",
+        "library-sidebar flex h-full w-64 shrink-0 flex-col border-r bg-sidebar text-sidebar-foreground",
         className,
       )}
     >
@@ -378,7 +379,10 @@ export function LibrarySidebar({
             <SongbookMark className="size-5" />
             Brad&apos;s Songbook
           </Link>
-          <ThemeSelector />
+          <div className="library-brand-chrome">
+            <SongHomeButton />
+            <ThemeSelector />
+          </div>
         </div>
         <search>
           <Label htmlFor={searchId} className="sr-only">
