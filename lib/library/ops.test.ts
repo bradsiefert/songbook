@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  collectionIdsForNewSong,
   commitOriginalKey,
   removeCollection,
   renameCollection,
   transposeByStep,
+  unpublishedSongs,
 } from "@/lib/library/ops";
 import type { LibraryState, Song } from "@/lib/library/types";
 
@@ -69,5 +71,25 @@ describe("removeCollection", () => {
 
   it("keeps Favorites", () => {
     expect(removeCollection(library, "favorites")).toEqual(library);
+  });
+
+  it("keeps Unpublished", () => {
+    expect(removeCollection(library, "unpublished")).toEqual(library);
+  });
+});
+
+describe("unpublishedSongs", () => {
+  it("keeps songs that are not published", () => {
+    const draft = { ...song, id: "draft", title: "Draft" };
+    expect(unpublishedSongs([song, draft], ["biscuits"])).toEqual([draft]);
+  });
+});
+
+describe("collectionIdsForNewSong", () => {
+  it("leaves a new song out of Unpublished", () => {
+    expect(collectionIdsForNewSong("unpublished")).toEqual([]);
+    expect(collectionIdsForNewSong("family-singalong")).toEqual([
+      "family-singalong",
+    ]);
   });
 });

@@ -119,29 +119,52 @@ export async function readPublishedSong(
   return {
     song: applyPublishedKey(song, publishedKey),
     collections: catalog.collections,
+    songs: catalog.songs,
   };
 }
 
-export async function publishSong(
-  song: Song,
+export async function publishSongs(
+  songsToPublish: Song[],
   collections: Collection[],
-): Promise<Song> {
+): Promise<Song[]> {
+  if (songsToPublish.length === 0) {
+    return [];
+  }
+
   const catalog = await readPublishedCatalog();
-  const published = songForPublish(song);
+  const published = songsToPublish.map((song) => songForPublish(song));
+  const publishedById = new Map(published.map((song) => [song.id, song]));
+  const existingIds = new Set(catalog.songs.map((song) => song.id));
+  const songs = [
+    ...catalog.songs.map((song) => publishedById.get(song.id) ?? song),
+    ...published.filter((song) => !existingIds.has(song.id)),
+  ];
   const nextCollections = publicCollections(collections);
-  const songs = catalog.songs.some((item) => item.id === published.id)
-    ? catalog.songs.map((item) => (item.id === published.id ? published : item))
-    : [...catalog.songs, published];
 
   await writeJson(CATALOG_KEY, {
     collections:
       nextCollections.length > 0 ? nextCollections : catalog.collections,
     songs,
   });
-  await writeJson(songKeyName(published.id), {
-    key: song.key,
-    transposeOffset: song.transposeOffset,
-  } satisfies PublishedKey);
+
+  for (const song of songsToPublish) {
+    await writeJson(songKeyName(song.id), {
+      key: song.key,
+      transposeOffset: song.transposeOffset,
+    } satisfies PublishedKey);
+  }
+
+  return published;
+}
+
+export async function publishSong(
+  song: Song,
+  collections: Collection[],
+): Promise<Song> {
+  const [published] = await publishSongs([song], collections);
+  if (!published) {
+    throw new Error("Could not publish that song.");
+  }
   return published;
 }
 

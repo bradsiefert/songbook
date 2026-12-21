@@ -13,4 +13,5 @@ export type PublishedCatalog = {
 export type PublishedSongView = {
   song: Song;
   collections: Collection[];
+  songs: Song[];
 };

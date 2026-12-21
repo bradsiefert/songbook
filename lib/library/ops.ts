@@ -5,7 +5,10 @@ import {
 } from "@/lib/chords/keys";
 import { keySemitoneDelta, transposeLines } from "@/lib/chords/transpose";
 import { createId } from "@/lib/library/ids";
-import { FAVORITES_COLLECTION_ID } from "@/lib/library/seed";
+import {
+  FAVORITES_COLLECTION_ID,
+  UNPUBLISHED_COLLECTION_ID,
+} from "@/lib/library/seed";
 import type {
   ChartSection,
   Collection,
@@ -159,6 +162,21 @@ export function createEmptySong(collectionIds: string[] = []): Song {
   };
 }
 
+export function collectionIdsForNewSong(collectionId: string | null): string[] {
+  if (!collectionId || collectionId === UNPUBLISHED_COLLECTION_ID) {
+    return [];
+  }
+  return [collectionId];
+}
+
+export function unpublishedSongs(
+  songs: Song[],
+  publishedIds: readonly string[],
+): Song[] {
+  const published = new Set(publishedIds);
+  return songs.filter((song) => !published.has(song.id));
+}
+
 export function createCollection(name: string): Collection {
   return {
     id: createId("folder"),
@@ -189,7 +207,10 @@ export function removeCollection(
   library: LibraryState,
   collectionId: string,
 ): LibraryState {
-  if (collectionId === FAVORITES_COLLECTION_ID) {
+  if (
+    collectionId === FAVORITES_COLLECTION_ID ||
+    collectionId === UNPUBLISHED_COLLECTION_ID
+  ) {
     return library;
   }
   return {

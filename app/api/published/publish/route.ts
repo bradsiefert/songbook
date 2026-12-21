@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { EDITOR_COOKIE, requestHasEditorAccess } from "@/lib/editor-auth";
-import { publishSong } from "@/lib/published/catalog";
+import { publishSong, publishSongs } from "@/lib/published/catalog";
 import type { Collection, Song } from "@/lib/library/types";
 
 function isSong(value: unknown): value is Song {
@@ -45,12 +45,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "Send a song to publish." }, { status: 400 });
   }
 
-  if (
-    !body ||
-    typeof body !== "object" ||
-    !("song" in body) ||
-    !isSong(body.song)
-  ) {
+  if (!body || typeof body !== "object") {
     return Response.json({ error: "Send a song to publish." }, { status: 400 });
   }
 
@@ -58,6 +53,27 @@ export async function POST(request: Request) {
     "collections" in body && isCollectionArray(body.collections)
       ? body.collections
       : [];
+
+  if ("songs" in body) {
+    if (!Array.isArray(body.songs) || !body.songs.every(isSong)) {
+      return Response.json(
+        { error: "Send songs to publish." },
+        { status: 400 },
+      );
+    }
+    if (body.songs.length === 0) {
+      return Response.json(
+        { error: "No unpublished songs to publish." },
+        { status: 400 },
+      );
+    }
+    const published = await publishSongs(body.songs, collections);
+    return Response.json({ songs: published });
+  }
+
+  if (!("song" in body) || !isSong(body.song)) {
+    return Response.json({ error: "Send a song to publish." }, { status: 400 });
+  }
 
   const published = await publishSong(body.song, collections);
   return Response.json({ song: published });
