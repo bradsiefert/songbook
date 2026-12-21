@@ -1,4 +1,3 @@
-import { BUNDLED_SONGS } from "@/content/songs";
 import { applyTranspose } from "@/lib/library/ops";
 import {
   FAMILY_SONGBOOK_ID,
@@ -6,78 +5,29 @@ import {
   SEED_COLLECTIONS,
   SEED_SONGS,
 } from "@/lib/library/seed";
-import { songDetailFields } from "@/lib/library/song-defaults";
 import type { Collection, Song } from "@/lib/library/types";
 import { getPublishedStore } from "@/lib/published/kv";
+import {
+  clonePublishedSong,
+  songForPublish,
+  withProjectListenLinks,
+} from "@/lib/published/song-publish";
 import type {
   PublishedCatalog,
   PublishedKey,
   PublishedSongView,
 } from "@/lib/published/types";
 
-const PROJECT_LISTEN_LINKS = new Map(
-  [...SEED_SONGS, ...BUNDLED_SONGS].map((song) => [
-    song.id,
-    {
-      youtubeUrl: song.youtubeUrl ?? "",
-      appleMusicUrl: song.appleMusicUrl ?? "",
-      spotifyUrl: song.spotifyUrl ?? "",
-    },
-  ]),
-);
-
-export function withProjectListenLinks(song: Song): Song {
-  const source = PROJECT_LISTEN_LINKS.get(song.id);
-  if (!source) {
-    return song;
-  }
-
-  return {
-    ...song,
-    youtubeUrl: song.youtubeUrl || source.youtubeUrl,
-    appleMusicUrl: song.appleMusicUrl || source.appleMusicUrl,
-    spotifyUrl: song.spotifyUrl || source.spotifyUrl,
-  };
-}
+export {
+  hasPublishableChanges,
+  songForPublish,
+  withProjectListenLinks,
+} from "@/lib/published/song-publish";
 
 const CATALOG_KEY = "catalog";
 
 function songKeyName(songId: string): string {
   return `key-${songId}`;
-}
-
-function cloneSong(song: Song): Song {
-  const detail = songDetailFields(song as unknown as Record<string, unknown>);
-  return withProjectListenLinks({
-    ...song,
-    ...detail,
-    collectionIds: [...song.collectionIds],
-    sections: song.sections.map((section) => ({
-      ...section,
-      lines: [...section.lines],
-    })),
-    originalSections: (song.originalSections ?? song.sections).map(
-      (section) => ({
-        ...section,
-        lines: [...section.lines],
-      }),
-    ),
-  });
-}
-
-export function songForPublish(song: Song): Song {
-  const cloned = cloneSong(song);
-  return {
-    ...cloned,
-    key: song.originalKey,
-    sections: song.originalSections.map((section) => ({
-      ...section,
-      lines: [...section.lines],
-    })),
-    transposeOffset: 0,
-    cowboyChords: false,
-    capo: 0,
-  };
 }
 
 function publicCollections(collections: Collection[]): Collection[] {
@@ -119,7 +69,7 @@ export async function readPublishedCatalog(): Promise<PublishedCatalog> {
   ) {
     return {
       collections: existing.collections,
-      songs: existing.songs.map((song) => cloneSong(song)),
+      songs: existing.songs.map((song) => clonePublishedSong(song)),
     };
   }
 
@@ -139,7 +89,7 @@ export function applyPublishedKey(
   publishedKey: PublishedKey | null,
 ): Song {
   if (!publishedKey) {
-    return cloneSong(song);
+    return clonePublishedSong(song);
   }
   return applyTranspose(song, publishedKey.transposeOffset, "auto");
 }
@@ -214,6 +164,41 @@ export async function writePublishedKey(
     return false;
   }
   await writeJson(songKeyName(songId), publishedKey);
+  return true;
+}
+
+export async function writePublishedCollections(
+  collections: Collection[],
+): Promise<Collection[]> {
+  const catalog = await readPublishedCatalog();
+  const nextCollections = publicCollections(collections);
+  const saved =
+    nextCollections.length > 0 ? nextCollections : catalog.collections;
+  await writeJson(CATALOG_KEY, {
+    collections: saved,
+    songs: catalog.songs,
+  });
+  return saved;
+}
+
+export async function updatePublishedSongTitle(
+  songId: string,
+  title: string,
+): Promise<boolean> {
+  const nextTitle = title.trim();
+  if (!nextTitle) {
+    return false;
+  }
+  const catalog = await readPublishedCatalog();
+  if (!catalog.songs.some((song) => song.id === songId)) {
+    return false;
+  }
+  await writeJson(CATALOG_KEY, {
+    collections: catalog.collections,
+    songs: catalog.songs.map((song) =>
+      song.id === songId ? { ...song, title: nextTitle } : song,
+    ),
+  });
   return true;
 }
 

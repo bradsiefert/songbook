@@ -13,7 +13,9 @@ export async function proxy(request: NextRequest) {
     pathname.startsWith("/editor/") ||
     pathname === "/api/import-url" ||
     pathname === "/api/published/publish" ||
-    pathname.startsWith("/api/published/") && pathname.endsWith("/key");
+    pathname === "/api/published/collections" ||
+    (pathname.startsWith("/api/published/") &&
+      (pathname.endsWith("/key") || pathname.endsWith("/title")));
 
   if (!needsEditor || pathname === "/editor/login") {
     return NextResponse.next();
@@ -48,6 +50,8 @@ export const config = {
     "/editor/:path*",
     "/api/import-url",
     "/api/published/publish",
+    "/api/published/collections",
     "/api/published/:songId/key",
+    "/api/published/:songId/title",
   ],
 };

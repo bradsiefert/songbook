@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { applyPublishedKey } from "@/lib/published/catalog";
 import {
-  applyPublishedKey,
+  hasPublishableChanges,
   songForPublish,
   withProjectListenLinks,
-} from "@/lib/published/catalog";
+} from "@/lib/published/song-publish";
 import type { Song } from "@/lib/library/types";
 
 const song: Song = {
@@ -65,5 +66,26 @@ describe("published catalog helpers", () => {
     });
     expect(next.key).toBe("G");
     expect(next.sections[0]?.lines[0]).toBe("G");
+  });
+
+  it("treats unpublished songs as publishable", () => {
+    expect(hasPublishableChanges(song, null)).toBe(true);
+  });
+
+  it("ignores transpose-only differences", () => {
+    const published = songForPublish(song);
+    expect(hasPublishableChanges(song, published)).toBe(false);
+  });
+
+  it("detects chart content changes", () => {
+    const published = songForPublish(song);
+    const edited = {
+      ...song,
+      originalSections: [
+        { id: "verse", label: "[Verse]", lines: ["F#", "Changed"] },
+      ],
+      sections: [{ id: "verse", label: "[Verse]", lines: ["G", "Changed"] }],
+    };
+    expect(hasPublishableChanges(edited, published)).toBe(true);
   });
 });
