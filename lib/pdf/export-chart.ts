@@ -26,6 +26,8 @@ import {
   chartSourceText,
   paginateChart,
 } from "@/lib/chart/layout"
+import type { AccidentalPreference } from "@/lib/chords/keys"
+import { capoMetaText, songForView } from "@/lib/library/ops"
 import type { Song } from "@/lib/library/types"
 import { safeHttpUrl } from "@/lib/pdf/safe-url"
 
@@ -62,9 +64,11 @@ function drawHeaderMeta(
   page: PDFPage,
   song: Song,
   paperMono: PDFFont,
+  preference: AccidentalPreference,
 ): void {
   const left = chartMetaLeftText(song.timeSignature, song.bpm, song.key)
   const source = chartSourceText(song.sourceLabel, song.sourceUrl)
+  const capoNote = capoMetaText(song, preference)
 
   page.drawText(left, {
     x: META_LEFT,
@@ -74,34 +78,43 @@ function drawHeaderMeta(
     color: rgb(0, 0, 0),
   })
 
-  if (!source) {
-    return
+  if (source) {
+    const sourceWidth = paperMono.widthOfTextAtSize(source, META_SIZE)
+    const sourceX = CONTENT_RIGHT - sourceWidth
+
+    page.drawText(source, {
+      x: sourceX,
+      y: META_BASELINE,
+      size: META_SIZE,
+      font: paperMono,
+      color: rgb(0, 0, 0),
+    })
+
+    const href = safeHttpUrl(song.sourceUrl)
+    if (href) {
+      addUriLink(
+        page,
+        [sourceX, META_BASELINE - 2, CONTENT_RIGHT, META_BASELINE + 9],
+        href,
+      )
+    }
   }
 
-  const sourceWidth = paperMono.widthOfTextAtSize(source, META_SIZE)
-  const sourceX = CONTENT_RIGHT - sourceWidth
-
-  page.drawText(source, {
-    x: sourceX,
-    y: META_BASELINE,
-    size: META_SIZE,
-    font: paperMono,
-    color: rgb(0, 0, 0),
-  })
-
-  const href = safeHttpUrl(song.sourceUrl)
-  if (href) {
-    addUriLink(
-      page,
-      [sourceX, META_BASELINE - 2, CONTENT_RIGHT, META_BASELINE + 9],
-      href,
-    )
+  if (capoNote) {
+    page.drawText(capoNote, {
+      x: META_LEFT,
+      y: META_BASELINE - 12,
+      size: META_SIZE,
+      font: paperMono,
+      color: rgb(0, 0, 0),
+    })
   }
 }
 
 export async function exportSongPdf(
   song: Song,
   fonts: ChartFontBytes,
+  preference: AccidentalPreference = "auto",
 ): Promise<Uint8Array> {
   const pdfDoc = await PDFDocument.create()
   pdfDoc.registerFontkit(fontkit as Parameters<PDFDocument["registerFontkit"]>[0])
@@ -119,7 +132,8 @@ export async function exportSongPdf(
     subset: true,
   })
 
-  const pages = paginateChart(song.sections)
+  const viewSong = songForView(song, { preference })
+  const pages = paginateChart(viewSong.sections)
 
   for (const laidOut of pages) {
     const page = pdfDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT])
@@ -139,7 +153,7 @@ export async function exportSongPdf(
         font: interRegular,
         color: rgb(0, 0, 0),
       })
-      drawHeaderMeta(page, song, paperMono)
+      drawHeaderMeta(page, viewSong, paperMono, preference)
     }
 
     for (const line of laidOut.lines) {

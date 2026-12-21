@@ -110,8 +110,10 @@ export function chartMetaLeftText(
   timeSignature: string,
   bpm: string,
   key: string,
+  capoNote = "",
 ): string {
-  return `Time Signature: ${timeSignature}      BPM: ${bpm}      Original Key: ${key}`
+  const base = `Time Signature: ${timeSignature}      BPM: ${bpm}      Original Key: ${key}`
+  return capoNote ? `${base}      ${capoNote}` : base
 }
 
 function firstSourceName(sourceLabel: string): string {
