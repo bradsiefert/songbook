@@ -90,7 +90,8 @@ export function ChartDocument({
   };
 
   const sectionHasContent = (section: ChartSection) =>
-    section.lines.length > 1 || section.lines.some((line) => line.trim() !== "");
+    section.lines.length > 1 ||
+    section.lines.some((line) => line.trim() !== "");
 
   const deleteSection = (sectionId: string) => {
     if (song.sections.length <= 1) {
@@ -158,6 +159,7 @@ export function ChartDocument({
       <article
         className="chart-page"
         data-editing={editing ? "true" : undefined}
+        data-lyrics-only={lyricsOnly && !editing ? "true" : undefined}
         style={{ "--chart-zoom": zoom } as CSSProperties}
       >
         <header className="chart-header">
@@ -228,10 +230,14 @@ export function ChartDocument({
         <div className="chart-body">
           {song.sections.map((section) => {
             const lines = section.lines.length > 0 ? section.lines : [""];
-            const visibleLines =
+            const lyricLines =
               lyricsOnly && !editing
                 ? lines.filter((line) => !isChordLine(line))
                 : lines;
+            const visibleLines =
+              lyricsOnly && !editing && lyricLines.length === 0
+                ? [""]
+                : lyricLines;
             return (
               <section key={section.id} className="chart-section">
                 {editing && song.sections.length > 1 ? (
