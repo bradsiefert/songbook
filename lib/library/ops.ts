@@ -1,3 +1,4 @@
+import { simplifyCowboyLines } from "@/lib/chords/cowboy";
 import {
   spellingForPreference,
   transposeKeyName,
@@ -9,6 +10,7 @@ import {
   FAVORITES_COLLECTION_ID,
   UNPUBLISHED_COLLECTION_ID,
 } from "@/lib/library/seed";
+import { clampCapo, SONG_DETAIL_DEFAULTS } from "@/lib/library/song-defaults";
 import type {
   ChartSection,
   Collection,
@@ -41,6 +43,81 @@ export function displayedSections(song: Song): ChartSection[] {
     ...section,
     lines: transposeLines(section.lines, song.transposeOffset, spelling),
   }));
+}
+
+export function capoShapeKey(
+  song: Song,
+  preference: AccidentalPreference = "auto",
+): string {
+  const capo = clampCapo(song.capo);
+  if (capo === 0) {
+    return song.key;
+  }
+  return transposeKeyName(song.key, -capo, preference);
+}
+
+export function capoMetaText(
+  song: Song,
+  preference: AccidentalPreference = "auto",
+): string | null {
+  const capo = clampCapo(song.capo);
+  if (capo === 0) {
+    return null;
+  }
+  return `Capo ${capo} · Sounds in ${song.key} · Play ${capoShapeKey(song, preference)}`;
+}
+
+export function viewSections(
+  song: Song,
+  options?: {
+    editing?: boolean;
+    preference?: AccidentalPreference;
+    cowboyChords?: boolean;
+  },
+): ChartSection[] {
+  const sections = cloneSections(song.sections);
+  if (options?.editing) {
+    return sections;
+  }
+
+  let next = sections;
+  const cowboyChords = options?.cowboyChords ?? song.cowboyChords;
+  if (cowboyChords) {
+    next = next.map((section) => ({
+      ...section,
+      lines: simplifyCowboyLines(section.lines),
+    }));
+  }
+
+  const capo = clampCapo(song.capo);
+  if (capo === 0) {
+    return next;
+  }
+
+  const preference = options?.preference ?? "auto";
+  const spelling = spellingForPreference(
+    preference,
+    capoShapeKey(song, preference),
+  );
+  return next.map((section) => ({
+    ...section,
+    lines: transposeLines(section.lines, -capo, spelling),
+  }));
+}
+
+export function songForView(
+  song: Song,
+  options?: {
+    editing?: boolean;
+    preference?: AccidentalPreference;
+    cowboyChords?: boolean;
+  },
+): Song {
+  return {
+    ...cloneSong(song),
+    capo: clampCapo(song.capo),
+    sections: viewSections(song, options),
+  };
 }
 
 export function applyTranspose(
@@ -156,6 +233,7 @@ export function createEmptySong(collectionIds: string[] = []): Song {
     bpm: "",
     sourceLabel: "",
     sourceUrl: "",
+    ...SONG_DETAIL_DEFAULTS,
     sections,
     originalSections: cloneSections(sections),
     transposeOffset: 0,

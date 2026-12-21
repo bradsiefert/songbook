@@ -1,4 +1,5 @@
 import { createId } from "@/lib/library/ids";
+import { SONG_DETAIL_DEFAULTS } from "@/lib/library/song-defaults";
 import type { ChartSection, Song } from "@/lib/library/types";
 import type { BundledSong, ChartDraft } from "@/lib/import/types";
 
@@ -31,6 +32,11 @@ export function songFromDraft(
     bpm: draft.bpm,
     sourceLabel: draft.sourceLabel,
     sourceUrl: draft.sourceUrl,
+    youtubeUrl: draft.youtubeUrl ?? SONG_DETAIL_DEFAULTS.youtubeUrl,
+    appleMusicUrl: draft.appleMusicUrl ?? SONG_DETAIL_DEFAULTS.appleMusicUrl,
+    spotifyUrl: draft.spotifyUrl ?? SONG_DETAIL_DEFAULTS.spotifyUrl,
+    cowboyChords: SONG_DETAIL_DEFAULTS.cowboyChords,
+    capo: SONG_DETAIL_DEFAULTS.capo,
     sections,
     originalSections: cloneSections(sections),
     transposeOffset: 0,

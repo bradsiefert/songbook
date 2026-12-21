@@ -1,4 +1,5 @@
 import { FAMILY_CHARTS } from "@/lib/library/family-charts";
+import { SONG_DETAIL_DEFAULTS } from "@/lib/library/song-defaults";
 import type {
   ChartSection,
   Collection,
@@ -19,9 +20,21 @@ function sectionId(songId: string, label: string, index: number): string {
 }
 
 function song(
-  partial: Omit<Song, "originalKey" | "originalSections" | "transposeOffset">,
+  partial: Omit<
+    Song,
+    | "originalKey"
+    | "originalSections"
+    | "transposeOffset"
+    | "youtubeUrl"
+    | "appleMusicUrl"
+    | "spotifyUrl"
+    | "cowboyChords"
+    | "capo"
+  > &
+    Partial<Pick<Song, "youtubeUrl" | "appleMusicUrl" | "spotifyUrl">>,
 ): Song {
   return {
+    ...SONG_DETAIL_DEFAULTS,
     ...partial,
     originalKey: partial.key,
     originalSections: partial.sections.map((item) => ({
@@ -74,6 +87,9 @@ export const SEED_SONGS: Song[] = [
       bpm: chart.bpm,
       sourceLabel: chart.sourceLabel,
       sourceUrl: "",
+      youtubeUrl: chart.youtubeUrl ?? SONG_DETAIL_DEFAULTS.youtubeUrl,
+      appleMusicUrl: chart.appleMusicUrl ?? SONG_DETAIL_DEFAULTS.appleMusicUrl,
+      spotifyUrl: chart.spotifyUrl ?? SONG_DETAIL_DEFAULTS.spotifyUrl,
       sections: chart.sections.map((item, index) =>
         section(sectionId(chart.id, item.label, index), item.label, [
           ...item.lines,

@@ -1,3 +1,4 @@
+import { BUNDLED_SONGS } from "@/content/songs";
 import { applyTranspose } from "@/lib/library/ops";
 import {
   FAMILY_SONGBOOK_ID,
@@ -5,6 +6,7 @@ import {
   SEED_COLLECTIONS,
   SEED_SONGS,
 } from "@/lib/library/seed";
+import { songDetailFields } from "@/lib/library/song-defaults";
 import type { Collection, Song } from "@/lib/library/types";
 import { getPublishedStore } from "@/lib/published/kv";
 import type {
@@ -13,6 +15,31 @@ import type {
   PublishedSongView,
 } from "@/lib/published/types";
 
+const PROJECT_LISTEN_LINKS = new Map(
+  [...SEED_SONGS, ...BUNDLED_SONGS].map((song) => [
+    song.id,
+    {
+      youtubeUrl: song.youtubeUrl ?? "",
+      appleMusicUrl: song.appleMusicUrl ?? "",
+      spotifyUrl: song.spotifyUrl ?? "",
+    },
+  ]),
+);
+
+export function withProjectListenLinks(song: Song): Song {
+  const source = PROJECT_LISTEN_LINKS.get(song.id);
+  if (!source) {
+    return song;
+  }
+
+  return {
+    ...song,
+    youtubeUrl: song.youtubeUrl || source.youtubeUrl,
+    appleMusicUrl: song.appleMusicUrl || source.appleMusicUrl,
+    spotifyUrl: song.spotifyUrl || source.spotifyUrl,
+  };
+}
+
 const CATALOG_KEY = "catalog";
 
 function songKeyName(songId: string): string {
@@ -20,29 +47,36 @@ function songKeyName(songId: string): string {
 }
 
 function cloneSong(song: Song): Song {
-  return {
+  const detail = songDetailFields(song as unknown as Record<string, unknown>);
+  return withProjectListenLinks({
     ...song,
+    ...detail,
     collectionIds: [...song.collectionIds],
     sections: song.sections.map((section) => ({
       ...section,
       lines: [...section.lines],
     })),
-    originalSections: song.originalSections.map((section) => ({
-      ...section,
-      lines: [...section.lines],
-    })),
-  };
+    originalSections: (song.originalSections ?? song.sections).map(
+      (section) => ({
+        ...section,
+        lines: [...section.lines],
+      }),
+    ),
+  });
 }
 
 export function songForPublish(song: Song): Song {
+  const cloned = cloneSong(song);
   return {
-    ...cloneSong(song),
+    ...cloned,
     key: song.originalKey,
     sections: song.originalSections.map((section) => ({
       ...section,
       lines: [...section.lines],
     })),
     transposeOffset: 0,
+    cowboyChords: false,
+    capo: 0,
   };
 }
 
@@ -83,7 +117,10 @@ export async function readPublishedCatalog(): Promise<PublishedCatalog> {
     Array.isArray(existing.songs) &&
     Array.isArray(existing.collections)
   ) {
-    return existing;
+    return {
+      collections: existing.collections,
+      songs: existing.songs.map((song) => cloneSong(song)),
+    };
   }
 
   const seeded = seedCatalog();

@@ -33,6 +33,43 @@ describe("migrateLibrary", () => {
     ]);
     expect(migrated?.songs[0]?.collectionIds).toEqual(["family-singalong"]);
     expect(migrated?.songs[0]).not.toHaveProperty("collectionId");
+    expect(migrated?.songs[0]?.cowboyChords).toBe(false);
+    expect(migrated?.songs[0]?.capo).toBe(0);
+    expect(migrated?.songs[0]?.youtubeUrl).toBe("");
+    expect(migrated?.songs[0]?.appleMusicUrl).toBe("");
+    expect(migrated?.songs[0]?.spotifyUrl).toBe("");
+  });
+
+  it("fills song detail defaults on a version 2 library", () => {
+    const migrated = migrateLibrary({
+      collections: [{ id: "family-singalong", name: "Family Songbook" }],
+      songs: [
+        {
+          id: "song-1",
+          title: "Biscuits",
+          artist: "Sample chart",
+          collectionIds: ["family-singalong"],
+          key: "C",
+          originalKey: "C",
+          timeSignature: "4/4",
+          bpm: "96",
+          sourceLabel: "Sample Chart",
+          sourceUrl: "https://example.com",
+          sections: [],
+          originalSections: [],
+          transposeOffset: 0,
+        },
+      ],
+      selectedSongId: "song-1",
+    });
+
+    expect(migrated?.songs[0]).toMatchObject({
+      cowboyChords: false,
+      capo: 0,
+      youtubeUrl: "",
+      appleMusicUrl: "",
+      spotifyUrl: "",
+    });
   });
 
   it("keeps an already migrated library", () => {

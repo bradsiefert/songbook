@@ -8,6 +8,9 @@ export type FamilyChart = {
   timeSignature: string;
   bpm: string;
   sourceLabel: string;
+  youtubeUrl?: string;
+  appleMusicUrl?: string;
+  spotifyUrl?: string;
   sections: Array<Pick<ChartSection, "label" | "lines">>;
 };
 
@@ -20,6 +23,10 @@ export const FAMILY_CHARTS = [
     timeSignature: "4/4",
     bpm: "105",
     sourceLabel: "Ultimate Guitar; Chordify; Hooktheory",
+    youtubeUrl: "https://www.youtube.com/watch?v=d_vPJjqWxZM",
+    appleMusicUrl:
+      "https://music.apple.com/us/album/9-to-5/273166232?i=273166378",
+    spotifyUrl: "https://open.spotify.com/track/4w3tQBXhn5345eUXDGBWZG",
     sections: [
       {
         label: "[Intro]",
@@ -147,6 +154,10 @@ export const FAMILY_CHARTS = [
     timeSignature: "4/4 (cut-time feel)",
     bpm: "126",
     sourceLabel: "Ultimate Guitar",
+    youtubeUrl: "https://www.youtube.com/watch?v=WxCz0UNUNeQ",
+    appleMusicUrl:
+      "https://music.apple.com/us/album/another-day-of-sun/1440863506?i=1440863663",
+    spotifyUrl: "https://open.spotify.com/track/5kRBzRZmZTXVg8okC7SJFZ",
     sections: [
       {
         label: "[Intro]",
@@ -300,6 +311,10 @@ export const FAMILY_CHARTS = [
     bpm: "101",
     sourceLabel:
       "Ultimate Guitar (ver 3, 151); Chordify · Household chart — public chords, not official sheet",
+    youtubeUrl: "https://www.youtube.com/watch?v=E598KjYyBJI",
+    appleMusicUrl:
+      "https://music.apple.com/us/album/biscuits/1440872838?i=1440873238",
+    spotifyUrl: "https://open.spotify.com/track/4Ykg6eWdX080gXOTswI90s",
     sections: [
       {
         label: "[Intro]",
@@ -407,6 +422,10 @@ export const FAMILY_CHARTS = [
     timeSignature: "4/4",
     bpm: "97",
     sourceLabel: "Ultimate Guitar. Guitar: tune down 1 step, play G shapes",
+    youtubeUrl: "https://www.youtube.com/watch?v=fyiEJaf-IzE",
+    appleMusicUrl:
+      "https://music.apple.com/us/album/if-we-were-vampires/1216344634?i=1216344997",
+    spotifyUrl: "https://open.spotify.com/track/69dos3DUWTLpU5yyZXGLvO",
     sections: [
       {
         label: "[Intro]",
@@ -521,6 +540,10 @@ export const FAMILY_CHARTS = [
     timeSignature: "4/4",
     bpm: "~128",
     sourceLabel: "Ultimate Guitar. Relative minor: C",
+    youtubeUrl: "https://www.youtube.com/watch?v=-62YbRZqxjs",
+    appleMusicUrl:
+      "https://music.apple.com/us/album/someone-in-the-crowd/1440863506?i=1440863809",
+    spotifyUrl: "https://open.spotify.com/track/39ncDMVidHOeQgeC5anYZM",
     sections: [
       {
         label: "[Verse 1]",
@@ -643,6 +666,10 @@ export const FAMILY_CHARTS = [
     timeSignature: "4/4",
     bpm: "82",
     sourceLabel: "Hooktheory; GuitarTuna; jerous; Acoustic Binder",
+    youtubeUrl: "https://www.youtube.com/watch?v=1vrEljMfXYo",
+    appleMusicUrl:
+      "https://music.apple.com/us/album/take-me-home-country-roads-original-version/511074105?i=511074294",
+    spotifyUrl: "https://open.spotify.com/track/1wHtNNUcCYfCl7UEEzgm7H",
     sections: [
       {
         label: "[Intro]",

@@ -45,6 +45,9 @@ Song files are `content/songs/<slug>.json`:
   "bpm": "96",
   "sourceLabel": "Ultimate Guitar",
   "sourceUrl": "https://example.com/chart",
+  "youtubeUrl": "https://www.youtube.com/watch?v=example",
+  "appleMusicUrl": "https://music.apple.com/example",
+  "spotifyUrl": "https://open.spotify.com/track/example",
   "sections": [{ "label": "[Verse]", "lines": ["C        G", "Lyric line"] }]
 }
 ```

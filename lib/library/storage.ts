@@ -3,10 +3,12 @@ import {
   FAVORITES_COLLECTION_ID,
   POTLUCK_SONGBOOK_ID,
 } from "@/lib/library/seed";
+import { songDetailFields } from "@/lib/library/song-defaults";
 import type { Collection, LibraryState, Song } from "@/lib/library/types";
 
 export const LIBRARY_STORAGE_KEY = "brad-os-song-library";
-export const LIBRARY_VERSION = 2;
+export const LIBRARY_VERSION = 3;
+const LEGACY_LIBRARY_VERSION = 2;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object";
@@ -57,6 +59,7 @@ function migrateSong(value: unknown): Song | null {
   return {
     ...(rest as Omit<Song, "collectionIds">),
     collectionIds,
+    ...songDetailFields(value),
   };
 }
 
@@ -146,12 +149,19 @@ export function loadLibrary(): LibraryState {
       return createSeedLibrary();
     }
     const parsed: unknown = JSON.parse(raw);
-    if (!isRecord(parsed) || parsed.version !== LIBRARY_VERSION) {
+    if (
+      !isRecord(parsed) ||
+      (parsed.version !== LIBRARY_VERSION &&
+        parsed.version !== LEGACY_LIBRARY_VERSION)
+    ) {
       return createSeedLibrary();
     }
     const migrated = migrateLibrary(parsed.state);
     if (!migrated) {
       return createSeedLibrary();
+    }
+    if (parsed.version !== LIBRARY_VERSION) {
+      saveLibrary(migrated);
     }
     return migrated;
   } catch {

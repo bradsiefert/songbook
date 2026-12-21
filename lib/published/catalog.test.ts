@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { applyPublishedKey, songForPublish } from "@/lib/published/catalog";
+import {
+  applyPublishedKey,
+  songForPublish,
+  withProjectListenLinks,
+} from "@/lib/published/catalog";
 import type { Song } from "@/lib/library/types";
 
 const song: Song = {
@@ -13,6 +17,11 @@ const song: Song = {
   bpm: "",
   sourceLabel: "",
   sourceUrl: "",
+  youtubeUrl: "https://www.youtube.com/watch?v=example",
+  appleMusicUrl: "",
+  spotifyUrl: "",
+  cowboyChords: true,
+  capo: 2,
   sections: [{ id: "verse", label: "[Verse]", lines: ["G", "Line"] }],
   originalSections: [{ id: "verse", label: "[Verse]", lines: ["F#", "Line"] }],
   transposeOffset: 1,
@@ -24,6 +33,29 @@ describe("published catalog helpers", () => {
     expect(published.key).toBe("F#");
     expect(published.transposeOffset).toBe(0);
     expect(published.sections[0]?.lines[0]).toBe("F#");
+    expect(published.cowboyChords).toBe(false);
+    expect(published.capo).toBe(0);
+    expect(published.youtubeUrl).toBe(
+      "https://www.youtube.com/watch?v=example",
+    );
+  });
+
+  it("fills empty listen links from project songs", () => {
+    const filled = withProjectListenLinks({
+      ...song,
+      youtubeUrl: "",
+      appleMusicUrl: "",
+      spotifyUrl: "",
+    });
+    expect(filled.youtubeUrl).toBe(
+      "https://www.youtube.com/watch?v=d_vPJjqWxZM",
+    );
+    expect(filled.spotifyUrl).toContain("open.spotify.com");
+  });
+
+  it("keeps published listen links when they are already set", () => {
+    const filled = withProjectListenLinks(song);
+    expect(filled.youtubeUrl).toBe("https://www.youtube.com/watch?v=example");
   });
 
   it("applies the current published key", () => {

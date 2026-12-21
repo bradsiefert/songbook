@@ -15,6 +15,11 @@ export type Song = {
   bpm: string
   sourceLabel: string
   sourceUrl: string
+  youtubeUrl: string
+  appleMusicUrl: string
+  spotifyUrl: string
+  cowboyChords: boolean
+  capo: number
   sections: ChartSection[]
   originalSections: ChartSection[]
   transposeOffset: number

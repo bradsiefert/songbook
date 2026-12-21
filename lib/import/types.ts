@@ -11,6 +11,9 @@ export type ChartDraft = {
   bpm: string;
   sourceLabel: string;
   sourceUrl: string;
+  youtubeUrl?: string;
+  appleMusicUrl?: string;
+  spotifyUrl?: string;
   sections: ChartDraftSection[];
 };
 
