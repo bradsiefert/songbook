@@ -1,0 +1,60 @@
+{
+  "id": "deck-the-halls",
+  "title": "Deck the Halls",
+  "artist": "Traditional",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "F",
+  "timeSignature": "4/4",
+  "bpm": "##",
+  "sourceLabel": "Obsidian (Word chart); Ultimate Guitar (Misc Christmas)",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/misc-christmas/deck-the-halls-chords-895196",
+  "youtubeUrl": "",
+  "appleMusicUrl": "",
+  "spotifyUrl": "",
+  "sections": [
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "F",
+        "Deck the halls with boughs of holly",
+        "C7            F       C7    F",
+        "Fa la la la la, la la la la",
+        "F",
+        "'Tis the season to be jolly",
+        "C7            F       C7    F",
+        "Fa la la la la, la la la la",
+        "C7                     F",
+        "Don we now our gay apparel",
+        "Am        Dm        G     C",
+        "Fa la la la la, la la la la",
+        "F",
+        "Troll the ancient yuletide carol",
+        "Bb            F       C7    F",
+        "Fa la la la la, la la la la"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "F",
+        "Fast away the old year passes",
+        "C7            F       C7    F",
+        "Fa la la la la, la la la la",
+        "F",
+        "Hail the new ye lads and lasses",
+        "C7            F       C7    F",
+        "Fa la la la la, la la la la",
+        "C7                     F",
+        "Sing we joyous all together",
+        "Am        Dm        G     C",
+        "Fa la la la la, la la la la",
+        "F",
+        "Heedless of the wind and weather",
+        "Bb            F       C7    F",
+        "Fa la la la la, la la la la"
+      ]
+    }
+  ]
+}

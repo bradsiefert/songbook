@@ -1,0 +1,70 @@
+{
+  "id": "the-christmas-song",
+  "title": "The Christmas Song",
+  "artist": "Mel Tormé",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "Db",
+  "timeSignature": "4/4",
+  "bpm": "##",
+  "sourceLabel": "Obsidian (Pages chart); Ultimate Guitar (Nat King Cole)",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/nat-king-cole/the-christmas-song-chords-902984",
+  "youtubeUrl": "https://www.youtube.com/watch?v=kLPiyXvKzC8",
+  "appleMusicUrl": "https://music.apple.com/us/album/the-christmas-song/1444031954?i=1444032564",
+  "spotifyUrl": "https://open.spotify.com/track/5i2xVKOevX1mzdLteMOurJ",
+  "sections": [
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "G          Am6           Fm7      Gbmaj7 (Fm7 Ebm7)",
+        "Chestnuts roasting on an open fire",
+        "Db6        Abm7    Db7     Gbmaj7  B9",
+        "Jack Frost nipping at your nose",
+        "Db6      B9           Bbm7      Gm7  Gb7",
+        "Yuletide carols being sung by a choir",
+        "    Fmaj7         F#m7    B9  Emaj7 Ebm7 D9",
+        "And folks dressed up like Eskimos.......everybody"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "Db6     Ebm7            Fm7      Gbmaj7 (Fm7 Ebm7)",
+        "knows a turkey and some mistletoe",
+        "Db6     Abm7     Db7    Gbmaj7  B9",
+        "Help to make the season bright",
+        "Db6  B9              Bbm7      Gm7  Gb7",
+        "Tiny tots with their eyes all aglow",
+        "     Fm7     E9      Ebm7  D9 Db6",
+        "Will find it hard to sleep tonight"
+      ]
+    },
+    {
+      "label": "[Bridge]",
+      "lines": [
+        "               Abm7  Db7      Gbmaj7",
+        "They know that Santa's on his way",
+        "            Abm7             Db7            Gbmaj7",
+        "He's loaded lots of toys and goodies on his sleigh",
+        "          F#m7           B7       Emaj7",
+        "And every mother's child is gonna spy",
+        "          Eb7                         Ab7",
+        "To see if reindeer really know how to fly"
+      ]
+    },
+    {
+      "label": "[Verse 3]",
+      "lines": [
+        "Db6        Ebm7          Fm7      Gbmaj7 (Fm7 Ebm7)",
+        "And so I'm offering this simple phrase",
+        "Db6        Abm7    Db7     Gbmaj7  B9",
+        "To kids from one to ninety-two",
+        "  Db6              B9        Bbm7        Gm7  Gb7",
+        "Although it's been said many times, many ways",
+        "      Fm7 E9 Ebm7 Ab7 Db6",
+        "Merry Christmas   to you"
+      ]
+    }
+  ]
+}

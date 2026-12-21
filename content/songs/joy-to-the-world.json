@@ -1,0 +1,67 @@
+{
+  "id": "joy-to-the-world",
+  "title": "Joy To The World",
+  "artist": "Traditional (Isaac Watts, Lowell Mason)",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "D",
+  "timeSignature": "4/4",
+  "bpm": "##",
+  "sourceLabel": "Obsidian (Word chart); Ultimate Guitar (Misc Christmas)",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/misc-christmas/joy-to-the-world-chords-1115683",
+  "youtubeUrl": "",
+  "appleMusicUrl": "",
+  "spotifyUrl": "",
+  "sections": [
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "D              Em7            D     A7   D",
+        "Joy to the world! The Lord has  come!",
+        "D/F#    G            A           D",
+        "Let       earth receive her King!",
+        "D",
+        "Let every heart prepare Him room, And heaven and nature sing,",
+        "A                                A7",
+        "and heaven and nature sing,",
+        "      D               G              Em   A7    D",
+        "and heav'n and heav'n and na - ture  sing!"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "D              Em      D    A7      D",
+        "Joy to the world! the Savior reigns;",
+        "     G              A       D",
+        "Let men their songs employ;",
+        "D",
+        "While field and floods, rocks, hills, and plains.",
+        "D",
+        "Repeat the sounding joy,",
+        "A                             A7",
+        "Repeat the sounding joy,",
+        "D          G              Em     A7     D",
+        "Repeat, repeat the sounding    joy."
+      ]
+    },
+    {
+      "label": "[Verse 3]",
+      "lines": [
+        "D                  Em           D       A7   D",
+        "He rules the world with truth and  grace",
+        "      G              A          D",
+        "And makes the nations prove",
+        "D                G       D           G",
+        "The glories of His righteousness,",
+        "D",
+        "And wonders of His love,",
+        "A                           A7",
+        "And wonders of His love,",
+        "       D             G            Em   A7    D",
+        "And wonders, wonders   of    His   love."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "id": "borderline",
+  "title": "Borderline",
+  "artist": "Madonna",
+  "collectionIds": [
+    "family-singalong"
+  ],
+  "key": "D",
+  "timeSignature": "4/4",
+  "bpm": "120",
+  "sourceLabel": "Obsidian (Ultimate Guitar ver 3, dbjacobson); Hooktheory; SongBPM",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/madonna/borderline-chords-1130292",
+  "youtubeUrl": "https://www.youtube.com/watch?v=MHQIs0Yonws",
+  "appleMusicUrl": "https://music.apple.com/us/album/borderline/80815644?i=80815626",
+  "spotifyUrl": "https://open.spotify.com/track/5VIHua9sW7tRX9IQ8fItiJ",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "| D | C  G/B | D | C  G/B |",
+        "| D | C  G/B | D | C  G/B |"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "D                        C             G/B",
+        "Something in the way you love me won't let me be",
+        "D                                   C              G/B",
+        "I don't want to be your prisoner so baby won't you set me free",
+        "D                           C               G/B",
+        "Stop playing with my heart, finish what you start",
+        "D                              C               G/B",
+        "When you make my love come down",
+        "D                          C           G/B",
+        "If you want me let me know baby let it show",
+        "D",
+        "Honey don't you fool around"
+      ]
+    },
+    {
+      "label": "[Pre-Chorus]",
+      "lines": [
+        "Bm7        B7/D#    Em7          A/C#       F#m7",
+        "     Just try to under - stand, I've given all I can,",
+        "           Gmaj7           G/A       Asus4 A",
+        "'Cause you got the best of me"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "A/C#          F#/A#            Bm       A       E/G#",
+        "Borderline      feels like I'm going to lose my mind",
+        "         Em7             D/F#             D/A   A          Asus4 A",
+        "You just keep on pushing my love over the borderline",
+        "A/C#          F#/A#            Bm       A       E/G#",
+        "Borderline      feels like I'm going to lose my mind",
+        "         Em7             D/F#             D/A   A          Asus4 A",
+        "You just keep on pushing my love over the borderline"
+      ]
+    },
+    {
+      "label": "[Instrumental]",
+      "lines": [
+        "| D | C  G/B | D | C  G/B |",
+        "| D | C  G/B | D | C  G/B |"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "D                          C             G/B",
+        "Something in your eyes is makin' such a fool of me",
+        "D                                       C              G/B",
+        "When you hold me in your arms you love me till I just can't see",
+        "D                        C               G/B",
+        "But then you let me down, when I look around,",
+        "D                              C               G/B",
+        "baby you just can't be found",
+        "D                        C           G/B",
+        "Stop driving me away, I just wanna stay,",
+        "D",
+        "There's something I just got to say"
+      ]
+    },
+    {
+      "label": "[Pre-Chorus]",
+      "lines": [
+        "Bm7        B7/D#    Em7          A/C#       F#m7",
+        "     Just try to under - stand, I've given all I can,",
+        "           Gmaj7           G/A       Asus4 A",
+        "'Cause you got the best of me"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "A/C#          F#/A#            Bm       A       E/G#",
+        "Borderline      feels like I'm going to lose my mind",
+        "         Em7             D/F#             D/A   A          Asus4 A",
+        "You just keep on pushing my love over the borderline",
+        "A/C#          F#/A#            Bm       A       E/G#",
+        "Borderline      feels like I'm going to lose my mind",
+        "         Em7             D/F#             D/A   A          Asus4 A",
+        "You just keep on pushing my love over the borderline"
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        "A/C#             F#/A#            Bm     A          E/G#",
+        "  Keep pushing me, keep pushing me, keep pushing my love",
+        "Em7         D/F#           D/A   A          Asus4 A",
+        "C'mon baby, c'mon darling, yeahhhhhhhhhhhhhhhhhhhhh",
+        "A/C#             F#/A#            Bm       A       E/G#",
+        "lalalalalalalalalalalalalalalalalalalalalalalalalalala",
+        "",
+        "| A/C#  F#/A# | Bm  A  E/G# | Em7  D/F# | D/A  A |",
+        "(fade)"
+      ]
+    }
+  ]
+}

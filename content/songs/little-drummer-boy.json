@@ -1,0 +1,75 @@
+{
+  "id": "little-drummer-boy",
+  "title": "Little Drummer Boy",
+  "artist": "Katherine Kennicott Davis, Henry Onorati & Harry Simeone",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "F",
+  "timeSignature": "4/4",
+  "bpm": "##",
+  "sourceLabel": "Obsidian (Word chart); Ultimate Guitar (Misc Christmas)",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/misc-christmas/little-drummer-boy-chords-1196962",
+  "youtubeUrl": "",
+  "appleMusicUrl": "",
+  "spotifyUrl": "",
+  "sections": [
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "F                                       Bb",
+        "Come, they told me, parum pum pum pum,",
+        "F                                       Bb",
+        "A new born king to see, parum pum pum pum,",
+        "F                                       Bb",
+        "Our finest gifts we bring, parum pum pum pum,",
+        "C                                       D                  Bb",
+        "To lay before the king, parum pum pum pum,",
+        "D                  Bb     D                               C",
+        "Rum pum pum pum, rum pum pum pum.",
+        "F                                       Bb",
+        "So to honour Him, parum pum pum pum,",
+        "C                    F",
+        "When we come."
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "F                                       Bb",
+        "Baby Jesus, parum pum pum pum,",
+        "F                                       Bb",
+        "I am a poor boy too, parum pum pum pum,",
+        "F                                       Bb",
+        "I have no gift to bring, parum pum pum pum,",
+        "C                                       D                  Bb",
+        "That's fit to give our King, parum pum pum pum,",
+        "D                  Bb     D                               C",
+        "Rum pum pum pum, rum pum pum pum,",
+        "F                                       Bb",
+        "Shall I play for you, parum pum pum pum",
+        "C                    F",
+        "On my drum?"
+      ]
+    },
+    {
+      "label": "[Verse 3]",
+      "lines": [
+        "F                                       Bb",
+        "Mary nodded, parum pum pum pum,",
+        "F                                       Bb",
+        "The ox and lamb kept time, parum pum pum pum,",
+        "F                                       Bb",
+        "I played my drum for Him, parum pum pum pum,",
+        "C                                       D                  Bb",
+        "I played my best for Him, parum pum pum pum,",
+        "D                  Bb     D                               C",
+        "Rum pum pum pum, rum pum pum pum.",
+        "F                                       Bb",
+        "Then He smiled at me, parum pum pum pum,",
+        "C                    F",
+        "Me and my drum."
+      ]
+    }
+  ]
+}

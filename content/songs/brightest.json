@@ -1,0 +1,57 @@
+{
+  "id": "brightest",
+  "title": "Brightest",
+  "artist": "Copeland",
+  "collectionIds": [
+    "family-singalong"
+  ],
+  "key": "G",
+  "timeSignature": "4/4",
+  "bpm": "66",
+  "sourceLabel": "Obsidian (Pages chart); Ultimate Guitar (ver 3); Cifra Club",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/copeland/brightest-chords-266097",
+  "youtubeUrl": "https://www.youtube.com/watch?v=6CpQNNCGjl0",
+  "appleMusicUrl": "https://music.apple.com/us/album/brightest/1613944726?i=1613944733",
+  "spotifyUrl": "https://open.spotify.com/track/70yy5I7HqfapQsixhPDVML",
+  "sections": [
+    {
+      "label": "[Verse]",
+      "lines": [
+        "           G                                G/B              C",
+        "If you find yourself here        on my side of town,",
+        "G/B    C     G/B              Am7        G    D/F#",
+        "         I pray that you'd come to my door.",
+        "         G                                                         G/B                C",
+        "And talk to me like you don't know      what we ever fought about,",
+        "G/B   C     G/B              Am7        G    D/F#",
+        "          'Cause I don't remember anymore."
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "                               Em7                    C",
+        "I just know that she warms my heart,",
+        "         C/B                Am7                                D",
+        "And knows what all my imperfections are.",
+        "         C                      Dsus4        Em7                   C",
+        "And she said that I was the brightest little firefly",
+        "Dsus4  G",
+        "In her jar."
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "                               Em7                    C",
+        "And I just know that she warms my heart,",
+        "         C/B                Am7                                D",
+        "And knows what all my imperfections are.",
+        "         C                      Dsus4        Em7                   C",
+        "And she says that I am the brightest little firefly",
+        "Dsus4  G",
+        "In her jar."
+      ]
+    }
+  ]
+}

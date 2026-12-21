@@ -1,0 +1,65 @@
+{
+  "id": "away-in-a-manger",
+  "title": "Away in a Manger",
+  "artist": "Traditional",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "G",
+  "timeSignature": "3/4",
+  "bpm": "##",
+  "sourceLabel": "Obsidian (Word chart); Ultimate Guitar (Misc Christmas, Mueller setting)",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/misc-christmas/away-in-a-manger-chords-149420",
+  "youtubeUrl": "",
+  "appleMusicUrl": "",
+  "spotifyUrl": "",
+  "sections": [
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "G",
+        "Away in a manger,",
+        "      C           G",
+        "no crib for a bed",
+        "       D",
+        "The little Lord Jesus",
+        "      G",
+        "lay down his sweet head",
+        "",
+        "The stars in the sky",
+        "       C                     G",
+        "look down where he lay",
+        "      C              G",
+        "The little Lord Jesus",
+        "   Am        D    G",
+        "asleep on the hay"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "G",
+        "The cattle are lowing, the Baby awakes;",
+        "      C           G",
+        "The little Lord Jesus, no crying He makes;",
+        "       D",
+        "I love Thee, Lord Jesus, look down from the sky;",
+        "      G",
+        "And stay by my cradle 'til morning is nigh."
+      ]
+    },
+    {
+      "label": "[Verse 3]",
+      "lines": [
+        "G",
+        "Be near me, Lord Jesus, I ask Thee to stay,",
+        "      C           G",
+        "Close by me forever, and love me, I pray.",
+        "       D",
+        "Bless all the dear children in Thy tender care,",
+        "      G",
+        "And fit us for Heaven to live with Thee there."
+      ]
+    }
+  ]
+}

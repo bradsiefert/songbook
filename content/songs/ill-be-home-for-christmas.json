@@ -1,0 +1,42 @@
+{
+  "id": "ill-be-home-for-christmas",
+  "title": "I'll Be Home For Christmas",
+  "artist": "Kim Gannon & Walter Kent (arr. Brad Siefert)",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "C",
+  "timeSignature": "3/4",
+  "bpm": "##",
+  "sourceLabel": "Obsidian (Pages chart, arrangement by Brad Siefert); Ultimate Guitar (Bing Crosby)",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/bing-crosby/ill-be-home-for-christmas-chords-1047318",
+  "youtubeUrl": "",
+  "appleMusicUrl": "",
+  "spotifyUrl": "",
+  "sections": [
+    {
+      "label": "[Verse]",
+      "lines": [
+        "C        Abdim7   Dm7     G",
+        "I'll be home       for       Christmas",
+        "C6          Gm6     A7  Dm7    Abdim7",
+        "You can count on   me",
+        "C                          F6      G7    C       C/B  Am7",
+        "     Please have snow and mist - le - toe",
+        "        D7            Dm7          G9       G7",
+        "and presents under the tree",
+        "",
+        "C                 Abdim7   Dm7   G",
+        "Christmas Eve           will      find me",
+        "C6               Gm6    A7     Dm7        Fm7b5",
+        "Where the love    light gleams",
+        "D7   Fm7          Fm6     C        A7#9    A7",
+        "I'll     be home for        Christmas",
+        "    D7    C/E   G7sus4   G7   A7",
+        "If on  -  ly      in             my   dreams",
+        "   D7    C/E   G7sus4   G7   Cmaj7",
+        "If on  -  ly      in             my   dreams"
+      ]
+    }
+  ]
+}

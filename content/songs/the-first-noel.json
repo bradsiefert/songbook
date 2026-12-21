@@ -1,0 +1,114 @@
+{
+  "id": "the-first-noel",
+  "title": "The First Noel",
+  "artist": "Traditional",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "C",
+  "timeSignature": "3/4",
+  "bpm": "##",
+  "sourceLabel": "Obsidian (Word chart); Ultimate Guitar (Misc Christmas)",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/misc-christmas/the-first-noel-chords-763382",
+  "youtubeUrl": "",
+  "appleMusicUrl": "",
+  "spotifyUrl": "",
+  "sections": [
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "      C      Am  G        F            C",
+        "The first No - el the angel did say,",
+        "           F                 C                 G            G7   C",
+        "Was to certain poor shepherds in fields as they lay;",
+        "    Am    F                C    F                  C",
+        "In fields where they lay keeping their sheep",
+        "       F                  C              G    G7 C",
+        "On a cold winters night that was so deep"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "Am    F      C",
+        "Noel, Noel, Noel",
+        "Am    F      C",
+        "Noel, Noel, Noel",
+        "F                C            G    G7  C",
+        "Born is  the King  of   Isr - a - el."
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "    C      Am  G        F            C",
+        "They looked up and saw a star,",
+        "           F                 C                 G            G7   C",
+        "Shining in the East, beyond them far;",
+        "    Am    F                C    F                  C",
+        "And to the earth it gave good light;",
+        "       F                  C              G    G7 C",
+        "And so it continued both day and night."
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "Am    F      C",
+        "Noel, Noel, Noel",
+        "Am    F      C",
+        "Noel, Noel, Noel",
+        "F                C            G    G7  C",
+        "Born is  the King  of   Isr - a - el."
+      ]
+    },
+    {
+      "label": "[Verse 3]",
+      "lines": [
+        "      C      Am  G        F            C",
+        "This star drew nigh to the North West,",
+        "           F                 C                 G            G7   C",
+        "O'er Bethlehem it took its rest,",
+        "    Am    F                C    F                  C",
+        "And there it did stop and stay,",
+        "       F                  C              G    G7 C",
+        "Right over the place where Jesus lay."
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "Am    F      C",
+        "Noel, Noel, Noel",
+        "Am    F      C",
+        "Noel, Noel, Noel",
+        "F                C            G    G7  C",
+        "Born is  the King  of   Isr - a - el."
+      ]
+    },
+    {
+      "label": "[Verse 4]",
+      "lines": [
+        "      C      Am  G        F            C",
+        "Then enter'd in there Wise Men three",
+        "           F                 C                 G            G7   C",
+        "Full rev'rently on bended knee,",
+        "    Am    F                C    F                  C",
+        "And offered there in His presence",
+        "       F                  C              G    G7 C",
+        "Their gold and myrrh and frankincense."
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "Am    F      C",
+        "Noel, Noel, Noel",
+        "Am    F      C",
+        "Noel, Noel, Noel",
+        "F                C            G    G7  C",
+        "Born is  the King  of   Isr - a - el."
+      ]
+    }
+  ]
+}

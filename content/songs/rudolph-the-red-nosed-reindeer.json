@@ -1,0 +1,87 @@
+{
+  "id": "rudolph-the-red-nosed-reindeer",
+  "title": "Rudolph the Red-Nosed Reindeer",
+  "artist": "Johnny Marks",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "C",
+  "timeSignature": "4/4",
+  "bpm": "##",
+  "sourceLabel": "Obsidian (Word chart); Ultimate Guitar (Misc Christmas)",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/misc-christmas/rudolph-the-red-nosed-reindeer-chords-899577",
+  "youtubeUrl": "",
+  "appleMusicUrl": "",
+  "spotifyUrl": "",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "         Fmaj7      Em7",
+        "You know Dasher and Dancer",
+        "    Dm7         Cmaj7",
+        "And Prancer and Vixen,",
+        "Fmaj7     Em7",
+        "Comet and Cupid",
+        "    Dm7        Cmaj7",
+        "And Donner and Blitzen.",
+        "Am         E7 Am",
+        "But do you recall",
+        "         D9                 Gsus4   G7",
+        "The most famous reindeer of all?"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "C",
+        "Rudolph the red-nosed reindeer (reindeer)",
+        "C                G7",
+        "Had a very shiny nose (like a light bulb)",
+        "G7",
+        "And if you ever saw it (saw it)",
+        "                      C",
+        "You would even say it glows (like a flash light)"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "C",
+        "All of the other reindeer (reindeer)",
+        "C                          G7",
+        "Used to laugh and call him names",
+        "G7",
+        "They wouldn't let poor Rudolph (Rudolph)",
+        "G7                   C",
+        "Play in any reindeer games (like Monopoly)"
+      ]
+    },
+    {
+      "label": "[Bridge]",
+      "lines": [
+        "F              Em7       A7",
+        "Then one foggy Christmas Eve",
+        "Dm7   G7      C",
+        "Santa came to say (Ho Ho Ho)",
+        "G7                        Em",
+        "Rudolph with your nose so bright",
+        "Am7       D7       Dm7      G7",
+        "Won't you guide my sleigh tonight?"
+      ]
+    },
+    {
+      "label": "[Verse 3]",
+      "lines": [
+        "C",
+        "Then all the reindeer loved him (loved him)",
+        "C                         G7",
+        "And they shouted out with glee (yippee)",
+        "G7",
+        "Rudolph the red-nosed reindeer (reindeer)",
+        "G7                     C",
+        "You'll go down in history (like Columbus)"
+      ]
+    }
+  ]
+}

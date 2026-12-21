@@ -1,0 +1,69 @@
+{
+  "id": "silent-night",
+  "title": "Silent Night",
+  "artist": "Traditional (Franz Gruber)",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "A",
+  "timeSignature": "3/4",
+  "bpm": "##",
+  "sourceLabel": "Obsidian (Pages chart, key of A); Ultimate Guitar (Misc Christmas)",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/misc-christmas/silent-night-chords-1201071",
+  "youtubeUrl": "",
+  "appleMusicUrl": "",
+  "spotifyUrl": "",
+  "sections": [
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "Amaj7",
+        "Silent night, holy night",
+        "E9     E7       A       A7/C#",
+        "All is calm, All is bright",
+        "Dmaj7                Amaj7",
+        "Round yon Virgin, Mother and Child",
+        "Dmaj7                Amaj7",
+        "Holy Infant so tender and mild,",
+        "E9                         F#m9        B6/9",
+        "Sleep in heavenly peace,",
+        "A       E7             A",
+        "Sleep in heavenly peace."
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "Amaj7",
+        "Silent night, holy night",
+        "E9     E7       A       A7/C#",
+        "Shepherds quake at the sight,",
+        "Dmaj7                Amaj7",
+        "Glories stream from heaven afar,",
+        "Dmaj7                Amaj7",
+        "Heavenly hosts sing Alleluia",
+        "E9                         F#m9        B6/9",
+        "Christ the Saviour is born!",
+        "A       E7             A",
+        "Christ the saviour is born."
+      ]
+    },
+    {
+      "label": "[Verse 3]",
+      "lines": [
+        "Amaj7",
+        "Silent night, holy night",
+        "E9     E7       A       A7/C#",
+        "Son of God, love's pure light",
+        "Dmaj7                Amaj7",
+        "Radiant beams from Thy holy face",
+        "Dmaj7                Amaj7",
+        "with the dawn of redeeming grace,",
+        "E9                         F#m9        B6/9",
+        "Jesus Lord at thy birth,",
+        "A       E7             A",
+        "Jesus Lord at thy birth."
+      ]
+    }
+  ]
+}

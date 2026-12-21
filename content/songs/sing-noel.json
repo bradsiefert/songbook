@@ -1,0 +1,74 @@
+{
+  "id": "sing-noel",
+  "title": "Sing Noel",
+  "artist": "NewSong",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "Bb",
+  "timeSignature": "4/4",
+  "bpm": "88",
+  "sourceLabel": "Obsidian (Word lyrics only, no chords); ChordU; PraiseCharts (original key Bb)",
+  "sourceUrl": "https://chordu.com/chords-tabs-sing-noel-christmas-by-newsong-id_ioLlLc555uk",
+  "youtubeUrl": "https://www.youtube.com/watch?v=s949jWAqu3I",
+  "appleMusicUrl": "https://music.apple.com/us/album/sing-noel/268622338?i=268622376",
+  "spotifyUrl": "https://open.spotify.com/track/1ZMszPcve2UtM8Tp2Twk6x",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "Sing Noel, Sing Noel",
+        "Sing Noel for Christ our Savior",
+        "Sing Noel"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "Shepherds on the hillside",
+        "Wise men from afar",
+        "Celebrate the coming of our Lord",
+        "What a tiny stable, what a wondrous star",
+        "Unto us a Child is given, unto us a Savior's born"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "Sing Noel to all in heaven",
+        "Sing Noel to all the earth",
+        "Sing Noel for Christ our Savior",
+        "Sing Noel!",
+        "Sing Noel, all of creation",
+        "Sing Noel, celebrate His birth",
+        "Sing Noel for Christ our Savior",
+        "Sing Noel!"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "See the little Baby",
+        "In the manger low",
+        "Joyful, we adore the newborn King",
+        "Hosanna in the highest",
+        "Kneel before His throne",
+        "Join us in a mighty chorus",
+        "Hark, the herald angels sing"
+      ]
+    },
+    {
+      "label": "[Bridge]",
+      "lines": [
+        "Rejoice for God is with us",
+        "Rejoice, Immanuel!",
+        "Rejoice and sound those trumpets",
+        "Rejoice and ring those bells",
+        "Rejoice to the King of Glory",
+        "And again we say rejoice",
+        "He is the Wonderful Counselor",
+        "The Prince of Peace"
+      ]
+    }
+  ]
+}

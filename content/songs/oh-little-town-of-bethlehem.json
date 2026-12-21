@@ -1,0 +1,60 @@
+{
+  "id": "oh-little-town-of-bethlehem",
+  "title": "Oh Little Town of Bethlehem",
+  "artist": "Traditional (Phillips Brooks, Lewis Redner)",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "F",
+  "timeSignature": "4/4",
+  "bpm": "##",
+  "sourceLabel": "Obsidian (Word chart); Ultimate Guitar (Misc Christmas)",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/misc-christmas/o-little-town-of-bethlehem-chords-1062133",
+  "youtubeUrl": "",
+  "appleMusicUrl": "",
+  "spotifyUrl": "",
+  "sections": [
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "F Fdim F Gm",
+        "O little town of Bethlehem,",
+        "F C7 F",
+        "How still we see thee lie;",
+        "F D7 Gm",
+        "Above thy deep and dreamless sleep,",
+        "F C7 F",
+        "The silent stars go by.",
+        "F F F#dim Gm G#dim Asus4 A7",
+        "Yet in thy dark streets shineth",
+        "Dm A F Gm Asus4 A",
+        "The everlasting light;",
+        "F Fdim F Gm",
+        "The hopes and fears of all the years",
+        "F Bb F C7 F",
+        "Are met in thee tonight."
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "F Fdim F Gm",
+        "For Christ is born of Mary,",
+        "F C7 F",
+        "And gather'd all above",
+        "F D7 Gm",
+        "While mortals sleep, the angels keep",
+        "F C7 F",
+        "Their watch of wond'ring love.",
+        "F F F#dim Gm G#dim Asus4 A7",
+        "O morning stars together",
+        "Dm A F Gm Asus4 A",
+        "Proclaim the holy birth",
+        "F Fdim F Gm",
+        "And praises sing to God the King",
+        "F C7 F",
+        "And peace to men on earth."
+      ]
+    }
+  ]
+}

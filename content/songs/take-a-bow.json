@@ -1,0 +1,128 @@
+{
+  "id": "take-a-bow",
+  "title": "Take a Bow",
+  "artist": "Madonna",
+  "collectionIds": [
+    "family-singalong"
+  ],
+  "key": "G#",
+  "timeSignature": "4/4",
+  "bpm": "80",
+  "sourceLabel": "Obsidian (Mega Chords PDF); Ultimate Guitar; SongBPM",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/madonna/take-a-bow-chords-1818080",
+  "youtubeUrl": "https://www.youtube.com/watch?v=XzETtsTBRPw",
+  "appleMusicUrl": "https://music.apple.com/us/album/take-a-bow/80814997?i=80814995",
+  "spotifyUrl": "https://open.spotify.com/track/5oqukcHWfqq7HGjyKwLX1y",
+  "sections": [
+    {
+      "label": "[Intro] (chorus)",
+      "lines": [
+        "| G# | A#m7 | D#7 | G# |",
+        "| E  A#m7/D# | G# | E  A#m7/D# | G# |"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "G#                           G#7/F#",
+        "     Take a bow, the night is over",
+        "         Fm7                       E",
+        "     This masquerade is getting older",
+        "G#/D#                          A#9/D",
+        "     Lights are low, the curtains down",
+        "        C#m7     G#/C",
+        "     There's no one here",
+        "                  A#m7                               D#7sus                       G#",
+        "     (There's no one here, there's no one in the crowd)",
+        "                                   G#7/F#",
+        "     Say your lines but do you feel them",
+        "Fm7                                       E",
+        "      Do you mean what you say when there's no one around (no one around)",
+        "G#/D#                       A#9/D              C#m7          G#/C",
+        "      Watching you, watching me, one lonely star",
+        "             A#m7                    D#7sus                             G#",
+        "      (One lonely star you don't know who you are)"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "                                                        G#",
+        "      I've always been in love with you (always with you)",
+        "                                                             A#m7",
+        "      I guess you've always known it's true (you know it's true)",
+        "",
+        "      You took my love for granted, why oh why",
+        "D#7                                                G#",
+        "      The show is over, say good-bye",
+        "       E      A#m7/D#                     G#             E            A#m7/D#",
+        "      Say            good-bye (bye bye), say good-bye"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "G#                           G#7/F#",
+        "Make them laugh, it comes so easy",
+        "         Fm7                       E",
+        "When you get to the part",
+        "G#/D#                          A#9/D",
+        "Where you're breaking my heart (breaking my heart)",
+        "        C#m7     G#/C",
+        "Hide behind your smile, all the world loves a clown",
+        "                  A#m7                               D#7sus                       G#",
+        "(Just make 'em smile the whole world loves a clown)",
+        "",
+        "G#                                 G#7/F#",
+        "Wish you well, I cannot stay",
+        "Fm7                                       E",
+        "You deserve an award for the role that you played (role that you played)",
+        "G#/D#                       A#9/D              C#m7          G#/C",
+        "No more masquerade, you're one lonely star",
+        "             A#m7                    D#7sus                             G#",
+        "(One lonely star and you don't know who you are)"
+      ]
+    },
+    {
+      "label": "[Bridge]",
+      "lines": [
+        "      C#m7                                    G#",
+        "      All the world is a stage (world is a stage)",
+        "            C#m7                          G#",
+        "      And everyone has their part (has their part)",
+        "            C#m7                     G#                         F7",
+        "      But how was I to know which way the story'd go?",
+        "      A#m7",
+        "      How was I to know you'd break",
+        "                     D#7",
+        "      (You'd break, you'd break, you'd break)",
+        "                                G#                           G#maj7",
+        "      You'd break my heart?"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "G#",
+        "I've always been in love with you",
+        "        A#m7",
+        "(I've always been in love with you)",
+        "         A#m7",
+        "Guess you've always known",
+        "You took my love for granted, why oh why",
+        "D#7                    G#",
+        "The show is over, say good-bye",
+        " E      A#m7/D#              G#        E        A#m7/D#",
+        "Say            good-bye (bye bye), say good-bye"
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        "Say good-bye",
+        "| G#7/F# | C#m7 | A#9/D | Fm7 | G#/C | G#/D# |",
+        "| G#maj7 | A#m7 | F7 | E | D#7 | G# |"
+      ]
+    }
+  ]
+}

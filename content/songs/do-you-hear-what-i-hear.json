@@ -1,0 +1,122 @@
+{
+  "id": "do-you-hear-what-i-hear",
+  "title": "Do You Hear What I Hear?",
+  "artist": "Noël Regney & Gloria Shayne",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "C",
+  "timeSignature": "4/4",
+  "bpm": "##",
+  "sourceLabel": "Obsidian (Word chart); Ultimate Guitar (Misc Christmas)",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/misc-christmas/do-you-hear-what-i-hear-chords-1008975",
+  "youtubeUrl": "",
+  "appleMusicUrl": "",
+  "spotifyUrl": "",
+  "sections": [
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "         C                 Bb     C",
+        "Said the night wind to the little lamb,",
+        "        Em       F G",
+        "\"Do you see what I see?\"",
+        " C      Em       F G",
+        "(Do you see what I see?)",
+        " C                 Bb     C",
+        "\"Way up in the sky little lamb -",
+        "       Em       F G",
+        "Do you see what I see?\"",
+        " C      Em       F G",
+        "(Do you see what I see?)",
+        "   Am           Em",
+        "\"A star, a star dancing in the night,",
+        "       F       G   F    E",
+        "With a tail as big as a kite,",
+        " G6    F    C/E Dm G    C",
+        "With a tail as big as a kite.\""
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "         C                 Bb     C",
+        "Said the little lamb to the shepherd boy,",
+        "        Em       F G",
+        "\"Do you hear what I hear?\"",
+        " C      Em       F G",
+        "(Do you hear what I hear?)",
+        " C                 Bb     C",
+        "\"Ringing through the sky shepherd boy -",
+        "       Em       F G",
+        "\"Do you hear what I hear?\"",
+        " C      Em       F G",
+        "(Do you hear what I hear?)",
+        "   Am           Em",
+        "\"A song, a song high above the tree,",
+        "       F       G   F    E",
+        "With a voice as big as the sea,",
+        " G6    F    C/E Dm G    C",
+        "With a voice as big as the sea."
+      ]
+    },
+    {
+      "label": "[Verse 3] (key change up a half step to C#)",
+      "lines": [
+        " G#7sus4 C#                  B      C#",
+        "Said the shepherd boy to the mighty king,",
+        "        E#m       F# G#",
+        "\"Do you know what I know?\"",
+        " C#     E#m       F# G#",
+        "(Do you know what I know?)",
+        " C#                  B      C#",
+        "\"In your palace warm mighty king -",
+        "       E#m       F# G#",
+        "Do you know what I know?\"",
+        " C#     E#m       F# G#",
+        "(Do you know what I know?)",
+        "   A#m            E#m",
+        "\"A child, a child shivers in the cold,",
+        "       F#        G# F#      F",
+        "Let us bring Him silver and gold,",
+        " G#6   F#    C#  D#m G#     C#",
+        "Let us bring Him silver and gold.\""
+      ]
+    },
+    {
+      "label": "[Verse 4] (key change up a half step to D)",
+      "lines": [
+        "         D                  C    D",
+        "Said the king to the people everywhere,",
+        "                    C    D",
+        "(King to the people everywhere.)",
+        "        F#m     G A",
+        "\"Listen to what I say.\"",
+        " D      F#m     G A",
+        "(Listen to what I say.)",
+        " D                     C    D",
+        "\"Pray for peace people everywhere.\"",
+        "                       C    D",
+        "(Pray for peace people everywhere.)",
+        "        F#m     G A",
+        "\"Listen to what I say.\"",
+        "      D F#m G - F#m",
+        "(What I say .)",
+        "    Bm               F#m",
+        "The child, the child sleeping in the night,",
+        "        G        A   G        F#",
+        "He will bring us goodness and light,",
+        " A      G     D/F# Em A       D",
+        "He will bring us goodness and light.",
+        " D      F#m       G A",
+        "\"Do you hear what I hear?\"",
+        " D      F#m       G A",
+        "(Do you hear what I hear?)",
+        " D      F#m       G A",
+        "\"Do you hear what I hear?\"",
+        "      D F#m        G A",
+        "(What I hear, what I hear?)"
+      ]
+    }
+  ]
+}

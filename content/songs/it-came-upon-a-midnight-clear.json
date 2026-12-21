@@ -1,0 +1,81 @@
+{
+  "id": "it-came-upon-a-midnight-clear",
+  "title": "It Came Upon A Midnight Clear",
+  "artist": "Traditional (Edmund Sears, Richard Storrs Willis)",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "C",
+  "timeSignature": "4/4",
+  "bpm": "##",
+  "sourceLabel": "Obsidian (Word chart); Ultimate Guitar (Misc Christmas)",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/misc-christmas/it-came-upon-a-midnight-clear-chords-1797022",
+  "youtubeUrl": "",
+  "appleMusicUrl": "",
+  "spotifyUrl": "",
+  "sections": [
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "    C     F     C",
+        "It came upon a midnight clear",
+        "      F        D7      G7",
+        "That glorious song of old",
+        "     C       F      C",
+        "From angels bending near the earth",
+        "     F          G7       C",
+        "To touch their harps of gold",
+        "       E7                   Am",
+        "\"Peace on the earth, good will to men",
+        "       G       D7          G",
+        "From heaven's all gracious King;\"",
+        "     C        F      C",
+        "The world in solemn stillness lay,",
+        "    F        G7     C",
+        "To hear the angels sing"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "    C     F     C",
+        "Still through the cloven skies they come",
+        "      F        D7      G7",
+        "With peaceful wings unfurled,",
+        "     C       F      C",
+        "And still their heavenly music floats",
+        "     F          G7       C",
+        "O'er all the weary world",
+        "       E7                   Am",
+        "Above its sad and lowly plains",
+        "       G       D7          G",
+        "They bend on hovering wing;",
+        "     C        F      C",
+        "And ever o'er its Babel sounds",
+        "    F        G7     C",
+        "The blessed angels sing."
+      ]
+    },
+    {
+      "label": "[Verse 3]",
+      "lines": [
+        "    C     F     C",
+        "O ye, beneath life's crushing load",
+        "      F        D7      G7",
+        "Whose forms are bending low,",
+        "     C       F      C",
+        "Who toil along the climbing way",
+        "     F          G7       C",
+        "With painful steps and slow",
+        "       E7                   Am",
+        "Look now! for glad and golden hours",
+        "       G       D7          G",
+        "Come swiftly on the wing;",
+        "     C        F      C",
+        "O rest beside the weary road",
+        "    F        G7     C",
+        "And hear the angels sing"
+      ]
+    }
+  ]
+}

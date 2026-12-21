@@ -1,0 +1,85 @@
+{
+  "id": "angels-we-have-heard-on-high-g",
+  "title": "Angels We Have Heard On High (G)",
+  "artist": "Traditional (James Chadwick)",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "G",
+  "timeSignature": "4/4",
+  "bpm": "##",
+  "sourceLabel": "Obsidian (Word chart, key of G); Ultimate Guitar (Misc Christmas)",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/misc-christmas/angels-we-have-heard-on-high-chords-440632",
+  "youtubeUrl": "",
+  "appleMusicUrl": "",
+  "spotifyUrl": "",
+  "sections": [
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "G        Bm7      D7          G",
+        "Angels we have heard on high",
+        "         D  G         D7         G",
+        "Sweetly singing o'er the plains",
+        "            Bm7         D7   G",
+        "And the mountains in    reply,",
+        "     D   G            D7      G",
+        "Echo - ing their joyous strains"
+      ]
+    },
+    {
+      "label": "[Refrain]",
+      "lines": [
+        "E7   Am   D7    G     C          D7",
+        "Glor                 -                    ria",
+        "G  D7  G  C   G      D7  G",
+        "In ex - celsis de       o"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "G        Bm7      D7          G",
+        "Shepherds, why this jubilee?",
+        "         D  G         D7         G",
+        "Why your joyous strains prolong?",
+        "            Bm7         D7   G",
+        "What the gladsome tidings be?",
+        "  D            G           D7          G",
+        "Which inspire your heavenly song?"
+      ]
+    },
+    {
+      "label": "[Refrain]",
+      "lines": [
+        "E7   Am   D7    G     C          D7",
+        "Glor                 -                    ria",
+        "G  D7  G  C   G      D7  G",
+        "In ex - celsis de       o"
+      ]
+    },
+    {
+      "label": "[Verse 3]",
+      "lines": [
+        "G        Bm7      D7          G",
+        "Come to Bethlehem and see",
+        "         D  G         D7         G",
+        "Him whose birth the angels sing",
+        "            Bm7         D7   G",
+        "Come, adore on bended knee",
+        "           D   G             D7         G",
+        "Christ, the Lord, the newborn King"
+      ]
+    },
+    {
+      "label": "[Refrain]",
+      "lines": [
+        "E7   Am   D7    G     C          D7",
+        "Glor                 -                    ria",
+        "G  D7  G  C   G      D7  G",
+        "In ex - celsis de       o",
+        "(repeat)"
+      ]
+    }
+  ]
+}

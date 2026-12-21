@@ -1,0 +1,63 @@
+{
+  "id": "hark-the-herald-angels-sing",
+  "title": "Hark! The Herald Angels Sing",
+  "artist": "Traditional (Charles Wesley, Felix Mendelssohn)",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "F",
+  "timeSignature": "4/4",
+  "bpm": "##",
+  "sourceLabel": "Obsidian (Pages chart); Ultimate Guitar (Misc Christmas)",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/misc-christmas/hark-the-herald-angels-sing-chords-1010952",
+  "youtubeUrl": "",
+  "appleMusicUrl": "",
+  "spotifyUrl": "",
+  "sections": [
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "F                                 C      F       Bb       F     C     F",
+        "Hark the herald angels sing \"Glory to the new born King",
+        "                              Dm     G7     C                G7    C",
+        "Peace on earth and mercy mild  God and sinners reconciled\"",
+        "F                 C7        F        C           F          C7  F   C",
+        "Joyful all ye nations rise,  Join the triumph of the skies",
+        "Bb     F        Gm   D7    Gm      C7       F            C        F",
+        "With angelic host pro - claim  \"Christ is born in Bethlehem\"",
+        "Bb          F        Gm  D7   Gm    C        F       C7    Gm   F",
+        "Hark the herald an - gels sing  \"Glory to the new born King\""
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "F                                 C      F       Bb       F     C     F",
+        "Christ, by highest heaven adored; Christ the everlasting Lord;",
+        "                              Dm     G7     C                G7    C",
+        "Late in time behold him come, Offspring of the favored one.",
+        "F                 C7        F        C           F          C7  F   C",
+        "Veiled in flesh, the Godhead see; hail the incarnate Deity",
+        "Bb     F        Gm   D7    Gm      C7       F            C        F",
+        "Pleased as man with men to dwell, Jesus, our Immanuel",
+        "Bb          F        Gm  D7   Gm    C        F       C7    Gm   F",
+        "Hark the herald angels sing, \"Glory to the new born King\""
+      ]
+    },
+    {
+      "label": "[Verse 3]",
+      "lines": [
+        "F                                 C      F       Bb       F     C     F",
+        "Hail! the heaven-born Prince of Peace. Hail the son of Righteousness",
+        "                              Dm     G7     C                G7    C",
+        "Light and life to all He brings, risen with healing in His wings",
+        "F                 C7        F        C           F          C7  F   C",
+        "Mild He lays His glory by, born that man no more may die",
+        "Bb     F        Gm   D7    Gm      C7       F            C        F",
+        "Born to raise the sons of earth, born to give them second birth",
+        "Bb          F        Gm  D7   Gm    C        F       C7    Gm   F",
+        "Hark the herald angels sing, \"Glory to the new born King\""
+      ]
+    }
+  ]
+}
