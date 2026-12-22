@@ -1,0 +1,152 @@
+{
+  "id": "take-me-home-4-christmas",
+  "title": "take me home (4 christmas)",
+  "artist": "Olivia Rodrigo",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "A",
+  "timeSignature": "4/4",
+  "bpm": "115",
+  "sourceLabel": "Ultimate Guitar (capo 2 shapes, transposed to concert A); GuitarTabsExplorer; GuitarTwitt",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/olivia-rodrigo/take-me-home-4-christmas-chords-6672326",
+  "youtubeUrl": "https://www.youtube.com/watch?v=uXymCnWk9LI",
+  "appleMusicUrl": "https://music.apple.com/us/album/take-me-home-4-christmas/6829976175?i=6829976181",
+  "spotifyUrl": "https://open.spotify.com/track/4UjYZS6Jbt3lee27qmiNOu",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "| G | A | F#m | A  F#m |",
+        "Alright, woo"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "         A                          F#m",
+        "It's the third time this week we've been to this bar",
+        "         G                     F#m",
+        "Playing \"Joy to the World\" on electric guitar",
+        "          A                            F#m",
+        "And we're three beers deep and they're closing in ten",
+        "   G                                F#m",
+        "Oh boy, don't you know what kind of girl I've been?"
+      ]
+    },
+    {
+      "label": "[Pre-Chorus]",
+      "lines": [
+        "D",
+        "I've been patient and merry and kind",
+        "    E                               G",
+        "And I've been waiting a really long time"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "A",
+        "I want you to take me home",
+        "And not so we can make out",
+        "F#m",
+        "I want you to take me home",
+        "Take me home to your parents' house",
+        "A",
+        "I want you to take me home",
+        "Show me serious commitment",
+        "F#m",
+        "I want you to take me home",
+        "Yeah, come on, take me home for Christmas"
+      ]
+    },
+    {
+      "label": "[Post-Chorus]",
+      "lines": [
+        "A",
+        "Come on, take me home for Christmas",
+        "F#m",
+        "Come on, take me home for Christmas"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "A                      F#m",
+        "Woke up late, but your momma don't care",
+        "        G                          D",
+        "And she walked in on me in just my underwear (Ah)",
+        "A                               F#m",
+        "Now your whole family's peeking under the tree",
+        "    G                                   F#m",
+        "Oh, look at that, a bunch of gifts they got from me"
+      ]
+    },
+    {
+      "label": "[Pre-Chorus]",
+      "lines": [
+        "              D",
+        "'Cause I'm so thoughtful and merry and kind",
+        "    E               G",
+        "And I was waiting a really long time"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "A",
+        "I want you to take me home",
+        "And not so we can make out",
+        "F#m",
+        "I want you to take me home",
+        "Take me home to your parents' house",
+        "A",
+        "I want you to take me home",
+        "Show me serious commitment",
+        "F#m",
+        "I want you to take me home",
+        "Yeah, come on, take me home for Christmas"
+      ]
+    },
+    {
+      "label": "[Post-Chorus]",
+      "lines": [
+        "A",
+        "Come on, take me home for Christmas",
+        "F#m",
+        "Come on, take me home for Christmas"
+      ]
+    },
+    {
+      "label": "[Bridge]",
+      "lines": [
+        "A",
+        "Wanna get drunk with your mother and father",
+        "F#m",
+        "I'd be the coolest in-law daughter",
+        "A",
+        "Hungover brunch with you and your sister",
+        "     F#m",
+        "Your exes got the summer, but boy, I get the winter",
+        "A",
+        "Wanna get drunk with your mother and father (Wishing you happy holidays)",
+        "F#m",
+        "I'd be the coolest in-law daughter (Sent from my boyfriend's parents' place)",
+        "A",
+        "Hungover brunch with you and your sister (I'll trim the tree and bake the yule)",
+        "     F#m                                                                                 A",
+        "Your exes got the summer, but boy, I get the winter (As long as your grandma thinks I'm cool)"
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        "          F#m",
+        "Feliz Navidad",
+        "And a Happy New Year, woo",
+        "A                                                              F#m",
+        "I thought you were coming to my house for Christmas this year"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "officially-christmas",
+  "title": "Officially Christmas",
+  "artist": "Dan + Shay",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "B → Db",
+  "timeSignature": "4/4",
+  "bpm": "126",
+  "sourceLabel": "Note-Store piano solo/chords preview; Hooktheory; Ultimate Guitar; ChordZone",
+  "sourceUrl": "https://note-store.com/notes/dan-shay/officially-christmas/piano-solo-chords/",
+  "youtubeUrl": "https://www.youtube.com/watch?v=GqUp5K_sHd0",
+  "appleMusicUrl": "https://music.apple.com/us/album/officially-christmas/1591112849?i=1591113017",
+  "spotifyUrl": "https://open.spotify.com/track/7Kr4PZ2XFbaQ28sA1ZeIKa",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "| B  B/A# | G#m7  B/F# | Esus2  B/D# | Esus2  B/F# |"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "B           E       B/F#",
+        "Everybody's startin' to feel it",
+        "B                  E       B/F#",
+        "Startin' to feel it in the air",
+        "B                     E          B/F#",
+        "All of the sidewalks, all of the streetlights",
+        "B             E         B/F#",
+        "Holiday magic everywhere"
+      ]
+    },
+    {
+      "label": "[Pre-Chorus]",
+      "lines": [
+        "B       Emaj7",
+        "Ooh, ooh-ooh",
+        "E    B/F#     B",
+        "Then it hits me",
+        "B       Emaj7",
+        "Ooh, ooh-ooh"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "Emaj7           B     B/A#  G#m   B/F#        E  B/D#",
+        "It's officially Christmas and I'm officially yours",
+        "B/D# E          B/F#        B  B/A# G#m          B/F#     E  B/D#",
+        "I'm  officially wishin' for somethin' not in a store",
+        "E        B/F#      B     B/A#      G#m       B/F#",
+        "It's already December the snow's fallin' too",
+        "B/F#           E          B/D#        B/F#",
+        "Then all of a sudden, it's true",
+        "B/F#                       B  B/A# E     B/F#       B",
+        "It's officially Christmas, now that I'm with you",
+        "B     B/A#  G#m     B/F#",
+        "Ooh-ooh, ooh-ooh, ooh-ooh",
+        "E    B/D#  E   B/F#",
+        "Ooh-ooh, ooh"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "B                  E       B/F#",
+        "Waitin' for Santa, here by the fire",
+        "B                    E      B/F#",
+        "Listen for footsteps on the roof",
+        "B                      E          B/F#",
+        "\"Jingle Bell\" rockin', over the speakers",
+        "B                  E       B/F#",
+        "Singing along just like we do"
+      ]
+    },
+    {
+      "label": "[Pre-Chorus]",
+      "lines": [
+        "B       Emaj7",
+        "Ooh, ooh-ooh",
+        "E    B/F#     B",
+        "Then it hits me",
+        "B       Emaj7",
+        "Ooh, ooh-ooh"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "Emaj7           B     B/A#  G#m   B/F#        E  B/D#",
+        "It's officially Christmas and I'm officially yours",
+        "B/D# E          B/F#        B  B/A# G#m          B/F#     E  B/D#",
+        "I'm  officially wishin' for somethin' not in a store",
+        "E        B/F#      B     B/A#      G#m       B/F#",
+        "It's already December the snow's fallin' too",
+        "B/F#           E          B/D#        B/F#",
+        "Then all of a sudden, it's true",
+        "B/F#                       B  B/A# E     B/F#       B",
+        "It's officially Christmas, now that I'm with you",
+        "B     B/A#  G#m     B/F#",
+        "Ooh-ooh, ooh-ooh, ooh-ooh",
+        "E    B/D#  E   B/F#",
+        "Ooh-ooh, ooh"
+      ]
+    },
+    {
+      "label": "[Bridge]",
+      "lines": [
+        "E                            F#",
+        "We've been countin' down the days all year",
+        "B    B/A#     G#m",
+        "Raise a glass, it's finally here",
+        "E      F#",
+        "Oh, oh-oh, oh, oh"
+      ]
+    },
+    {
+      "label": "[Chorus] (key change: Db)",
+      "lines": [
+        "F#maj7          C#    C#/C  A#m   C#/G#       F#  C#/F",
+        "It's officially Christmas and I'm officially yours (Oh, baby, I'm yours)",
+        "C#/F F#         C#/G#       C#  C#/C A#m         C#/G#    F#  C#/F",
+        "I'm  officially wishin' for somethin' not in a store (Not in a store)",
+        "F#       C#/G#     C#    C#/C      A#m       C#/G#",
+        "It's already December the snow's fallin' too",
+        "C#/G#          F#         C#/F        C#/G#",
+        "Then all of a sudden, it's true",
+        "C#/G#                      C#  C#/C F#    C#/G#      C#",
+        "It's officially Christmas, now that I'm with you",
+        "C#    C#/C  A#m     C#/G#",
+        "Ooh-ooh, ooh-ooh, ooh-ooh (Now that I'm with you)",
+        "F#   C#/F  F#",
+        "Ooh-ooh, ooh",
+        "         F#   C#",
+        "Now that I'm with you",
+        "C#/C     A#m      C#/G#",
+        "Ooh-ooh, ooh-ooh, ooh-ooh",
+        "F#",
+        "Ooh-ooh, ooh"
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        "         C#",
+        "Now that I'm with you"
+      ]
+    }
+  ]
+}

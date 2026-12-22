@@ -15,138 +15,62 @@
     {
       "label": "[Intro]",
       "lines": [
-        "F   Dm  Gm7  C7    F   F7/A  Bb  Ddim7",
-        "F   Dm  Gm7  C7 A7/C#  Dm  Eb  C7/E  F"
+        "| F Dm | Gm7 C7 | F F/A | Bb Ddim7 |",
+        "| F Dm7 | Gm7 C7 | F7/A Bb | Gm7 C7 | F |"
       ]
     },
     {
       "label": "[Verse 1]",
       "lines": [
-        "C7 F        Dm           Gm7 C7",
-        "Should auld acquaintance be forgot,",
-        "F   F/A   Bb         Ddim7",
-        "And never brought to mind?",
-        "Eb     C7/E F       Dm   Gm7 C7",
-        "Should auld acquaintance be forgot,",
-        "A7/C# Dm Eb   C7/E      F",
-        "And auld lang syne!"
+        "C7     F    Dm           Gm7 C7      F   F/A   Bb         Ddim7",
+        "Should auld acquaintance be  forgot, and never brought to mind?",
+        "C7     F    Dm7          Gm7 C7      F7/A  Bb   Gm7  C7   F",
+        "Should auld acquaintance be  forgot, and   auld lang      syne!"
       ]
     },
     {
       "label": "[Chorus]",
       "lines": [
-        "C7 F Dm  Gm7  C7",
-        "For auld lang syne, my dear,",
-        "F   F/A  Bb   Ddim7",
-        "For auld lang syne,",
-        "Eb    C7/E F Dm Gm7 C7",
-        "We'll tak a cup o' kindness yet,",
-        "A7/C# Dm Eb   C7/E      F",
-        "For auld lang syne."
+        "C7  F    Dm   Gm7   C7       F   F/A  Bb   Ddim7",
+        "For auld lang syne, my dear, for auld lang syne,",
+        "C7    F    Dm7   Gm7      C7   F7/A  Bb   Gm7  C7   F",
+        "We'll tak  a cup o' kindness yet, for auld lang     syne."
       ]
     },
     {
       "label": "[Verse 2]",
       "lines": [
-        "C7   F     Dm    Gm7 C7",
-        "And surely ye'll be your pint-stowp!",
-        "F   F/A         Bb Ddim7",
-        "And surely I'll be mine!",
-        "Eb  C7/E  F     Dm  Gm7 C7",
-        "And we'll tak a cup o' kindness yet,",
-        "A7/C# Dm Eb   C7/E      F",
-        "For auld lang syne."
-      ]
-    },
-    {
-      "label": "[Chorus]",
-      "lines": [
-        "C7 F Dm  Gm7  C7",
-        "For auld lang syne, my dear,",
-        "F   F/A  Bb   Ddim7",
-        "For auld lang syne,",
-        "Eb    C7/E F Dm Gm7 C7",
-        "We'll tak a cup o' kindness yet,",
-        "A7/C# Dm Eb   C7/E      F",
-        "For auld lang syne."
+        "C7  F      Dm    Gm7 C7               F   F/A    Bb       Ddim7",
+        "And surely ye'll be  your pint-stowp, and surely I'll be  mine!",
+        "C7  F     Dm7   Gm7         C7   F7/A  Bb   Gm7  C7   F",
+        "And we'll tak a cup o' kindness yet, for auld lang    syne."
       ]
     },
     {
       "label": "[Verse 3]",
       "lines": [
-        "C7   F     Dm  Gm7   C7",
-        "We twa hae run about the braes,",
-        "F   F/A      Bb     Ddim7",
-        "And pu'd the gowans fine;",
-        "Eb  C7/E  F        Dm Gm7 C7",
-        "But we've wander'd mony a weary foot,",
-        "A7/C# Dm Eb   C7/E      F",
-        "Sin auld lang syne."
-      ]
-    },
-    {
-      "label": "[Chorus]",
-      "lines": [
-        "C7 F Dm  Gm7  C7",
-        "For auld lang syne, my dear,",
-        "F   F/A  Bb   Ddim7",
-        "For auld lang syne,",
-        "Eb    C7/E F Dm Gm7 C7",
-        "We'll tak a cup o' kindness yet,",
-        "A7/C# Dm Eb   C7/E      F",
-        "For auld lang syne."
+        "C7 F   Dm  Gm7 C7               F   F/A   Bb         Ddim7",
+        "We twa hae run about the braes, and pu'd  the gowans fine;",
+        "C7  F     Dm7      Gm7         C7    F7/A  Bb   Gm7  C7   F",
+        "But we've wander'd mony a weary foot, sin  auld lang      syne."
       ]
     },
     {
       "label": "[Verse 4]",
       "lines": [
-        "C7   F     Dm      Gm7 C7",
-        "We twa hae paidl'd i' the burn,",
-        "F    F/A         Bb   Ddim7",
-        "Frae mornin' sun till dine;",
-        "Eb  C7/E F       Dm Gm7       C7",
-        "But seas between us braid hae roar'd,",
-        "A7/C# Dm Eb   C7/E      F",
-        "Sin auld lang syne."
-      ]
-    },
-    {
-      "label": "[Chorus]",
-      "lines": [
-        "C7 F Dm  Gm7  C7",
-        "For auld lang syne, my dear,",
-        "F   F/A  Bb   Ddim7",
-        "For auld lang syne,",
-        "Eb    C7/E F Dm Gm7 C7",
-        "We'll tak a cup o' kindness yet,",
-        "A7/C# Dm Eb   C7/E      F",
-        "For auld lang syne."
+        "C7 F   Dm  Gm7     C7             F    F/A     Bb       Ddim7",
+        "We twa hae paidl'd i' the burn,   frae mornin' sun till dine;",
+        "C7  F    Dm7     Gm7          C7      F7/A  Bb   Gm7  C7   F",
+        "But seas between us braid hae roar'd, sin   auld lang      syne."
       ]
     },
     {
       "label": "[Verse 5]",
       "lines": [
-        "C7   F        Dm    Gm7 C7",
-        "And there's a hand, my trusty fiere!",
-        "F   F/A     Bb      Ddim7",
-        "And gie's a hand o' thine!",
-        "Eb  C7/E  F     Dm    Gm7  C7",
-        "And we'll tak a right guid-willie waught,",
-        "A7/C# Dm Eb   C7/E      F",
-        "For auld lang syne."
-      ]
-    },
-    {
-      "label": "[Final Chorus]",
-      "lines": [
-        "C7 F Dm  Gm7  C7",
-        "For auld lang syne, my dear,",
-        "F   F/A  Bb   Ddim7",
-        "For auld lang syne,",
-        "Eb    C7/E F Dm Gm7 C7",
-        "We'll tak a cup o' kindness yet,",
-        "A7/C# Dm Eb   C7/E      F",
-        "For auld lang syne."
+        "C7  F       Dm     Gm7 C7            F   F/A   Bb         Ddim7",
+        "And there's a hand, my trusty fiere, and gie's a hand o'  thine!",
+        "C7  F     Dm7   Gm7              C7      F7/A  Bb   Gm7  C7   F",
+        "And we'll tak a right guid-willie waught, for  auld lang      syne."
       ]
     }
   ]

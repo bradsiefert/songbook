@@ -1,0 +1,121 @@
+{
+  "id": "a-holly-jolly-christmas",
+  "title": "A Holly Jolly Christmas",
+  "artist": "Burl Ives",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "C → Db",
+  "timeSignature": "4/4",
+  "bpm": "140",
+  "sourceLabel": "Ultimate Guitar (Misc Christmas ver 4, Peter Kruger); Ultimate Guitar (ver 2, ver 3)",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/misc-christmas/a-holly-jolly-christmas-chords-2891735",
+  "youtubeUrl": "https://www.youtube.com/watch?v=e_AMTbO50vU",
+  "appleMusicUrl": "https://music.apple.com/us/album/a-holly-jolly-christmas-single-version/1444213347?i=1444213351",
+  "spotifyUrl": "https://open.spotify.com/track/65Q2mv3UlVi9eO70OpsmSe",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "| C   Cmaj7 | C6 | C   C#dim | G7 |",
+        "| G7 | G7 | G7 | C |",
+        "Ding dong ding   Ding dong ding"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "       C     Cmaj7   C6",
+        "Have a holly jolly   Christmas (Ding-dong-ding)",
+        "         C         C#dim  G7",
+        "It's the best time of the year (Ding-dong-ding)",
+        "G7",
+        "I don't know if there'll be snow",
+        "                  C",
+        "But have a cup of cheer"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "       C     Cmaj7  C6",
+        "Have a holly jolly  Christmas (Ding-dong-ding)",
+        "         C        C#dim    G7",
+        "And when you walk down the street (Ding-dong-ding)",
+        "Say hello to friends you know",
+        "                 C",
+        "And everyone you meet"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "F          Em         Dm7        G7      C",
+        "Oh ho, the mistletoe, hung where you can see",
+        "Dm7      Am             D7                G7",
+        "Somebody waits for you, kiss her once for me"
+      ]
+    },
+    {
+      "label": "[Verse 3]",
+      "lines": [
+        "       C     Cmaj7   C6",
+        "Have a holly jolly   Christmas (Ding-dong-ding)",
+        "       C        C#dim   G7",
+        "And in case you didn't  hear (Ding-dong-ding)",
+        "                    C     C/B       D7/A      G7      C       Ab",
+        "Oh, by golly, have a holly    jolly Christmas     this year!"
+      ]
+    },
+    {
+      "label": "[Bridge] (key change: Db)",
+      "lines": [
+        "       Db    Dbmaj7   Db6",
+        "Have a holly jolly    Christmas",
+        "         Db        Ddim   Ab7",
+        "It's the best time of the year",
+        "",
+        "| Ab7 | Ab7 | Ab7 | Db |"
+      ]
+    },
+    {
+      "label": "[Verse 4]",
+      "lines": [
+        "       Db    Dbmaj7   Db6",
+        "Have a holly jolly    Christmas",
+        "         Db       Ddim     Ab7",
+        "And when you walk down the street",
+        "Say hello to friends you know",
+        "                 Db",
+        "And everyone you meet"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "Gb          Fm        Ebm        Ab7     Db",
+        "Oh ho, the mistletoe, hung where you can see",
+        "Ebm      Bbm            Eb7               Ab7",
+        "Somebody waits for you, kiss her once for me"
+      ]
+    },
+    {
+      "label": "[Verse 5]",
+      "lines": [
+        "       Db    Dbmaj7   Db6",
+        "Have a holly jolly    Christmas (Ding-dong-ding)",
+        "       Db       Ddim   Ab7",
+        "And in case you didn't hear (Ding-dong-ding)",
+        "                    Db    Db/C      Eb7/Bb    Ab7     Db",
+        "Oh, by golly, have a holly    jolly Christmas    this year!"
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        "| Db | Db | Db | Db |",
+        "Ding-dong, ding-dong   Ding-dong, ding-dong (fade)"
+      ]
+    }
+  ]
+}

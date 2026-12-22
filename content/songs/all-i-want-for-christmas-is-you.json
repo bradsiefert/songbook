@@ -1,0 +1,127 @@
+{
+  "id": "all-i-want-for-christmas-is-you",
+  "title": "All I Want for Christmas Is You",
+  "artist": "Mariah Carey",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "G",
+  "timeSignature": "4/4",
+  "bpm": "150",
+  "sourceLabel": "Ultimate Guitar (ver 3, Brad's pick; ver 2, ver 7, ver 10); Musicnotes/Sony ATV guitar tab & leadsheet; Hooktheory",
+  "sourceUrl": "https://tabs.ultimate-guitar.com/tab/mariah-carey/all-i-want-for-christmas-is-you-chords-903566",
+  "youtubeUrl": "https://www.youtube.com/watch?v=yXQViqx6GMY",
+  "appleMusicUrl": "https://music.apple.com/us/album/all-i-want-for-christmas-is-you/585972750?i=585972803",
+  "spotifyUrl": "https://open.spotify.com/track/0bYg9bo50gSsH3LtXe2SQn",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "(Mallet/Vibraphone)",
+        "| G | Em | C | D |"
+      ]
+    },
+    {
+      "label": "[Verse 1] (slow)",
+      "lines": [
+        "G                                 G/B",
+        "I don't want a lot for Christmas, there is just one thing I need",
+        "C                                Eb6",
+        "I don't care about the presents, underneath the Christmas tree",
+        "G/D                    B7#5 Em                       Eb6",
+        "I just want you for my own, more than you could ever know",
+        "G/D               E7    Am7            Cm6/D     N.C.",
+        "Make my wish come true, all I want for Christmas is...",
+        "     G   Em   C        D",
+        "You-ou (up tempo) yeah"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "G                                 G",
+        "I don't want a lot for Christmas, there is just one thing I need",
+        "     C                                    Eb6",
+        "(and I...) don't care about the presents, underneath the Christmas tree",
+        "G                                 G",
+        "I don't need to hang my stocking, there upon the fireplace",
+        " C                                      Eb6",
+        "(I...) Santa Claus won't make me happy, with a toy on Christmas day"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "G                      B7            Em                       Eb6",
+        "I just want you for my own (ooh...), more than you could ever know",
+        "G/D               E7    Am7            D7           G    Em  Am7   D",
+        "Make my wish come true, all I want for Christmas is you,     you,  baby"
+      ]
+    },
+    {
+      "label": "[Verse 3]",
+      "lines": [
+        "    G                                    G",
+        "Oh, I won't ask for much this Christmas, I won't even wish for snow",
+        "     C                                     Eb6",
+        "(and I...) I'm just gonna keep on waiting, underneath the mistletoe",
+        "G                                G",
+        "I won't make a list and send it, to the North Pole for Saint Nick",
+        "C                                  Eb6",
+        "(I...) I won't even stay awake to, hear those magic reindeer click"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "       G                    B7       Em                  Eb6",
+        "'Cause I just want you here tonight, holding on to me so tight",
+        "G/D             E7           Am7            D7           G    Em  Am7   D",
+        "What more can I do, oh baby, all I want for Christmas is you,     You,  baby"
+      ]
+    },
+    {
+      "label": "[Bridge]",
+      "lines": [
+        "  B7                                  Em",
+        "(Oooh) All the lights are shining, so brightly everywhere",
+        " B7                                   Em",
+        "(Ooh...) And the sound of children's, laughter fills the air",
+        " Eb6                              G/D                       E7",
+        "(Ahh...) And everyone is singing, I hear those sleigh bells ringing",
+        "Am7",
+        "Santa won't you bring me the one I really need",
+        "          D9sus4",
+        "Won't you please bring my baby to me..."
+      ]
+    },
+    {
+      "label": "[Verse 4]",
+      "lines": [
+        "    G                                 G",
+        "Oh, I don't want a lot for Christmas, this is all I'm asking for",
+        " C                                 Eb6",
+        "(I...) I just want to see my baby, standing right outside my door"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "    G                      B7   Em                       Eb6",
+        "Oh, I just want you for my own, more than you could ever know",
+        "G/D               E7             Am7            Cm6/D",
+        "Make my wish come true, oh baby, all I want for Christmas...",
+        "D      G   Em   Am7  D",
+        "is...  You (You, baby)"
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        " G              Em           Am7    D",
+        "(All I want for Christmas is you... baby)  (repeat to fade)",
+        "| G | Em | Am7 | D |"
+      ]
+    }
+  ]
+}
