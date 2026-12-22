@@ -83,6 +83,15 @@ describe("migrateLibrary", () => {
     ).toEqual(["family-singalong"]);
   });
 
+  it("keeps bundled fingerprints", () => {
+    const seed = createSeedLibrary();
+    const migrated = migrateLibrary({
+      ...seed,
+      bundledFingerprints: { "nine-to-five": "abc", skip: 1 },
+    });
+    expect(migrated?.bundledFingerprints).toEqual({ "nine-to-five": "abc" });
+  });
+
   it("does not restore a deleted Potluck Songbook", () => {
     const seed = createSeedLibrary();
     const migrated = migrateLibrary({

@@ -27,13 +27,21 @@ export function subscribeLibrary(listener: () => void): () => void {
 }
 
 export function getLibrarySnapshot(): LibraryState {
-  if (!loaded && typeof window !== "undefined") {
-    const loadedLibrary = loadLibrary();
-    current = withBundledSongs(loadedLibrary);
-    if (current !== loadedLibrary) {
-      saveLibrary(current);
+  if (typeof window !== "undefined") {
+    if (!loaded) {
+      const loadedLibrary = loadLibrary();
+      current = withBundledSongs(loadedLibrary);
+      if (current !== loadedLibrary) {
+        saveLibrary(current);
+      }
+      loaded = true;
+    } else {
+      const merged = withBundledSongs(current);
+      if (merged !== current) {
+        current = merged;
+        saveLibrary(current);
+      }
     }
-    loaded = true;
   }
   return current;
 }

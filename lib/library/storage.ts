@@ -123,6 +123,8 @@ export function migrateLibrary(value: unknown): LibraryState | null {
     songs.push(song);
   }
 
+  const bundledFingerprints = migrateFingerprints(value.bundledFingerprints);
+
   return {
     collections,
     songs,
@@ -130,7 +132,24 @@ export function migrateLibrary(value: unknown): LibraryState | null {
       typeof value.selectedSongId === "string" || value.selectedSongId === null
         ? value.selectedSongId
         : (songs[0]?.id ?? null),
+    ...(bundledFingerprints ? { bundledFingerprints } : {}),
   };
+}
+
+function migrateFingerprints(
+  value: unknown,
+): Record<string, string> | undefined {
+  if (!isRecord(value)) {
+    return undefined;
+  }
+
+  const fingerprints: Record<string, string> = {};
+  for (const [id, fingerprint] of Object.entries(value)) {
+    if (typeof fingerprint === "string") {
+      fingerprints[id] = fingerprint;
+    }
+  }
+  return fingerprints;
 }
 
 export function isLibraryState(value: unknown): value is LibraryState {

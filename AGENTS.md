@@ -30,7 +30,7 @@ pnpm song:import <file-or-url> --songbook potluck --replace
 pnpm song:index
 ```
 
-`--songbook` is a collection id: `family-singalong` or `potluck`. `--replace` overwrites `content/songs/<slug>.json`. It does not overwrite a song already stored in this browser.
+`--songbook` is a collection id: `family-singalong` or `potluck`. `--replace` overwrites `content/songs/<slug>.json`. On the next load, a changed project file refreshes the stored copy.
 
 Song files are `content/songs/<slug>.json`:
 
@@ -52,7 +52,7 @@ Song files are `content/songs/<slug>.json`:
 }
 ```
 
-After writing or editing a song file by hand, run `pnpm song:index`. The app inserts a bundled song on load only when that id is not already in local storage.
+After writing or editing a song file by hand, run `pnpm song:index`. On load, the app inserts a bundled song when that id is new, and refreshes a stored bundled song when the project file has changed.
 
 Accepted inputs: a `.pages` file, PDF, saved HTML page, or one `http`/`https` URL. On a Mac, a Pages file with no preview PDF is converted with `textutil`.
 
