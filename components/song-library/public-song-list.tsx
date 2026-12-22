@@ -35,6 +35,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { startingKeyLabel } from "@/lib/chords/keys";
 import { isOverlayOpen, isTypingTarget } from "@/lib/keyboard/guards";
 import {
   SEARCH_FOCUS_EVENT,
@@ -226,7 +227,7 @@ export function PublicSongList({
             </form>
           </search>
         ) : null}
-        <ThemeSelector />
+        <ThemeSelector size="icon" />
       </header>
 
       <div className="public-songbook-body">
@@ -322,7 +323,7 @@ export function PublicSongList({
                         {song.artist.trim() || "Unknown Artist"}
                       </TableCell>
                       <TableCell className="public-song-key">
-                        {song.key}
+                        {startingKeyLabel(song.key)}
                       </TableCell>
                     </TableRow>
                   ))}

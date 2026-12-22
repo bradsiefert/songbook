@@ -1167,27 +1167,6 @@ body {
   margin-block-start: 1.5rem;
 }
 
-.chart-stage-editing {
-  grid-template-columns: minmax(0, 1fr) minmax(14rem, 17rem);
-  align-items: start;
-  column-gap: 1.25rem;
-}
-
-.chart-stage-editing > .chart-page {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.chart-stage-editing > .chart-extras {
-  grid-column: 2;
-  grid-row: 1;
-  width: 100%;
-  margin-block-start: 0;
-  justify-self: stretch;
-  position: sticky;
-  top: 1rem;
-}
-
 .song-listen-links-title {
   margin: 0 0 0.75rem;
   font-size: 0.875rem;
@@ -1197,19 +1176,6 @@ body {
 .song-listen-links-fields {
   display: grid;
   gap: 0.75rem;
-}
-
-@container chart-toolbar (width < 56rem) {
-  .chart-stage-editing {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .chart-stage-editing > .chart-extras {
-    grid-column: 1;
-    grid-row: 2;
-    margin-block-start: 1.5rem;
-    position: static;
-  }
 }
 
 .song-listen-links-list {
@@ -1833,17 +1799,8 @@ body {
 }
 
 .public-songbook-book span {
-  color: var(--color-neutral-600);
+  color: inherit;
   font-variant-numeric: tabular-nums;
-}
-
-.dark .public-songbook-book span,
-.dark-page .public-songbook-book span {
-  color: var(--color-neutral-400);
-}
-
-.public-songbook-book[aria-current="true"] span {
-  color: var(--primary);
 }
 
 .public-songbook-main {

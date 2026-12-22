@@ -171,9 +171,7 @@ export function ChartDocument({
 
   return (
     <ChordFormSelectionProvider>
-      <div
-        className={`chart-stage${editing ? " chart-stage-editing" : ""}`}
-      >
+      <div className="chart-stage">
       <article
         className="chart-page"
         data-editing={editing ? "true" : undefined}

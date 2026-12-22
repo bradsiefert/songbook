@@ -7,7 +7,7 @@ export default function Loading() {
       <div className="public-songbook-header">
         <Skeleton className="h-7 w-36" />
         <Skeleton className="h-9 w-full" />
-        <Skeleton className="size-8" />
+        <Skeleton className="size-9 sm:size-8" />
       </div>
       <div className="public-songbook-body">
         <div className="public-songbook-nav">

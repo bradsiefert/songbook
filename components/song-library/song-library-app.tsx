@@ -134,8 +134,8 @@ export function SongLibraryApp() {
   );
   const hasUnpublishedChanges = Boolean(
     selectedSong &&
-      publishedReady &&
-      hasPublishableChanges(selectedSong, publishedSongs[selectedSong.id]),
+    publishedReady &&
+    hasPublishableChanges(selectedSong, publishedSongs[selectedSong.id]),
   );
   const canPublishChart = Boolean(
     selectedSong && (!publishedReady || hasUnpublishedChanges),
@@ -687,10 +687,7 @@ export function SongLibraryApp() {
       updateSong({ ...song, collectionIds });
     },
     onReorderSongbooks: (orderedSongbookIds: string[]) => {
-      const next = reorderSongbooks(
-        getLibrarySnapshot(),
-        orderedSongbookIds,
-      );
+      const next = reorderSongbooks(getLibrarySnapshot(), orderedSongbookIds);
       setLibraryState(next);
       void syncPublishedCollections(next.collections);
     },

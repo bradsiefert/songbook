@@ -125,6 +125,14 @@ export function normalizeKey(key: string): string {
   return key.trim().replace("♯", "#").replace("♭", "b")
 }
 
+const KEY_CHANGE_SPLIT = /\s*(?:→|->|=>)\s*/
+
+export function startingKeyLabel(key: string): string {
+  const trimmed = key.trim()
+  const first = trimmed.split(KEY_CHANGE_SPLIT)[0]?.trim()
+  return first || trimmed
+}
+
 export function parseKey(key: string): {
   tonic: string
   accidental: "" | "#" | "b"

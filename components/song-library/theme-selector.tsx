@@ -55,7 +55,11 @@ function ThemeIcon({ theme }: { theme: ThemeOption }) {
   }
 }
 
-export function ThemeSelector() {
+export function ThemeSelector({
+  size = "icon-sm",
+}: {
+  size?: "icon" | "icon-sm";
+}) {
   const { theme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
     subscribeMounted,
@@ -68,7 +72,7 @@ export function ThemeSelector() {
     <div className="theme-selector">
       <Menu>
         <MenuTrigger
-          render={<Button size="icon-sm" variant="outline" aria-label="Theme" />}
+          render={<Button size={size} variant="outline" aria-label="Theme" />}
         >
           <ThemeIcon theme={current} />
         </MenuTrigger>
