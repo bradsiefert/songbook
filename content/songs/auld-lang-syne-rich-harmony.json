@@ -1,9 +1,8 @@
 {
   "id": "auld-lang-syne-rich-harmony",
-  "title": "Auld Lang Syne (Richer Harmony)",
+  "title": "Auld Lang Syne",
   "artist": "Traditional (arr. Rich Harmony)",
   "collectionIds": [
-    "family-singalong",
     "potluck"
   ],
   "key": "F",
@@ -11,6 +10,9 @@
   "bpm": "78",
   "sourceLabel": "Ultimate Guitar (ver 5, transposed G to F); Piano String Theory",
   "sourceUrl": "https://tabs.ultimate-guitar.com/tab/misc-traditional/auld-lang-syne-chords-1203232",
+  "youtubeUrl": "",
+  "appleMusicUrl": "",
+  "spotifyUrl": "",
   "sections": [
     {
       "label": "[Intro]",
