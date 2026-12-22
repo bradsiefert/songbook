@@ -52,7 +52,6 @@ import {
   toggleFavorite,
   transposeByStep,
   transposeToKey,
-  unpublishedSongs,
 } from "@/lib/library/ops";
 import {
   getLibraryServerSnapshot,
@@ -77,14 +76,10 @@ import type {
 } from "@/lib/library/types";
 import { useNarrowViewport } from "@/lib/use-narrow-viewport";
 import {
-  downloadPdf,
-  exportSongPdf,
-  loadBrowserChartFonts,
-} from "@/lib/pdf/export-chart";
-import {
   hasPublishableChanges,
   songForPublish,
 } from "@/lib/published/song-publish";
+import { unpublishedSongs } from "@/lib/published/unpublished-songs";
 
 export function SongLibraryApp() {
   const library = useSyncExternalStore(
@@ -619,6 +614,8 @@ export function SongLibraryApp() {
     }
     setExporting(true);
     try {
+      const { downloadPdf, exportSongPdf, loadBrowserChartFonts } =
+        await import("@/lib/pdf/export-chart");
       const fonts = await loadBrowserChartFonts();
       const bytes = await exportSongPdf(
         { ...selectedSong, cowboyChords: false },

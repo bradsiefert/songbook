@@ -8,12 +8,7 @@ import {
 } from "@/lib/import/source";
 import type { ChartParseOptions, ChartParseResult } from "@/lib/import/types";
 
-export const IMPORT_FILE_ACCEPT = {
-  "application/pdf": [".pdf"],
-  "text/html": [".html", ".htm"],
-  "application/vnd.apple.pages": [".pages"],
-  "application/x-iwork-pages-sffpages": [".pages"],
-} as const;
+export { IMPORT_FILE_ACCEPT } from "@/lib/import/accept";
 
 function extensionOf(filename: string): string {
   const match = /\.([^.]+)$/.exec(filename.toLowerCase());

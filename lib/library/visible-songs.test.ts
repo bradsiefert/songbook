@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   librarySongsMatchingQuery,
   songsInEditorView,
-  stepSongId,
 } from "@/lib/library/visible-songs";
+import { stepSongId } from "@/lib/library/step-song";
 import type { Collection, Song } from "@/lib/library/types";
 
 const collections: Collection[] = [

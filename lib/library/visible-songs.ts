@@ -1,5 +1,6 @@
-import { unpublishedSongs } from "@/lib/library/ops";
 import { songMatches } from "@/lib/library/search";
+import { stepSongId } from "@/lib/library/step-song";
+import { unpublishedSongs } from "@/lib/published/unpublished-songs";
 import {
   FAVORITES_COLLECTION_ID,
   UNPUBLISHED_COLLECTION_ID,
@@ -52,22 +53,4 @@ export function songsInEditorView(
   );
 }
 
-export function stepSongId(
-  songs: Song[],
-  selectedSongId: string | null,
-  step: -1 | 1,
-): string | null {
-  if (songs.length === 0) {
-    return null;
-  }
-  if (!selectedSongId) {
-    return step === 1 ? songs[0].id : songs[songs.length - 1].id;
-  }
-
-  const index = songs.findIndex((song) => song.id === selectedSongId);
-  if (index < 0) {
-    return step === 1 ? songs[0].id : songs[songs.length - 1].id;
-  }
-
-  return songs[index + step]?.id ?? selectedSongId;
-}
+export { stepSongId };

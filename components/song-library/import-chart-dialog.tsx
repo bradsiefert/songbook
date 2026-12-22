@@ -16,8 +16,8 @@ import {
 } from "@/components/ui/dialog";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { IMPORT_FILE_ACCEPT } from "@/lib/import/accept";
 import { chartHasReadableContent } from "@/lib/import/chart-text";
-import { parseChartFile, IMPORT_FILE_ACCEPT } from "@/lib/import/file";
 import { parseHtmlChart } from "@/lib/import/html";
 import { findMatchingSong } from "@/lib/import/match";
 import { sourceLabelFromUrl } from "@/lib/import/source";
@@ -87,6 +87,7 @@ export function ImportChartDialog({
     setError(null);
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
+      const { parseChartFile } = await import("@/lib/import/file");
       showResult(await parseChartFile(file.name, bytes));
     } catch (caught) {
       setResult(null);

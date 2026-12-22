@@ -17,7 +17,6 @@ import type {
   LibraryState,
   Song,
 } from "@/lib/library/types";
-import { hasPublishableChanges } from "@/lib/published/song-publish";
 
 function cloneSections(sections: ChartSection[]): ChartSection[] {
   return sections.map((section) => ({
@@ -246,15 +245,6 @@ export function collectionIdsForNewSong(collectionId: string | null): string[] {
     return [];
   }
   return [collectionId];
-}
-
-export function unpublishedSongs(
-  songs: Song[],
-  publishedById: Readonly<Record<string, Song>>,
-): Song[] {
-  return songs.filter((song) =>
-    hasPublishableChanges(song, publishedById[song.id]),
-  );
 }
 
 export function createCollection(name: string): Collection {

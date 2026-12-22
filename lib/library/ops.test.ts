@@ -7,9 +7,9 @@ import {
   renameCollection,
   reorderSongbooks,
   transposeByStep,
-  unpublishedSongs,
   viewSections,
 } from "@/lib/library/ops";
+import { unpublishedSongs } from "@/lib/published/unpublished-songs";
 import { SONG_DETAIL_DEFAULTS } from "@/lib/library/song-defaults";
 import type { LibraryState, Song } from "@/lib/library/types";
 

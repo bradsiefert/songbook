@@ -59,7 +59,7 @@ import {
   SEARCH_FOCUS_EVENT,
   focusSearchField,
 } from "@/lib/keyboard/search-focus";
-import { unpublishedSongs } from "@/lib/library/ops";
+import { unpublishedSongs } from "@/lib/published/unpublished-songs";
 import { librarySongsMatchingQuery } from "@/lib/library/visible-songs";
 import {
   FAVORITES_COLLECTION_ID,
@@ -240,8 +240,9 @@ function SongGroup({
     getTreeStateServerSnapshot,
   );
   const open = treeIsOpen(treeState, treeId);
+  const sortable = dragHandleRef !== undefined;
   const hasCollectionActions = Boolean(
-    onRenameCollection || onDeleteCollection || dragHandleRef,
+    onRenameCollection || onDeleteCollection || sortable,
   );
   const panelOpen = collapseSongs ? false : forceOpen || open;
   const groupIcon = panelOpen && iconOpen ? iconOpen : icon;
@@ -260,12 +261,12 @@ function SongGroup({
         className={cn(
           "library-group-row",
           hasCollectionActions && "collection-row",
-          dragHandleRef && "collection-row-sortable",
+          sortable && "collection-row-sortable",
           isDragging && "collection-row-dragging",
         )}
       >
         <div className="library-group-leading">
-          {dragHandleRef ? (
+          {sortable ? (
             <button
               type="button"
               ref={dragHandleRef}
