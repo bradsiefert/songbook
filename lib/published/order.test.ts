@@ -38,10 +38,6 @@ function song(
 describe("orderedPublishedSongs", () => {
   it("lists each song once in title order", () => {
     const ordered = orderedPublishedSongs({
-      collections: [
-        { id: "family-singalong", name: "Family Songbook" },
-        { id: "potluck", name: "Potluck" },
-      ],
       songs: [
         song("orphan", [], "Zebra"),
         song("shared", ["family-singalong", "potluck"], "Alpha"),

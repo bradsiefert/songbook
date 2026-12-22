@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { bundledSongFromChart, songFileName } from "@/lib/published/files";
 import {
+  readPublishedSongList,
+  readPublishedSongView,
+} from "@/lib/published/catalog";
+import { bundledSongFromChart, songFileName } from "@/lib/published/files";
+import { hydratePublicSong } from "@/lib/published/public-song";
+import {
+  clonePublicSong,
   hasPublishableChanges,
+  publishedSongSummary,
   songForPublish,
   withProjectListenLinks,
 } from "@/lib/published/song-publish";
@@ -89,5 +96,58 @@ describe("published catalog helpers", () => {
       sections: [{ id: "verse", label: "[Verse]", lines: ["G", "Changed"] }],
     };
     expect(hasPublishableChanges(edited, published)).toBe(true);
+  });
+
+  it("omits chart sections from list summaries", () => {
+    const summary = publishedSongSummary(song);
+    expect(summary).toEqual({
+      id: "nine-to-five",
+      title: "9 to 5",
+      artist: "Dolly Parton",
+      collectionIds: ["family-singalong", "favorites"],
+      key: "G",
+    });
+    expect("sections" in summary).toBe(false);
+    expect("originalSections" in summary).toBe(false);
+  });
+
+  it("drops originalSections from the public song payload", () => {
+    const published = clonePublicSong(song);
+    expect(published.sections[0]?.lines[0]).toBe("G");
+    expect(published.originalSections).toEqual([]);
+    expect(hydratePublicSong(published).originalSections[0]?.lines[0]).toBe(
+      "G",
+    );
+  });
+});
+
+describe("published catalog readers", () => {
+  it("serves a slim song list without chart sections", async () => {
+    const list = await readPublishedSongList();
+    expect(list.songs.length).toBeGreaterThan(0);
+    expect(list.songs.every((item) => !("sections" in item))).toBe(true);
+    expect(list.songs[0]).toEqual(
+      expect.objectContaining({
+        id: expect.any(String),
+        title: expect.any(String),
+        artist: expect.any(String),
+        collectionIds: expect.any(Array),
+        key: expect.any(String),
+      }),
+    );
+  });
+
+  it("serves one song and neighbor titles", async () => {
+    const view = await readPublishedSongView("nine-to-five");
+    expect(view?.song.id).toBe("nine-to-five");
+    expect(view?.song.sections.length).toBeGreaterThan(0);
+    expect(view?.song.originalSections).toEqual([]);
+    expect(view?.neighbors.some((item) => item.id === "nine-to-five")).toBe(
+      true,
+    );
+    expect(view?.neighbors[0]).toEqual({
+      id: expect.any(String),
+      title: expect.any(String),
+    });
   });
 });

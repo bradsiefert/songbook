@@ -2,6 +2,7 @@ import { BUNDLED_SONGS } from "@/content/songs";
 import { SEED_SONGS } from "@/lib/library/seed";
 import { songDetailFields } from "@/lib/library/song-defaults";
 import type { Song } from "@/lib/library/types";
+import type { PublishedSongSummary } from "@/lib/published/types";
 
 const PROJECT_LISTEN_LINKS = new Map(
   [...SEED_SONGS, ...BUNDLED_SONGS].map((song) => [
@@ -28,23 +29,40 @@ export function withProjectListenLinks(song: Song): Song {
   };
 }
 
+export function publishedSongSummary(song: Song): PublishedSongSummary {
+  return {
+    id: song.id,
+    title: song.title,
+    artist: song.artist,
+    collectionIds: [...song.collectionIds],
+    key: song.key,
+  };
+}
+
+function cloneSections(sections: Song["sections"]): Song["sections"] {
+  return sections.map((section) => ({
+    ...section,
+    lines: [...section.lines],
+  }));
+}
+
 export function clonePublishedSong(song: Song): Song {
   const detail = songDetailFields(song as unknown as Record<string, unknown>);
   return withProjectListenLinks({
     ...song,
     ...detail,
     collectionIds: [...song.collectionIds],
-    sections: song.sections.map((section) => ({
-      ...section,
-      lines: [...section.lines],
-    })),
-    originalSections: (song.originalSections ?? song.sections).map(
-      (section) => ({
-        ...section,
-        lines: [...section.lines],
-      }),
-    ),
+    sections: cloneSections(song.sections),
+    originalSections: cloneSections(song.originalSections ?? song.sections),
   });
+}
+
+export function clonePublicSong(song: Song): Song {
+  const cloned = clonePublishedSong(song);
+  return {
+    ...cloned,
+    originalSections: [],
+  };
 }
 
 export function songForPublish(song: Song): Song {

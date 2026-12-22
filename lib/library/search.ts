@@ -1,7 +1,13 @@
-import type { Collection, Song } from "@/lib/library/types";
+import type { Collection } from "@/lib/library/types";
+
+export type SearchableSong = {
+  title: string;
+  artist: string;
+  collectionIds: string[];
+};
 
 export function songMatches(
-  song: Song,
+  song: SearchableSong,
   query: string,
   collections: Collection[],
 ): boolean {

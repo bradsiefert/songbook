@@ -2,7 +2,7 @@
 
 import { Search } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import {
   useDeferredValue,
   useEffect,
@@ -43,41 +43,45 @@ import {
   focusSearchField,
 } from "@/lib/keyboard/search-focus";
 import { songMatches } from "@/lib/library/search";
-import { publishedListHref } from "@/lib/published/list-params";
+import {
+  publishedListHref,
+  resolvedSongbookId,
+} from "@/lib/published/list-params";
 import {
   comparePublishedSongs,
   orderedPublishedSongs,
   songsInCollection,
 } from "@/lib/published/order";
-import type { PublishedCatalog } from "@/lib/published/types";
+import type { PublishedSongList } from "@/lib/published/types";
 
-export function PublicSongList({
-  catalog,
-  initialQuery,
-  initialBook,
-}: {
-  catalog: PublishedCatalog;
-  initialQuery: string;
-  initialBook: string;
-}) {
-  const router = useRouter();
+function listParamsFromSearch(
+  search: string,
+  collectionIds: readonly string[],
+): { query: string; bookId: string } {
+  const params = new URLSearchParams(search);
+  return {
+    query: params.get("q") ?? "",
+    bookId: resolvedSongbookId(params.get("book") ?? "", collectionIds),
+  };
+}
+
+export function PublicSongList({ catalog }: { catalog: PublishedSongList }) {
+  const searchParams = useSearchParams();
   const searchId = useId();
   const searchRef = useRef<HTMLInputElement>(null);
   const liveRef = useRef<HTMLParagraphElement>(null);
-  const [query, setQuery] = useState(initialQuery);
-  const [bookId, setBookId] = useState(initialBook);
-  const [seenQuery, setSeenQuery] = useState(initialQuery);
-  const [seenBook, setSeenBook] = useState(initialBook);
+  const collectionIds = useMemo(
+    () => catalog.collections.map((collection) => collection.id),
+    [catalog.collections],
+  );
+  const urlQuery = searchParams.get("q") ?? "";
+  const urlBook = resolvedSongbookId(
+    searchParams.get("book") ?? "",
+    collectionIds,
+  );
+  const [query, setQuery] = useState(urlQuery);
+  const [bookId, setBookId] = useState(urlBook);
   const deferredQuery = useDeferredValue(query);
-
-  if (initialQuery !== seenQuery) {
-    setSeenQuery(initialQuery);
-    setQuery(initialQuery);
-  }
-  if (initialBook !== seenBook) {
-    setSeenBook(initialBook);
-    setBookId(initialBook);
-  }
 
   const selectedBook = catalog.collections.find(
     (collection) => collection.id === bookId,
@@ -124,6 +128,19 @@ export function PublicSongList({
   }, [liveLabel]);
 
   useEffect(() => {
+    const syncFromLocation = () => {
+      const next = listParamsFromSearch(
+        window.location.search,
+        collectionIds,
+      );
+      setQuery(next.query);
+      setBookId(next.bookId);
+    };
+    window.addEventListener("popstate", syncFromLocation);
+    return () => window.removeEventListener("popstate", syncFromLocation);
+  }, [collectionIds]);
+
+  useEffect(() => {
     if (consumeSearchFocusPending()) {
       focusSearchField(searchRef.current);
     }
@@ -168,9 +185,11 @@ export function PublicSongList({
   const replaceList = (nextQuery: string, nextBook: string) => {
     setQuery(nextQuery);
     setBookId(nextBook);
-    router.replace(publishedListHref(nextQuery, nextBook), {
-      scroll: false,
-    });
+    window.history.replaceState(
+      window.history.state,
+      "",
+      publishedListHref(nextQuery, nextBook),
+    );
   };
 
   const emptyTitle = searching ? "No Songs Match" : "No Songs In This Songbook";

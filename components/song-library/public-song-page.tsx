@@ -10,7 +10,7 @@ import {
   ZoomOut,
 } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   useCallback,
   useEffect,
@@ -62,16 +62,12 @@ import {
   transposeByStep,
   transposeToKey,
 } from "@/lib/library/ops";
-import { stepSongId } from "@/lib/library/visible-songs";
+import { stepSongId } from "@/lib/library/step-song";
 import { CAPO_OPTIONS } from "@/lib/library/capo";
 import { clampCapo } from "@/lib/library/song-defaults";
 import type { Song } from "@/lib/library/types";
-import { orderedPublishedSongs } from "@/lib/published/order";
-import {
-  downloadPdf,
-  exportSongPdf,
-  loadBrowserChartFonts,
-} from "@/lib/pdf/export-chart";
+import { hydratePublicSong } from "@/lib/published/public-song";
+import type { PublishedSongNeighbor } from "@/lib/published/types";
 
 function isAccidentalPreference(value: string): value is AccidentalPreference {
   return value === "auto" || value === "sharp" || value === "flat";
@@ -132,35 +128,34 @@ function ZoomButton({
 
 export function PublicSongPage({
   publishedSong,
-  catalogSongs,
-  initialKey,
+  neighborSongs,
 }: {
   publishedSong: Song;
-  catalogSongs: Song[];
-  initialKey: string | null;
+  neighborSongs: PublishedSongNeighbor[];
 }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const publishedChart = useMemo(
+    () => hydratePublicSong(publishedSong),
+    [publishedSong],
+  );
+  const initialKey = searchParams.get("key");
   const [view, setView] = useState<"chart" | "lyrics">("chart");
   const [preference, setPreference] = useState<AccidentalPreference>("auto");
   const [song, setSong] = useState(() =>
-    applyVisitorKey(publishedSong, initialKey, "auto"),
+    applyVisitorKey(publishedChart, initialKey, "auto"),
   );
-  const [routeSongId, setRouteSongId] = useState(publishedSong.id);
-  const [routeKey, setRouteKey] = useState(initialKey);
+  const [routeSongId, setRouteSongId] = useState(publishedChart.id);
   const [zoom, setZoom] = useState(1);
   const [exporting, setExporting] = useState(false);
   const [announcement, setAnnouncement] = useState("");
 
-  if (publishedSong.id !== routeSongId) {
-    setRouteSongId(publishedSong.id);
-    setRouteKey(initialKey);
+  if (publishedChart.id !== routeSongId) {
+    setRouteSongId(publishedChart.id);
     setPreference("auto");
     setView("chart");
     setZoom(1);
-    setSong(applyVisitorKey(publishedSong, initialKey, "auto"));
-  } else if (initialKey !== routeKey) {
-    setRouteKey(initialKey);
-    setSong(applyVisitorKey(publishedSong, initialKey, preference));
+    setSong(applyVisitorKey(publishedChart, initialKey, "auto"));
   }
 
   const keyItems = [
@@ -180,26 +175,35 @@ export function PublicSongPage({
     requestAnimationFrame(() => setAnnouncement(message));
   };
 
+  const writeKey = useCallback(
+    (nextKey: string) => {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        songHref(publishedChart.id, nextKey, publishedChart.key),
+      );
+    },
+    [publishedChart.id, publishedChart.key],
+  );
+
   const commitSong = useCallback(
     (next: Song, nextPreference: AccidentalPreference = preference) => {
       setSong(next);
       setPreference(nextPreference);
-      router.replace(songHref(publishedSong.id, next.key, publishedSong.key), {
-        scroll: false,
-      });
+      writeKey(next.key);
       announce(`Key ${next.key}`);
     },
-    [preference, publishedSong.id, publishedSong.key, router],
+    [preference, writeKey],
   );
 
-  const neighborSongs = useMemo(
-    () =>
-      orderedPublishedSongs({
-        collections: [],
-        songs: catalogSongs,
-      }),
-    [catalogSongs],
-  );
+  useEffect(() => {
+    const syncFromLocation = () => {
+      const nextKey = new URLSearchParams(window.location.search).get("key");
+      setSong(applyVisitorKey(publishedChart, nextKey, preference));
+    };
+    window.addEventListener("popstate", syncFromLocation);
+    return () => window.removeEventListener("popstate", syncFromLocation);
+  }, [preference, publishedChart]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -212,10 +216,10 @@ export function PublicSongPage({
       if (key === "[" || key === "]") {
         const nextId = stepSongId(
           neighborSongs,
-          publishedSong.id,
+          publishedChart.id,
           key === "]" ? 1 : -1,
         );
-        if (!nextId || nextId === publishedSong.id) {
+        if (!nextId || nextId === publishedChart.id) {
           return;
         }
         event.preventDefault();
@@ -232,9 +236,9 @@ export function PublicSongPage({
       if (key === "r") {
         event.preventDefault();
         setPreference("auto");
-        setSong(cloneSong(publishedSong));
-        router.replace(`/songs/${publishedSong.id}`, { scroll: false });
-        announce(`Key ${publishedSong.key}`);
+        setSong(cloneSong(publishedChart));
+        writeKey(publishedChart.key);
+        announce(`Key ${publishedChart.key}`);
         return;
       }
 
@@ -253,11 +257,21 @@ export function PublicSongPage({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [commitSong, neighborSongs, preference, publishedSong, router, song]);
+  }, [
+    commitSong,
+    neighborSongs,
+    preference,
+    publishedChart,
+    router,
+    song,
+    writeKey,
+  ]);
 
   const handleExportPdf = async () => {
     setExporting(true);
     try {
+      const { downloadPdf, exportSongPdf, loadBrowserChartFonts } =
+        await import("@/lib/pdf/export-chart");
       const fonts = await loadBrowserChartFonts();
       const bytes = await exportSongPdf(song, fonts, preference);
       const safeName = song.title.replace(/[^\w.-]+/g, "-") || "chord-chart";
@@ -459,11 +473,9 @@ export function PublicSongPage({
                         variant="outline"
                         onClick={() => {
                           setPreference("auto");
-                          setSong(cloneSong(publishedSong));
-                          router.replace(`/songs/${publishedSong.id}`, {
-                            scroll: false,
-                          });
-                          announce(`Key ${publishedSong.key}`);
+                          setSong(cloneSong(publishedChart));
+                          writeKey(publishedChart.key);
+                          announce(`Key ${publishedChart.key}`);
                         }}
                       >
                         <RotateCcw />

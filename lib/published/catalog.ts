@@ -6,9 +6,15 @@ import {
   writePublishedCollections as savePublishedCollections,
   writePublishedSongs,
 } from "@/lib/published/files";
-import { clonePublishedSong } from "@/lib/published/song-publish";
+import {
+  clonePublicSong,
+  clonePublishedSong,
+  publishedSongSummary,
+} from "@/lib/published/song-publish";
+import { orderedPublishedSongs } from "@/lib/published/order";
 import type {
   PublishedCatalog,
+  PublishedSongList,
   PublishedSongView,
 } from "@/lib/published/types";
 
@@ -29,18 +35,33 @@ export async function readPublishedCatalog(): Promise<PublishedCatalog> {
   };
 }
 
-export async function readPublishedSong(
+export async function readPublishedSongList(): Promise<PublishedSongList> {
+  const [songs, collections] = await Promise.all([
+    readPublishedSongs(),
+    readPublishedCollections(),
+  ]);
+  return {
+    collections,
+    songs: orderedPublishedSongs({
+      songs: songs.map((song) => publishedSongSummary(song)),
+    }),
+  };
+}
+
+export async function readPublishedSongView(
   songId: string,
 ): Promise<PublishedSongView | null> {
-  const catalog = await readPublishedCatalog();
-  const song = catalog.songs.find((item) => item.id === songId);
+  const songs = await readPublishedSongs();
+  const song = songs.find((item) => item.id === songId);
   if (!song) {
     return null;
   }
+  const neighbors = orderedPublishedSongs({
+    songs: songs.map((item) => publishedSongSummary(item)),
+  }).map((item) => ({ id: item.id, title: item.title }));
   return {
-    song: clonePublishedSong(song),
-    collections: catalog.collections,
-    songs: catalog.songs,
+    song: clonePublicSong(song),
+    neighbors,
   };
 }
 

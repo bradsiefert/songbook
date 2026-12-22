@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import Loading from "@/app/songs/[songId]/loading";
 import { PublicSongPage } from "@/components/song-library/public-song-page";
 import {
-  readPublishedCatalog,
-  readPublishedSong,
+  listPublishedSongIds,
+  readPublishedSongView,
 } from "@/lib/published/catalog";
 
-function firstParam(value: string | string[] | undefined): string | null {
-  if (Array.isArray(value)) {
-    return value[0] ?? null;
-  }
-  return value ?? null;
-}
-
 export async function generateStaticParams() {
-  const catalog = await readPublishedCatalog();
-  return catalog.songs.map((song) => ({ songId: song.id }));
+  const songIds = await listPublishedSongIds();
+  return songIds.map((songId) => ({ songId }));
 }
 
 export async function generateMetadata({
@@ -24,7 +19,7 @@ export async function generateMetadata({
   params: Promise<{ songId: string }>;
 }): Promise<Metadata> {
   const { songId } = await params;
-  const view = await readPublishedSong(songId);
+  const view = await readPublishedSongView(songId);
   if (!view) {
     return { title: "Song Not Found · Brad's Songbook" };
   }
@@ -33,22 +28,20 @@ export async function generateMetadata({
 
 export default async function SongPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ songId: string }>;
-  searchParams: Promise<{ key?: string | string[] }>;
 }) {
   const { songId } = await params;
-  const view = await readPublishedSong(songId);
+  const view = await readPublishedSongView(songId);
   if (!view) {
     notFound();
   }
-  const query = await searchParams;
   return (
-    <PublicSongPage
-      publishedSong={view.song}
-      catalogSongs={view.songs}
-      initialKey={firstParam(query.key)}
-    />
+    <Suspense fallback={<Loading />}>
+      <PublicSongPage
+        publishedSong={view.song}
+        neighborSongs={view.neighbors}
+      />
+    </Suspense>
   );
 }
