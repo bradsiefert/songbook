@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyPublishedKey } from "@/lib/published/catalog";
+import { bundledSongFromChart, songFileName } from "@/lib/published/files";
 import {
   hasPublishableChanges,
   songForPublish,
@@ -11,7 +11,7 @@ const song: Song = {
   id: "nine-to-five",
   title: "9 to 5",
   artist: "Dolly Parton",
-  collectionIds: ["family-singalong"],
+  collectionIds: ["family-singalong", "favorites"],
   key: "G",
   originalKey: "F#",
   timeSignature: "4/4",
@@ -41,6 +41,17 @@ describe("published catalog helpers", () => {
     );
   });
 
+  it("writes a project song file from the original chart", () => {
+    const bundled = bundledSongFromChart(song);
+    expect(bundled.key).toBe("F#");
+    expect(bundled.collectionIds).toEqual(["family-singalong"]);
+    expect(bundled.sections[0]).toEqual({
+      label: "[Verse]",
+      lines: ["F#", "Line"],
+    });
+    expect(songFileName(bundled.id)).toBe("nine-to-five.json");
+  });
+
   it("fills empty listen links from project songs", () => {
     const filled = withProjectListenLinks({
       ...song,
@@ -57,15 +68,6 @@ describe("published catalog helpers", () => {
   it("keeps published listen links when they are already set", () => {
     const filled = withProjectListenLinks(song);
     expect(filled.youtubeUrl).toBe("https://www.youtube.com/watch?v=example");
-  });
-
-  it("applies the current published key", () => {
-    const next = applyPublishedKey(songForPublish(song), {
-      key: "G",
-      transposeOffset: 1,
-    });
-    expect(next.key).toBe("G");
-    expect(next.sections[0]?.lines[0]).toBe("G");
   });
 
   it("treats unpublished songs as publishable", () => {

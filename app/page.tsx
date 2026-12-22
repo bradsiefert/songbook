@@ -5,8 +5,6 @@ import {
   resolvedSongbookId,
 } from "@/lib/published/list-params";
 
-export const dynamic = "force-dynamic";
-
 export default async function HomePage({
   searchParams,
 }: {

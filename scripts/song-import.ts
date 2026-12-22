@@ -13,7 +13,7 @@ import { PAGES_PREVIEW_MISSING } from "../lib/import/pages";
 import { sourceLabelFromUrl } from "../lib/import/source";
 import { slugifySongTitle } from "../lib/import/to-song";
 import type { BundledSong, ChartParseResult } from "../lib/import/types";
-import { writeSongIndex } from "./write-song-index";
+import { writeSongIndex } from "../lib/songs/write-song-index";
 
 const execFileAsync = promisify(execFile);
 const SONGS_DIR = path.join(process.cwd(), "content/songs");

@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PublicSongPage } from "@/components/song-library/public-song-page";
-import { readPublishedSong } from "@/lib/published/catalog";
-
-export const dynamic = "force-dynamic";
+import {
+  readPublishedCatalog,
+  readPublishedSong,
+} from "@/lib/published/catalog";
 
 function firstParam(value: string | string[] | undefined): string | null {
   if (Array.isArray(value)) {
     return value[0] ?? null;
   }
   return value ?? null;
+}
+
+export async function generateStaticParams() {
+  const catalog = await readPublishedCatalog();
+  return catalog.songs.map((song) => ({ songId: song.id }));
 }
 
 export async function generateMetadata({

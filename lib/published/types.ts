@@ -1,10 +1,5 @@
 import type { Collection, Song } from "@/lib/library/types";
 
-export type PublishedKey = {
-  key: string;
-  transposeOffset: number;
-};
-
 export type PublishedCatalog = {
   collections: Collection[];
   songs: Song[];

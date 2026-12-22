@@ -18,7 +18,6 @@
     "@base-ui/react": "1.5.0",
     "@dnd-kit/helpers": "^0.5.4",
     "@dnd-kit/react": "^0.5.4",
-    "@netlify/blobs": "^11.1.15",
     "@pdf-lib/fontkit": "^1.1.1",
     "@phosphor-icons/react": "^2.1.10",
     "class-variance-authority": "^0.7.1",
