@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { KeyboardShortcuts } from "@/components/song-library/keyboard-shortcuts";
 import { ThemeProvider } from "@/components/theme-provider";
-import { inter, paperMono, sourceSans } from "@/app/fonts";
+import { sourceSans } from "@/app/fonts";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
@@ -24,13 +24,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={cn(
         "antialiased",
         "font-sans",
         sourceSans.variable,
-        inter.variable,
-        paperMono.variable,
       )}
     >
       <body>

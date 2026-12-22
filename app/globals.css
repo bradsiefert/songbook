@@ -145,7 +145,7 @@
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
   --font-heading: var(--font-sans);
-  --font-mono: var(--font-paper-mono);
+  --font-mono: var(--font-paper-mono, ui-monospace, monospace);
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
   --font-weight-normal: var(--font-weights-regular);
