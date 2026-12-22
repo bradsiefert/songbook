@@ -22,7 +22,9 @@ Do not rewrite Title Case labels into sentence case.
 
 ## Adding a song
 
-The live library is in the browser. To add a chart that survives another browser, write a project song file.
+The live library is in the browser. The public songbook is `content/songs`. Publish in the local editor writes those files. Publish to Site commits `content/songs` and `content/collections.json`, then pushes.
+
+To add a chart that survives another browser, write a project song file.
 
 ```bash
 pnpm song:import <file-or-url> --songbook family-singalong
@@ -52,7 +54,7 @@ Song files are `content/songs/<slug>.json`:
 }
 ```
 
-After writing or editing a song file by hand, run `pnpm song:index`. On load, the app inserts a bundled song when that id is new, and refreshes a stored bundled song when the project file has changed.
+After writing or editing a song file by hand, run `pnpm song:index`. On load, the app inserts a bundled song when that id is new, and refreshes a stored bundled song when the project file has changed. The public pages read the same project files.
 
 Accepted inputs: a `.pages` file, PDF, saved HTML page, or one `http`/`https` URL. On a Mac, a Pages file with no preview PDF is converted with `textutil`.
 
