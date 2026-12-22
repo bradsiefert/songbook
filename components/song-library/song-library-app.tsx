@@ -101,6 +101,7 @@ export function SongLibraryApp() {
   const [zoom, setZoom] = useState(1);
   const [exporting, setExporting] = useState(false);
   const [publishing, setPublishing] = useState(false);
+  const [publishingToSite, setPublishingToSite] = useState(false);
   const [publishedIds, setPublishedIds] = useState<string[]>([]);
   const [publishedSongs, setPublishedSongs] = useState<Record<string, Song>>(
     {},
@@ -172,23 +173,6 @@ export function SongLibraryApp() {
     setEditing(false);
     setEditSnapshot(null);
   };
-
-  const syncPublishedKey = useCallback(
-    async (song: Song) => {
-      if (!publishedIds.includes(song.id)) {
-        return;
-      }
-      await fetch(`/api/published/${song.id}/key`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          key: song.key,
-          transposeOffset: song.transposeOffset,
-        }),
-      });
-    },
-    [publishedIds],
-  );
 
   const syncPublishedTitle = useCallback(
     async (song: Song) => {
@@ -386,9 +370,6 @@ export function SongLibraryApp() {
           preference,
         );
         updateSong(next);
-        if (!editing) {
-          void syncPublishedKey(next);
-        }
         return;
       }
 
@@ -396,9 +377,6 @@ export function SongLibraryApp() {
         event.preventDefault();
         const next = resetTranspose(selectedSong, preference);
         updateSong(next);
-        if (!editing) {
-          void syncPublishedKey(next);
-        }
         return;
       }
 
@@ -446,7 +424,6 @@ export function SongLibraryApp() {
     preference,
     selectedSong,
     selectSong,
-    syncPublishedKey,
     visibleSongs,
   ]);
 
@@ -507,7 +484,7 @@ export function SongLibraryApp() {
       setPublishResult({
         status: "success",
         title: "Song Published",
-        message: `${selectedSong.title} is now on the public songbook.`,
+        message: `${selectedSong.title} is saved to the project song files.`,
       });
       setPublishDialogOpen(true);
     } catch {
@@ -571,8 +548,8 @@ export function SongLibraryApp() {
         title: "Songs Published",
         message:
           songsToPublish.length === 1
-            ? `${songsToPublish[0]?.title ?? "1 song"} is now on the public songbook.`
-            : `${songsToPublish.length} songs are now on the public songbook.`,
+            ? `${songsToPublish[0]?.title ?? "1 song"} is saved to the project song files.`
+            : `${songsToPublish.length} songs are saved to the project song files.`,
       });
       setPublishDialogOpen(true);
     } catch {
@@ -585,6 +562,54 @@ export function SongLibraryApp() {
       setPublishDialogOpen(true);
     } finally {
       setPublishing(false);
+    }
+  };
+
+  const handlePublishToSite = async () => {
+    setPublishingToSite(true);
+    try {
+      const response = await fetch("/api/published/site", { method: "POST" });
+      const payload: unknown = await response.json().catch(() => null);
+      if (!response.ok) {
+        const message =
+          payload &&
+          typeof payload === "object" &&
+          "error" in payload &&
+          typeof payload.error === "string"
+            ? payload.error
+            : "Could not publish to the site.";
+        setPublishResult({
+          status: "error",
+          title: "Publish Failed",
+          message,
+        });
+        setPublishDialogOpen(true);
+        return;
+      }
+
+      const committed =
+        payload &&
+        typeof payload === "object" &&
+        "committed" in payload &&
+        payload.committed === true;
+      setPublishResult({
+        status: "success",
+        title: "Published to Site",
+        message: committed
+          ? "Song files were committed and pushed. Netlify will rebuild the public songbook."
+          : "Song files were pushed. Netlify will rebuild the public songbook.",
+      });
+      setPublishDialogOpen(true);
+    } catch {
+      setPublishResult({
+        status: "error",
+        title: "Publish Failed",
+        message:
+          "Could not publish to the site. Check git and the network, then try again.",
+      });
+      setPublishDialogOpen(true);
+    } finally {
+      setPublishingToSite(false);
     }
   };
 
@@ -694,7 +719,10 @@ export function SongLibraryApp() {
     onPublishAll: () => {
       void handlePublishAll();
     },
-    publishing,
+    onPublishToSite: () => {
+      void handlePublishToSite();
+    },
+    publishing: publishing || publishingToSite,
     onRenameCollection: (collectionId: string) => {
       const collection = library.collections.find(
         (item) => item.id === collectionId,
@@ -750,7 +778,6 @@ export function SongLibraryApp() {
           onToggleEdit={() => {
             if (editing) {
               if (selectedSong) {
-                void syncPublishedKey(selectedSong);
                 void syncPublishedTitle(selectedSong);
               }
               finishEditing();
@@ -792,9 +819,6 @@ export function SongLibraryApp() {
             }
             const next = transposeByStep(selectedSong, step, preference);
             updateSong(next);
-            if (!editing) {
-              void syncPublishedKey(next);
-            }
           }}
           onTransposeToKey={(key) => {
             if (!selectedSong) {
@@ -802,9 +826,6 @@ export function SongLibraryApp() {
             }
             const next = transposeToKey(selectedSong, key, preference);
             updateSong(next);
-            if (!editing) {
-              void syncPublishedKey(next);
-            }
           }}
           onPreferenceChange={(nextPreference) => {
             if (!selectedSong) {
@@ -819,9 +840,6 @@ export function SongLibraryApp() {
             }
             const next = resetTranspose(selectedSong, preference);
             updateSong(next);
-            if (!editing) {
-              void syncPublishedKey(next);
-            }
           }}
           onSaveOriginalKey={() => {
             if (!selectedSong) {

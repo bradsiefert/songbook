@@ -395,6 +395,7 @@ export function LibrarySidebar({
   onRenameCollection,
   onDeleteCollection,
   onPublishAll,
+  onPublishToSite,
   publishing,
   className,
 }: {
@@ -425,6 +426,7 @@ export function LibrarySidebar({
   onRenameCollection: (collectionId: string) => void;
   onDeleteCollection: (collectionId: string) => void;
   onPublishAll: () => void;
+  onPublishToSite: () => void;
   publishing: boolean;
 }) {
   const searchId = useId();
@@ -557,6 +559,16 @@ export function LibrarySidebar({
             />
           </InputGroup>
         </search>
+        <Button
+          size="sm"
+          variant="outline"
+          className="w-full"
+          loading={publishing}
+          onClick={onPublishToSite}
+        >
+          <Upload />
+          Publish to Site
+        </Button>
         <Menu>
           <MenuTrigger
             render={<Button size="sm" variant="outline" className="w-full" />}
@@ -573,6 +585,10 @@ export function LibrarySidebar({
             <MenuItem onClick={onImportChart}>
               <Upload />
               Import Chart
+            </MenuItem>
+            <MenuItem onClick={onPublishToSite} disabled={publishing}>
+              <Upload />
+              Publish to Site
             </MenuItem>
             <MenuItem onClick={onNewSongbook}>
               <BookPlus />
@@ -702,9 +718,7 @@ export function LibrarySidebar({
                       onSelectSong={(songId) =>
                         onSelectSong(songId, collection.id)
                       }
-                      onEditSong={(songId) =>
-                        onEditSong(songId, collection.id)
-                      }
+                      onEditSong={(songId) => onEditSong(songId, collection.id)}
                       onDeleteSong={onDeleteSong}
                       onToggleFavorite={onToggleFavorite}
                       onToggleSongbook={onToggleSongbook}
@@ -737,9 +751,7 @@ export function LibrarySidebar({
                     if (
                       event.canceled ||
                       !nextOrder ||
-                      !nextOrder.some(
-                        (id, index) => id !== songbookIds[index],
-                      )
+                      !nextOrder.some((id, index) => id !== songbookIds[index])
                     ) {
                       return;
                     }
@@ -767,9 +779,7 @@ export function LibrarySidebar({
                           !selectedInSongs(collectionSongs)
                         }
                         collapseSongs={reorderingSongbooks}
-                        onSelectGroup={() =>
-                          onSelectCollection(collection.id)
-                        }
+                        onSelectGroup={() => onSelectCollection(collection.id)}
                         onSelectSong={(songId) =>
                           onSelectSong(songId, collection.id)
                         }

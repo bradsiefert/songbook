@@ -1,5 +1,4 @@
-import { cookies } from "next/headers";
-import { EDITOR_COOKIE, requestHasEditorAccess } from "@/lib/editor-auth";
+import { editorRunsLocally } from "@/lib/editor-local";
 import type { Collection } from "@/lib/library/types";
 import { writePublishedCollections } from "@/lib/published/catalog";
 
@@ -17,12 +16,8 @@ function isCollectionArray(value: unknown): value is Collection[] {
 }
 
 export async function POST(request: Request) {
-  const cookieStore = await cookies();
-  const allowed = await requestHasEditorAccess(
-    cookieStore.get(EDITOR_COOKIE)?.value,
-  );
-  if (!allowed) {
-    return Response.json({ error: "Editor access required." }, { status: 401 });
+  if (!editorRunsLocally()) {
+    return Response.json({ error: "Not found." }, { status: 404 });
   }
 
   let body: unknown;

@@ -1,10 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import {
-  EDITOR_COOKIE,
-  editorAuthRequired,
-  requestHasEditorAccess,
-} from "@/lib/editor-auth";
+import { editorRunsLocally } from "@/lib/editor-local";
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -14,34 +10,22 @@ export async function proxy(request: NextRequest) {
     pathname === "/api/import-url" ||
     pathname === "/api/published/publish" ||
     pathname === "/api/published/collections" ||
+    pathname === "/api/published/site" ||
     (pathname.startsWith("/api/published/") &&
       (pathname.endsWith("/key") || pathname.endsWith("/title")));
 
-  if (!needsEditor || pathname === "/editor/login") {
+  if (!needsEditor) {
     return NextResponse.next();
   }
 
-  if (!editorAuthRequired()) {
-    return NextResponse.next();
+  if (!editorRunsLocally()) {
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json({ error: "Not found." }, { status: 404 });
+    }
+    return new NextResponse("Not found.", { status: 404 });
   }
 
-  const allowed = await requestHasEditorAccess(
-    request.cookies.get(EDITOR_COOKIE)?.value,
-  );
-  if (allowed) {
-    return NextResponse.next();
-  }
-
-  if (pathname.startsWith("/api/")) {
-    return NextResponse.json(
-      { error: "Editor access required." },
-      { status: 401 },
-    );
-  }
-
-  const loginUrl = new URL("/editor/login", request.url);
-  loginUrl.searchParams.set("next", pathname);
-  return NextResponse.redirect(loginUrl);
+  return NextResponse.next();
 }
 
 export const config = {
@@ -51,6 +35,7 @@ export const config = {
     "/api/import-url",
     "/api/published/publish",
     "/api/published/collections",
+    "/api/published/site",
     "/api/published/:songId/key",
     "/api/published/:songId/title",
   ],

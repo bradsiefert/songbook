@@ -1,5 +1,4 @@
-import { cookies } from "next/headers";
-import { EDITOR_COOKIE, requestHasEditorAccess } from "@/lib/editor-auth";
+import { editorRunsLocally } from "@/lib/editor-local";
 import { publishSong, publishSongs } from "@/lib/published/catalog";
 import type { Collection, Song } from "@/lib/library/types";
 
@@ -30,12 +29,8 @@ function isCollectionArray(value: unknown): value is Collection[] {
 }
 
 export async function POST(request: Request) {
-  const cookieStore = await cookies();
-  const allowed = await requestHasEditorAccess(
-    cookieStore.get(EDITOR_COOKIE)?.value,
-  );
-  if (!allowed) {
-    return Response.json({ error: "Editor access required." }, { status: 401 });
+  if (!editorRunsLocally()) {
+    return Response.json({ error: "Not found." }, { status: 404 });
   }
 
   let body: unknown;
@@ -54,27 +49,42 @@ export async function POST(request: Request) {
       ? body.collections
       : [];
 
-  if ("songs" in body) {
-    if (!Array.isArray(body.songs) || !body.songs.every(isSong)) {
+  try {
+    if ("songs" in body) {
+      if (!Array.isArray(body.songs) || !body.songs.every(isSong)) {
+        return Response.json(
+          { error: "Send songs to publish." },
+          { status: 400 },
+        );
+      }
+      if (body.songs.length === 0) {
+        return Response.json(
+          { error: "No unpublished songs to publish." },
+          { status: 400 },
+        );
+      }
+      const published = await publishSongs(body.songs, collections);
+      return Response.json({ songs: published });
+    }
+
+    if (!("song" in body) || !isSong(body.song)) {
       return Response.json(
-        { error: "Send songs to publish." },
+        { error: "Send a song to publish." },
         { status: 400 },
       );
     }
-    if (body.songs.length === 0) {
-      return Response.json(
-        { error: "No unpublished songs to publish." },
-        { status: 400 },
-      );
-    }
-    const published = await publishSongs(body.songs, collections);
-    return Response.json({ songs: published });
-  }
 
-  if (!("song" in body) || !isSong(body.song)) {
-    return Response.json({ error: "Send a song to publish." }, { status: 400 });
+    const published = await publishSong(body.song, collections);
+    return Response.json({ song: published });
+  } catch (error) {
+    return Response.json(
+      {
+        error:
+          error instanceof Error
+            ? error.message
+            : "Could not publish that song.",
+      },
+      { status: 500 },
+    );
   }
-
-  const published = await publishSong(body.song, collections);
-  return Response.json({ song: published });
 }

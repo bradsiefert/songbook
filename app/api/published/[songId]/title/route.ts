@@ -1,17 +1,12 @@
-import { cookies } from "next/headers";
-import { EDITOR_COOKIE, requestHasEditorAccess } from "@/lib/editor-auth";
+import { editorRunsLocally } from "@/lib/editor-local";
 import { updatePublishedSongTitle } from "@/lib/published/catalog";
 
 export async function POST(
   request: Request,
   context: { params: Promise<{ songId: string }> },
 ) {
-  const cookieStore = await cookies();
-  const allowed = await requestHasEditorAccess(
-    cookieStore.get(EDITOR_COOKIE)?.value,
-  );
-  if (!allowed) {
-    return Response.json({ error: "Editor access required." }, { status: 401 });
+  if (!editorRunsLocally()) {
+    return Response.json({ error: "Not found." }, { status: 404 });
   }
 
   const { songId } = await context.params;

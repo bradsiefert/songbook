@@ -1,6 +1,11 @@
+import { editorRunsLocally } from "@/lib/editor-local";
 import { fetchImportPage } from "@/lib/import/fetch-page";
 
 export async function POST(request: Request) {
+  if (!editorRunsLocally()) {
+    return Response.json({ error: "Not found." }, { status: 404 });
+  }
+
   let body: unknown;
   try {
     body = await request.json();
