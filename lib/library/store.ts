@@ -4,6 +4,8 @@ import { createSeedLibrary, SEED_SONGS } from "@/lib/library/seed";
 import { loadLibrary, saveLibrary } from "@/lib/library/storage";
 import type { LibraryState } from "@/lib/library/types";
 
+const SAVE_DELAY_MS = 300;
+
 function withBundledSongs(library: LibraryState): LibraryState {
   return mergeBundledSongs(library, BUNDLED_SONGS, SEED_SONGS);
 }
@@ -11,12 +13,40 @@ function withBundledSongs(library: LibraryState): LibraryState {
 const serverSnapshot: LibraryState = withBundledSongs(createSeedLibrary());
 let current: LibraryState = serverSnapshot;
 let loaded = false;
+let saveTimer: ReturnType<typeof setTimeout> | null = null;
 const listeners = new Set<() => void>();
 
 function emit(): void {
   for (const listener of listeners) {
     listener();
   }
+}
+
+function flushSave(): void {
+  if (saveTimer !== null) {
+    clearTimeout(saveTimer);
+    saveTimer = null;
+  }
+  if (typeof window !== "undefined") {
+    saveLibrary(current);
+  }
+}
+
+function scheduleSave(): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+  if (saveTimer !== null) {
+    clearTimeout(saveTimer);
+  }
+  saveTimer = setTimeout(() => {
+    saveTimer = null;
+    saveLibrary(current);
+  }, SAVE_DELAY_MS);
+}
+
+if (typeof window !== "undefined") {
+  window.addEventListener("pagehide", flushSave);
 }
 
 export function subscribeLibrary(listener: () => void): () => void {
@@ -27,21 +57,13 @@ export function subscribeLibrary(listener: () => void): () => void {
 }
 
 export function getLibrarySnapshot(): LibraryState {
-  if (typeof window !== "undefined") {
-    if (!loaded) {
-      const loadedLibrary = loadLibrary();
-      current = withBundledSongs(loadedLibrary);
-      if (current !== loadedLibrary) {
-        saveLibrary(current);
-      }
-      loaded = true;
-    } else {
-      const merged = withBundledSongs(current);
-      if (merged !== current) {
-        current = merged;
-        saveLibrary(current);
-      }
+  if (typeof window !== "undefined" && !loaded) {
+    const loadedLibrary = loadLibrary();
+    current = withBundledSongs(loadedLibrary);
+    if (current !== loadedLibrary) {
+      saveLibrary(current);
     }
+    loaded = true;
   }
   return current;
 }
@@ -53,10 +75,10 @@ export function getLibraryServerSnapshot(): LibraryState {
 export function setLibraryState(
   next: LibraryState | ((current: LibraryState) => LibraryState),
 ): void {
-  current = typeof next === "function" ? next(getLibrarySnapshot()) : next;
+  const nextState =
+    typeof next === "function" ? next(getLibrarySnapshot()) : next;
+  current = withBundledSongs(nextState);
   loaded = true;
-  if (typeof window !== "undefined") {
-    saveLibrary(current);
-  }
+  scheduleSave();
   emit();
 }
