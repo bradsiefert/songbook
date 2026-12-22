@@ -21,13 +21,7 @@
       ]
     },
     {
-      "label": "[Verse 1]",
-      "lines": [
-        "| F | Gm7 | F/A | F/A | Bb | C | F | % |"
-      ]
-    },
-    {
-      "label": "[Chorus]",
+      "label": "[Chorus 1]",
       "lines": [
         "        Dm    Dm       Bb    Bb",
         "Hmm-hmm-hmm,   hmm-hmm-hmm",
@@ -42,13 +36,13 @@
       ]
     },
     {
-      "label": "[Post-Chorus]",
+      "label": "[Post]",
       "lines": [
         "| F | F | F | F |"
       ]
     },
     {
-      "label": "[Verse 2]",
+      "label": "[Verse]",
       "lines": [
         "F             Gm7           F/A     F/A",
         "Hmm, hmm-hmm, hmm, hmm-hmm, hmm-hmm",
@@ -61,7 +55,7 @@
       ]
     },
     {
-      "label": "[Chorus]",
+      "label": "[Chorus 2]",
       "lines": [
         "        Dm    Dm       Bb    Bb",
         "Hmm-hmm-hmm,   hmm-hmm-hmm",

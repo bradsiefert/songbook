@@ -61,19 +61,6 @@
       ]
     },
     {
-      "label": "[Chorus]",
-      "lines": [
-        "F                      C7",
-        "For auld lang syne, my dear,",
-        "F             Bb",
-        "For auld lang syne,",
-        "F     C     C7     A7",
-        "We'll tak a cup o' kindness yet,",
-        "    Dm7  Bb   C7",
-        "For auld lang syne."
-      ]
-    },
-    {
       "label": "[Verse 3]",
       "lines": [
         "F                        C7",
@@ -84,19 +71,6 @@
         "But we've wander'd mony a weary foot,",
         "    Dm7  Bb   C7",
         "Sin auld lang syne."
-      ]
-    },
-    {
-      "label": "[Chorus]",
-      "lines": [
-        "F                      C7",
-        "For auld lang syne, my dear,",
-        "F             Bb",
-        "For auld lang syne,",
-        "F     C     C7     A7",
-        "We'll tak a cup o' kindness yet,",
-        "    Dm7  Bb   C7",
-        "For auld lang syne."
       ]
     },
     {
@@ -113,19 +87,6 @@
       ]
     },
     {
-      "label": "[Chorus]",
-      "lines": [
-        "F                      C7",
-        "For auld lang syne, my dear,",
-        "F             Bb",
-        "For auld lang syne,",
-        "F     C     C7     A7",
-        "We'll tak a cup o' kindness yet,",
-        "    Dm7  Bb   C7",
-        "For auld lang syne."
-      ]
-    },
-    {
       "label": "[Verse 5]",
       "lines": [
         "F                             C7",
@@ -139,7 +100,7 @@
       ]
     },
     {
-      "label": "[Final Chorus]",
+      "label": "[Final]",
       "lines": [
         "F                      C7",
         "For auld lang syne, my dear,",

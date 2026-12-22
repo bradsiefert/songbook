@@ -74,7 +74,7 @@ export const FAMILY_CHARTS = [
         ],
       },
       {
-        label: "[Instrumental]",
+        label: "[Instr]",
         lines: ["  F#          F#/D#   F#/E   F#", "  Mmmmmmm..."],
       },
       {
@@ -187,7 +187,7 @@ export const FAMILY_CHARTS = [
         ],
       },
       {
-        label: "[Pre-Chorus]",
+        label: "[Pre 1]",
         lines: [
           "    Fm7                      Bb7",
           "Without a nickel to my name, hopped a bus, here I came",
@@ -234,7 +234,7 @@ export const FAMILY_CHARTS = [
         ],
       },
       {
-        label: "[Pre-Chorus]",
+        label: "[Pre 2]",
         lines: [
           "    Fm7                        Bb7",
           "And even when the answer's no, or when my money's running low",
@@ -244,23 +244,6 @@ export const FAMILY_CHARTS = [
           "And someday as I sing my song, a small-town kid'll come along",
           "Ebsus          Eb                G7",
           "That'll be the thing to push him on and go, go",
-        ],
-      },
-      {
-        label: "[Chorus]",
-        lines: [
-          "Ab                     Bb9              Ebmaj7",
-          "Climb these hills, I'm reaching for the heights",
-          "    Fm7             Bb7sus      Ebmaj7",
-          "And chasing all the lights that shine",
-          "    Cm(add4) Cm       Bb7",
-          "And when they let you down",
-          "    Cm(add4) Cm",
-          "You get up off the ground",
-          "Bb7 Cm(add4) Cm",
-          "The mornin' rolls around",
-          "    Bb7                 Ebmaj7 Eb6 G7",
-          "And it's another day of sun",
         ],
       },
       {
@@ -334,7 +317,7 @@ export const FAMILY_CHARTS = [
         ],
       },
       {
-        label: "[Chorus]",
+        label: "[Chorus 1]",
         lines: [
           "Am     G/B   C       G             Am   G/B",
           "Just hoe your own row and raise your own babies",
@@ -349,7 +332,7 @@ export const FAMILY_CHARTS = [
         ],
       },
       {
-        label: "[Instrumental]",
+        label: "[Instr]",
         lines: ["    C   F   C   F   G   C"],
       },
       {
@@ -366,7 +349,7 @@ export const FAMILY_CHARTS = [
         ],
       },
       {
-        label: "[Chorus]",
+        label: "[Chorus 2]",
         lines: [
           "Am     G/B   C       G             Am   G/B",
           "So hoe your own row and raise your own babies",
@@ -391,21 +374,6 @@ export const FAMILY_CHARTS = [
           "I wouldn't know about the rocks in your shoes",
           "    D7                         G               G7",
           "So I'll just do me and honey you can just do you",
-        ],
-      },
-      {
-        label: "[Chorus]",
-        lines: [
-          "Am     G/B   C       G             Am   G/B",
-          "So hoe your own row and raise your own babies",
-          "C                        G           Am   G/B",
-          "Smoke your own smoke and grow your own daisies",
-          "F             C         E7           Am   G/B",
-          "Mend your own fences and own your own crazy",
-          "C                          G             Am   G/B",
-          "Mind your own biscuits and life will be gravy",
-          "C                          G           C",
-          "Mind your own biscuits and life will be gravy",
         ],
       },
       {
@@ -497,36 +465,6 @@ export const FAMILY_CHARTS = [
         ],
       },
       {
-        label: "[Chorus]",
-        lines: [
-          "     Bb                               F",
-          "It's knowing that this can't go on forever",
-          "Bb                                  F          Csus4",
-          "Likely one of us will have to spend some days alone",
-          "Bb                            Dm/G",
-          "Maybe we'll get forty years together",
-          "Csus4                    Bb                   Dm/G  Csus4",
-          "But one day I'll be gone or one day you'll be gone",
-        ],
-      },
-      {
-        label: "[Interlude]",
-        lines: ["Dm/G  Am  Bb   Dm/G  Am  Bb", "Dm/G  F   Dm/G  F   Csus4"],
-      },
-      {
-        label: "[Chorus]",
-        lines: [
-          "     Bb                               F",
-          "It's knowing that this can't go on forever",
-          "Bb                                  F          Csus4",
-          "Likely one of us will have to spend some days alone",
-          "Bb                            Dm/G",
-          "Maybe we'll get forty years together",
-          "Csus4                    Bb                   Dm/G  Csus4",
-          "But one day I'll be gone or one day you'll be gone",
-        ],
-      },
-      {
         label: "[Outro]",
         lines: ["Dm/G  Am  Bb   Dm/G  Am  Bb"],
       },
@@ -570,7 +508,7 @@ export const FAMILY_CHARTS = [
         ],
       },
       {
-        label: "[Chorus]",
+        label: "[Chorus 1]",
         lines: [
           "Ab             Bb7                Eb              C7",
           "Someone in the crowd could be the one you need to know",
@@ -596,7 +534,7 @@ export const FAMILY_CHARTS = [
         ],
       },
       {
-        label: "[Instrumental]",
+        label: "[Instr 1]",
         lines: [
           "Eb   Eb   Fm7   Fm7  G7",
           "Cm   Cm/B   Cm/Bb   Cm/A",
@@ -606,7 +544,7 @@ export const FAMILY_CHARTS = [
         ],
       },
       {
-        label: "[Instrumental]",
+        label: "[Instr 2]",
         lines: [
           "Ab   Bb7   Eb   Cm",
           "Ab   Bb7   Cm",
@@ -631,7 +569,7 @@ export const FAMILY_CHARTS = [
         ],
       },
       {
-        label: "[Instrumental]",
+        label: "[Instr 3]",
         lines: [
           "Ab   Bb7   Eb   Cm",
           "Ab   Bb7   Cm   Cm",
@@ -640,7 +578,7 @@ export const FAMILY_CHARTS = [
         ],
       },
       {
-        label: "[Final Chorus]",
+        label: "[Final]",
         lines: [
           "Ab             Bb7                Eb              C7",
           "Someone in the crowd could be the one you need to know",
@@ -711,15 +649,6 @@ export const FAMILY_CHARTS = [
         ],
       },
       {
-        label: "[Chorus]",
-        lines: [
-          "A                  E7           F#m        D",
-          "Country roads, take me home, to the place I belong",
-          "A                   E             D             A",
-          "West Virginia, mountain mama, take me home, country roads",
-        ],
-      },
-      {
         label: "[Bridge]",
         lines: [
           "F#m          E/G#          A",
@@ -730,24 +659,6 @@ export const FAMILY_CHARTS = [
           "And drivin' down the road I get a feelin'",
           "        A                         E            E7",
           "That I should have been home yesterday, yesterday",
-        ],
-      },
-      {
-        label: "[Chorus]",
-        lines: [
-          "A                  E7           F#m        D",
-          "Country roads, take me home, to the place I belong",
-          "A                   E             D             A",
-          "West Virginia, mountain mama, take me home, country roads",
-        ],
-      },
-      {
-        label: "[Chorus]",
-        lines: [
-          "A                  E7           F#m        D",
-          "Country roads, take me home, to the place I belong",
-          "A                   E             D             A",
-          "West Virginia, mountain mama, take me home, country roads",
         ],
       },
       {

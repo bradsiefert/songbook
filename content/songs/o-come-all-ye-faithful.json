@@ -46,15 +46,6 @@
       ]
     },
     {
-      "label": "[Chorus]",
-      "lines": [
-        "C",
-        "O come let us adore Him, O come let us adore Him,",
-        " C  F       D/F#   G   Am   G     Am F      C    G           C",
-        "O come let      us  ad  -  ore Hi - m,   Christ, the Lord."
-      ]
-    },
-    {
       "label": "[Verse 3]",
       "lines": [
         "   C                     G7                   C        F    C    F     C    G",
@@ -66,16 +57,7 @@
       ]
     },
     {
-      "label": "[Chorus]",
-      "lines": [
-        "C",
-        "O come let us adore Him, O come let us adore Him,",
-        " C  F       D/F#   G   Am   G     Am F      C    G           C",
-        "O come let      us  ad  -  ore Hi - m,   Christ, the Lord."
-      ]
-    },
-    {
-      "label": "[Alternate Chorus]",
+      "label": "[Alt Chorus]",
       "lines": [
         "C",
         "For he alone is worthy (3x)   Christ, the Lord.",

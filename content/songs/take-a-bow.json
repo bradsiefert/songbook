@@ -15,7 +15,7 @@
   "spotifyUrl": "https://open.spotify.com/track/5oqukcHWfqq7HGjyKwLX1y",
   "sections": [
     {
-      "label": "[Intro] (chorus)",
+      "label": "[Intro]",
       "lines": [
         "| G# | A#m7 | D#7 | G# |",
         "| E  A#m7/D# | G# | E  A#m7/D# | G# |"
@@ -45,7 +45,7 @@
       ]
     },
     {
-      "label": "[Chorus]",
+      "label": "[Chorus 1]",
       "lines": [
         "                                                        G#",
         "      I've always been in love with you (always with you)",
@@ -101,7 +101,7 @@
       ]
     },
     {
-      "label": "[Chorus]",
+      "label": "[Chorus 2]",
       "lines": [
         "G#",
         "I've always been in love with you",

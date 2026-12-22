@@ -39,7 +39,7 @@
       ]
     },
     {
-      "label": "[Chorus]",
+      "label": "[Chorus 1]",
       "lines": [
         "Ab             Bb7                Eb              C7",
         "Someone in the crowd could be the one you need to know",
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "label": "[Instrumental]",
+      "label": "[Instr 1]",
       "lines": [
         "Eb   Eb   Fm7   Fm7  G7",
         "Cm   Cm/B   Cm/Bb   Cm/A",
@@ -75,7 +75,7 @@
       ]
     },
     {
-      "label": "[Instrumental]",
+      "label": "[Instr 2]",
       "lines": [
         "Ab   Bb7   Eb   Cm",
         "Ab   Bb7   Cm",
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "label": "[Instrumental]",
+      "label": "[Instr 3]",
       "lines": [
         "Ab   Bb7   Eb   Cm",
         "Ab   Bb7   Cm   Cm",
@@ -109,7 +109,7 @@
       ]
     },
     {
-      "label": "[Final Chorus]",
+      "label": "[Final]",
       "lines": [
         "Ab             Bb7                Eb              C7",
         "Someone in the crowd could be the one you need to know",

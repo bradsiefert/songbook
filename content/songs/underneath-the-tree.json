@@ -22,7 +22,7 @@
       ]
     },
     {
-      "label": "[Chorus]",
+      "label": "[Chorus 1]",
       "lines": [
         "Eb",
         "You're here where you should be",
@@ -60,34 +60,13 @@
       ]
     },
     {
-      "label": "[Pre-Chorus]",
+      "label": "[Pre 1]",
       "lines": [
         "    Am7b5    G#m6  G7  G/B   Cm",
         "But then one day everything changed",
         "Bb           F/A",
         "You're all I need",
         "Bb",
-        "Underneath the tree"
-      ]
-    },
-    {
-      "label": "[Chorus]",
-      "lines": [
-        "Eb",
-        "You're here where you should be",
-        "Gm7",
-        "Snow is falling as the carolers sing",
-        "Db",
-        "It just wasn't the same",
-        "Fm                 Abm   Bb7",
-        "Alone on Christmas day",
-        "Eb",
-        "Presents, what a beautiful sight",
-        "Gm7",
-        "Don't mean a thing if you ain't holding me tight",
-        "Db",
-        "You're all that I need",
-        "Fm             Abm     Bb7",
         "Underneath the tree"
       ]
     },
@@ -109,7 +88,7 @@
       ]
     },
     {
-      "label": "[Pre-Chorus]",
+      "label": "[Pre 2]",
       "lines": [
         "      Am7b5   G#m6        G7  G/B     Cm",
         "'Cause you are near and everything's clear",
@@ -120,28 +99,7 @@
       ]
     },
     {
-      "label": "[Chorus]",
-      "lines": [
-        "Eb",
-        "You're here where you should be",
-        "Gm7",
-        "Snow is falling as the carolers sing",
-        "Db",
-        "It just wasn't the same",
-        "Fm                 Abm   Bb7",
-        "Alone on Christmas day",
-        "Eb",
-        "Presents, what a beautiful sight",
-        "Gm7",
-        "Don't mean a thing if you ain't holding me tight",
-        "Db",
-        "You're all that I need",
-        "Fm             Abm     Bb7",
-        "Underneath the tree"
-      ]
-    },
-    {
-      "label": "[Saxophone Solo]",
+      "label": "[Solo]",
       "lines": [
         "| Eb | Gm7 | Db | Fm  Abm |",
         "| Eb | Gm7 | Db | Fm  Abm |"
@@ -159,7 +117,7 @@
       ]
     },
     {
-      "label": "[Chorus]",
+      "label": "[Chorus 2]",
       "lines": [
         "Eb",
         "You're here where you should be",

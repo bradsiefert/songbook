@@ -37,15 +37,6 @@
       ]
     },
     {
-      "label": "[Chorus]",
-      "lines": [
-        "  D    A7  D  Em7/D  D     D    A7  D  Em7/D  A",
-        "O come let us adore Him, O Come let us adore Him",
-        "D Em7  D/F#  G    Bm7   A/C#   D7   G      D    A      D",
-        "O come let   us   a  -  dore   H  - im, Chri - st the Lord"
-      ]
-    },
-    {
       "label": "[Verse 2]",
       "lines": [
         "D                 A        D    A   D    Em   D     A",
@@ -56,15 +47,6 @@
         "Glory to God,",
         "A    D   Bm   Em    A",
         "all glory in the highest"
-      ]
-    },
-    {
-      "label": "[Chorus]",
-      "lines": [
-        "  D    A7  D  Em7/D  D     D    A7  D  Em7/D  A",
-        "O come let us adore Him, O Come let us adore Him",
-        "D Em7  D/F#  G    Bm7   A/C#   D7   G      D    A      D",
-        "O come let   us   a  -  dore   H  - im, Chri - st the Lord"
       ]
     },
     {
@@ -81,16 +63,7 @@
       ]
     },
     {
-      "label": "[Chorus]",
-      "lines": [
-        "  D    A7  D  Em7/D  D     D    A7  D  Em7/D  A",
-        "O come let us adore Him, O Come let us adore Him",
-        "D Em7  D/F#  G    Bm7   A/C#   D7   G      D    A      D",
-        "O come let   us   a  -  dore   H  - im, Chri - st the Lord"
-      ]
-    },
-    {
-      "label": "[Alternate Chorus]",
+      "label": "[Alt Chorus]",
       "lines": [
         "For You alone are worthy, For You alone are worthy",
         "For You alone are worthy, Christ the Lord",

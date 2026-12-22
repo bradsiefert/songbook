@@ -44,7 +44,7 @@
       ]
     },
     {
-      "label": "[Pre-Chorus]",
+      "label": "[Pre]",
       "lines": [
         "C               G",
         "Sweet dreams of holly and ribbon",
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "label": "[Chorus]",
+      "label": "[Chorus 1]",
       "lines": [
         "G         C",
         "Under the mistletoe",
@@ -89,20 +89,7 @@
       ]
     },
     {
-      "label": "[Pre-Chorus]",
-      "lines": [
-        "C               G",
-        "Sweet dreams of holly and ribbon",
-        "Am",
-        "Mistakes are forgiven",
-        "    F                     D7",
-        "And everythin' is icy and blue",
-        "                            G",
-        "And you would be there too"
-      ]
-    },
-    {
-      "label": "[Chorus]",
+      "label": "[Chorus 2]",
       "lines": [
         "G         C",
         "Under the mistletoe",
@@ -138,7 +125,7 @@
       ]
     },
     {
-      "label": "[Chorus]",
+      "label": "[Chorus 3]",
       "lines": [
         "G                       C",
         "Under the mistletoe (To you)",

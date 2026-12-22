@@ -42,7 +42,7 @@
       ]
     },
     {
-      "label": "[Pre-Chorus]",
+      "label": "[Pre 1]",
       "lines": [
         "Em7                       A7                 Em9                    A7",
         "Dream about us together again, what I want us together again baby",
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "label": "[Interlude]",
+      "label": "[Interlude 1]",
       "lines": [
         "| Am | G | Am | G |",
         "G/A                   F7/G",
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "label": "[Pre-Chorus]",
+      "label": "[Pre 2]",
       "lines": [
         "Em7                       A7                 Em7                    A7",
         "Dream about us together again, what I want us together again baby",
@@ -105,20 +105,7 @@
       ]
     },
     {
-      "label": "[Chorus]",
-      "lines": [
-        "C      G/B       Am        Em/G       F",
-        "Everywhere I go every smile I see",
-        "     C/E     Dm7              F7/G            C   G/B",
-        "I know you are there smiling back at me.",
-        "          Am",
-        "Dancing in moonlight",
-        "Em/G      F             C/E       Dm7               F7/G     Am",
-        "I know you are free, 'cause I can see your star, shining down on me."
-      ]
-    },
-    {
-      "label": "[Interlude]",
+      "label": "[Interlude 2]",
       "lines": [
         "| Am | G | Am | G |",
         "G/A                   F7/G",
@@ -132,7 +119,7 @@
       ]
     },
     {
-      "label": "[Verse 5] (modulate up a minor third to Eb)",
+      "label": "[Eb]",
       "lines": [
         "Eb                 Bb/D                     Bbm/Db",
         "There are times when I look above and",
@@ -143,7 +130,7 @@
       ]
     },
     {
-      "label": "[Verse 6]",
+      "label": "[Verse 5]",
       "lines": [
         "Eb            Bb/D                        Bbm/Db               C7",
         "What I'd give just to hold you close as on earth in heaven we will be",
@@ -152,7 +139,7 @@
       ]
     },
     {
-      "label": "[Chorus]",
+      "label": "[Eb Chorus]",
       "lines": [
         "Eb    Bb/D       Cm        Gm/Bb      Ab",
         "Everywhere I go every smile I see",

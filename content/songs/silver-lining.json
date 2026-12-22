@@ -41,7 +41,7 @@
       ]
     },
     {
-      "label": "[Pre-Chorus]",
+      "label": "[Pre 1]",
       "lines": [
         "Dm7                  Am7",
         "And wear your silver lining",
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "label": "[Pre-Chorus]",
+      "label": "[Pre 2]",
       "lines": [
         "Dm7                  Am7",
         "And wear that silver lining",
@@ -99,24 +99,7 @@
       ]
     },
     {
-      "label": "[Chorus]",
-      "lines": [
-        "                Dm7",
-        "But if it's the drugs, the women, the wine, the weed",
-        "    Am7                         C",
-        "The love that took everything I own",
-        "             G      G6sus4",
-        "Just take it all, oh oh",
-        "    Dm7",
-        "And tell the ones you love you love them",
-        "Am7                           C",
-        "Teach only what you know, and oh",
-        "                   G",
-        "You better know it well"
-      ]
-    },
-    {
-      "label": "[Instrumental]",
+      "label": "[Instr]",
       "lines": [
         "| Dm7 | Fmaj7 | C | C |",
         "| Dm7 | Fmaj7 | C | C |",

@@ -51,12 +51,6 @@
       ]
     },
     {
-      "label": "[Instrumental]",
-      "lines": [
-        "| Bbmaj7 | Am7 | Gm7 | Bb/C | Fmaj7 |"
-      ]
-    },
-    {
       "label": "[Verse 2]",
       "lines": [
         "Fmaj7",
@@ -78,23 +72,14 @@
       ]
     },
     {
-      "label": "[Chorus]",
-      "lines": [
-        "         Fmaj7    B7#5  Bbmaj7",
-        "And this Christmas will be",
-        " Eb7           Am7      Dm7   Bm7b5",
-        "A very special Christmas for me"
-      ]
-    },
-    {
-      "label": "[Post-Chorus]",
+      "label": "[Post]",
       "lines": [
         "Bbmaj7    Am7    Gm7    Bb/C   Fmaj7",
         "Shake a hand, shake a hand now"
       ]
     },
     {
-      "label": "[Instrumental]",
+      "label": "[Instr]",
       "lines": [
         "| Fmaj7 | Dm7 | Ebmaj9 |",
         "| Ebmaj7 | Dm7 | Bb/C |",
@@ -109,15 +94,6 @@
         "Fireside is blazing bright,",
         "        Gm7                  Bb/C",
         "We're caroling through the night"
-      ]
-    },
-    {
-      "label": "[Chorus]",
-      "lines": [
-        "         Fmaj7    B7#5  Bbmaj7",
-        "And this Christmas will be",
-        " Eb7           Am7      Dm7   Bm7b5",
-        "A very special Christmas for me"
       ]
     },
     {

@@ -34,7 +34,7 @@
       ]
     },
     {
-      "label": "[Pre-Chorus]",
+      "label": "[Pre]",
       "lines": [
         "B       Emaj7",
         "Ooh, ooh-ooh",
@@ -77,36 +77,6 @@
       ]
     },
     {
-      "label": "[Pre-Chorus]",
-      "lines": [
-        "B       Emaj7",
-        "Ooh, ooh-ooh",
-        "E    B/F#     B",
-        "Then it hits me",
-        "B       Emaj7",
-        "Ooh, ooh-ooh"
-      ]
-    },
-    {
-      "label": "[Chorus]",
-      "lines": [
-        "Emaj7           B     B/A#  G#m   B/F#        E  B/D#",
-        "It's officially Christmas and I'm officially yours",
-        "B/D# E          B/F#        B  B/A# G#m          B/F#     E  B/D#",
-        "I'm  officially wishin' for somethin' not in a store",
-        "E        B/F#      B     B/A#      G#m       B/F#",
-        "It's already December the snow's fallin' too",
-        "B/F#           E          B/D#        B/F#",
-        "Then all of a sudden, it's true",
-        "B/F#                       B  B/A# E     B/F#       B",
-        "It's officially Christmas, now that I'm with you",
-        "B     B/A#  G#m     B/F#",
-        "Ooh-ooh, ooh-ooh, ooh-ooh",
-        "E    B/D#  E   B/F#",
-        "Ooh-ooh, ooh"
-      ]
-    },
-    {
       "label": "[Bridge]",
       "lines": [
         "E                            F#",
@@ -118,7 +88,7 @@
       ]
     },
     {
-      "label": "[Chorus] (key change: Db)",
+      "label": "[Db]",
       "lines": [
         "F#maj7          C#    C#/C  A#m   C#/G#       F#  C#/F",
         "It's officially Christmas and I'm officially yours (Oh, baby, I'm yours)",
