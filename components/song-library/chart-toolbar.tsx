@@ -112,9 +112,9 @@ export function ChartToolbar({
   onZoomChange,
   onExportPdf,
   onExportJson,
-  canPublishChart,
   hasUnpublishedChanges,
   onPublishSong,
+  onGoHome,
 }: {
   song: Song | null;
   collections: Collection[];
@@ -137,9 +137,9 @@ export function ChartToolbar({
   onZoomChange: (zoom: number) => void;
   onExportPdf: () => void;
   onExportJson: () => void;
-  canPublishChart: boolean;
   hasUnpublishedChanges: boolean;
   onPublishSong: () => void;
+  onGoHome: () => void;
 }) {
   const keyItems = song
     ? [
@@ -163,10 +163,10 @@ export function ChartToolbar({
     >
       <div className="chart-toolbar-brand">
         <Link
-          href="/"
+          href="/editor"
           className="songbook-home-link"
           aria-label="Brad's Songbook"
-          transitionTypes={["nav-back"]}
+          onClick={onGoHome}
         >
           <SongbookMark className="size-5" />
         </Link>
@@ -200,7 +200,7 @@ export function ChartToolbar({
               </Button>
               {!editing && hasUnpublishedChanges ? (
                 <Badge variant="warning" size="lg">
-                  Unpublished Changes
+                  Unpublished
                 </Badge>
               ) : null}
               {editing ? (
@@ -405,12 +405,9 @@ export function ChartToolbar({
             Publish
           </MenuTrigger>
           <MenuPopup align="end">
-            <MenuItem
-              disabled={!song || publishing || !canPublishChart}
-              onClick={onPublishSong}
-            >
+            <MenuItem disabled={publishing} onClick={onPublishSong}>
               <Upload />
-              Publish Chart
+              Publish
             </MenuItem>
             <MenuItem disabled={!song || exporting} onClick={onExportPdf}>
               <FileDown />

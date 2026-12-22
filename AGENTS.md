@@ -22,7 +22,7 @@ Do not rewrite Title Case labels into sentence case.
 
 ## Adding a song
 
-The live library is in the browser. The public songbook is `content/songs`. Publish in the local editor writes those files. Publish to Site commits `content/songs` and `content/collections.json`, then pushes.
+The live library is in the browser. The public songbook is `content/songs`. Publish in the local editor writes those files, then commits `content/songs` and `content/collections.json` and pushes.
 
 To add a chart that survives another browser, write a project song file.
 

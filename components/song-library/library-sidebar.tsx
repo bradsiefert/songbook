@@ -396,8 +396,8 @@ export function LibrarySidebar({
   onRenameCollection,
   onDeleteCollection,
   onPublishAll,
-  onPublishToSite,
   publishing,
+  onGoHome,
   className,
 }: {
   collections: Collection[];
@@ -427,8 +427,8 @@ export function LibrarySidebar({
   onRenameCollection: (collectionId: string) => void;
   onDeleteCollection: (collectionId: string) => void;
   onPublishAll: () => void;
-  onPublishToSite: () => void;
   publishing: boolean;
+  onGoHome: () => void;
 }) {
   const searchId = useId();
   const searchRef = useRef<HTMLInputElement>(null);
@@ -524,9 +524,9 @@ export function LibrarySidebar({
       <div className="flex flex-col gap-2 p-3">
         <div className="library-brand">
           <Link
-            href="/"
+            href="/editor"
             className="flex items-center gap-2 px-1 text-sm font-medium"
-            transitionTypes={["nav-back"]}
+            onClick={onGoHome}
           >
             <SongbookMark className="size-5" />
             Brad&apos;s Songbook
@@ -560,16 +560,6 @@ export function LibrarySidebar({
             />
           </InputGroup>
         </search>
-        <Button
-          size="sm"
-          variant="outline"
-          className="w-full"
-          loading={publishing}
-          onClick={onPublishToSite}
-        >
-          <Upload />
-          Publish to Site
-        </Button>
         <Menu>
           <MenuTrigger
             render={<Button size="sm" variant="outline" className="w-full" />}
@@ -586,10 +576,6 @@ export function LibrarySidebar({
             <MenuItem onClick={onImportChart}>
               <Upload />
               Import Chart
-            </MenuItem>
-            <MenuItem onClick={onPublishToSite} disabled={publishing}>
-              <Upload />
-              Publish to Site
             </MenuItem>
             <MenuItem onClick={onNewSongbook}>
               <BookPlus />

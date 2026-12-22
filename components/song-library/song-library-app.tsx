@@ -63,6 +63,7 @@ import { exportLibraryJson } from "@/lib/library/storage";
 import { shouldIgnoreShortcut } from "@/lib/keyboard/guards";
 import { requestSearchFocus } from "@/lib/keyboard/search-focus";
 import { FAVORITES_COLLECTION_ID } from "@/lib/library/seed";
+import { ALL_SONGS_TREE_ID, setTreeOpen } from "@/lib/library/tree-state";
 import {
   librarySongsMatchingQuery,
   songsInEditorView,
@@ -96,7 +97,6 @@ export function SongLibraryApp() {
   const [zoom, setZoom] = useState(1);
   const [exporting, setExporting] = useState(false);
   const [publishing, setPublishing] = useState(false);
-  const [publishingToSite, setPublishingToSite] = useState(false);
   const [publishedIds, setPublishedIds] = useState<string[]>([]);
   const [publishedSongs, setPublishedSongs] = useState<Record<string, Song>>(
     {},
@@ -132,9 +132,6 @@ export function SongLibraryApp() {
     selectedSong &&
     publishedReady &&
     hasPublishableChanges(selectedSong, publishedSongs[selectedSong.id]),
-  );
-  const canPublishChart = Boolean(
-    selectedSong && (!publishedReady || hasUnpublishedChanges),
   );
   const visibleSongs = useMemo(() => {
     const matchingSongs = librarySongsMatchingQuery(
@@ -433,63 +430,108 @@ export function SongLibraryApp() {
     }
   };
 
-  const handlePublishSong = async () => {
-    if (!selectedSong) {
-      return;
+  const showPublishResult = (
+    status: "success" | "error",
+    title: string,
+    message: string,
+  ) => {
+    setPublishResult({ status, title, message });
+    setPublishDialogOpen(true);
+  };
+
+  const writePublishedSongs = async (songs: Song[]): Promise<string | null> => {
+    const response = await fetch("/api/published/publish", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(
+        songs.length === 1
+          ? { song: songs[0], collections: library.collections }
+          : { songs, collections: library.collections },
+      ),
+    });
+    const payload: unknown = await response.json().catch(() => null);
+    if (!response.ok) {
+      return payload &&
+        typeof payload === "object" &&
+        "error" in payload &&
+        typeof payload.error === "string"
+        ? payload.error
+        : songs.length === 1
+          ? "Could not publish that song."
+          : "Could not publish those songs.";
     }
 
-    setPublishing(true);
-    try {
-      const response = await fetch("/api/published/publish", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          song: selectedSong,
-          collections: library.collections,
-        }),
-      });
-      const payload: unknown = await response.json().catch(() => null);
-      if (!response.ok) {
-        const message =
+    setPublishedIds((current) => [
+      ...new Set([...current, ...songs.map((song) => song.id)]),
+    ]);
+    setPublishedSongs((current) => ({
+      ...current,
+      ...Object.fromEntries(
+        songs.map((song) => [song.id, songForPublish(song)]),
+      ),
+    }));
+    return null;
+  };
+
+  const pushPublishedSongs = async (): Promise<
+    { ok: true; committed: boolean } | { ok: false; message: string }
+  > => {
+    const response = await fetch("/api/published/site", { method: "POST" });
+    const payload: unknown = await response.json().catch(() => null);
+    if (!response.ok) {
+      return {
+        ok: false,
+        message:
           payload &&
           typeof payload === "object" &&
           "error" in payload &&
           typeof payload.error === "string"
             ? payload.error
-            : "Could not publish that song.";
-        setPublishResult({
-          status: "error",
-          title: "Publish Failed",
-          message,
-        });
-        setPublishDialogOpen(true);
+            : "Could not publish to the site.",
+      };
+    }
+
+    const committed =
+      payload !== null &&
+      typeof payload === "object" &&
+      "committed" in payload &&
+      payload.committed === true;
+
+    return { ok: true, committed };
+  };
+
+  const handlePublishSong = async () => {
+    setPublishing(true);
+    try {
+      if (selectedSong && (!publishedReady || hasUnpublishedChanges)) {
+        const writeError = await writePublishedSongs([selectedSong]);
+        if (writeError) {
+          showPublishResult("error", "Publish Failed", writeError);
+          return;
+        }
+      }
+
+      const siteResult = await pushPublishedSongs();
+      if (!siteResult.ok) {
+        showPublishResult("error", "Publish Failed", siteResult.message);
         return;
       }
 
-      const published = songForPublish(selectedSong);
-      setPublishedIds((current) =>
-        current.includes(selectedSong.id)
-          ? current
-          : [...current, selectedSong.id],
+      showPublishResult(
+        "success",
+        "Published",
+        selectedSong
+          ? `${selectedSong.title} is on the site. Netlify will rebuild the public songbook.`
+          : siteResult.committed
+            ? "Song files were committed and pushed. Netlify will rebuild the public songbook."
+            : "Song files were pushed. Netlify will rebuild the public songbook.",
       );
-      setPublishedSongs((current) => ({
-        ...current,
-        [selectedSong.id]: published,
-      }));
-      setPublishResult({
-        status: "success",
-        title: "Song Published",
-        message: `${selectedSong.title} is saved to the project song files.`,
-      });
-      setPublishDialogOpen(true);
     } catch {
-      setPublishResult({
-        status: "error",
-        title: "Publish Failed",
-        message:
-          "Could not publish that song. Check the connection and try again.",
-      });
-      setPublishDialogOpen(true);
+      showPublishResult(
+        "error",
+        "Publish Failed",
+        "Could not publish. Check git, the network, and try again.",
+      );
     } finally {
       setPublishing(false);
     }
@@ -503,108 +545,33 @@ export function SongLibraryApp() {
 
     setPublishing(true);
     try {
-      const response = await fetch("/api/published/publish", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          songs: songsToPublish,
-          collections: library.collections,
-        }),
-      });
-      const payload: unknown = await response.json().catch(() => null);
-      if (!response.ok) {
-        const message =
-          payload &&
-          typeof payload === "object" &&
-          "error" in payload &&
-          typeof payload.error === "string"
-            ? payload.error
-            : "Could not publish those songs.";
-        setPublishResult({
-          status: "error",
-          title: "Publish Failed",
-          message,
-        });
-        setPublishDialogOpen(true);
+      const writeError = await writePublishedSongs(songsToPublish);
+      if (writeError) {
+        showPublishResult("error", "Publish Failed", writeError);
         return;
       }
 
-      setPublishedIds((current) => [
-        ...new Set([...current, ...songsToPublish.map((song) => song.id)]),
-      ]);
-      setPublishedSongs((current) => ({
-        ...current,
-        ...Object.fromEntries(
-          songsToPublish.map((song) => [song.id, songForPublish(song)]),
-        ),
-      }));
-      setPublishResult({
-        status: "success",
-        title: "Songs Published",
-        message:
-          songsToPublish.length === 1
-            ? `${songsToPublish[0]?.title ?? "1 song"} is saved to the project song files.`
-            : `${songsToPublish.length} songs are saved to the project song files.`,
-      });
-      setPublishDialogOpen(true);
+      const siteResult = await pushPublishedSongs();
+      if (!siteResult.ok) {
+        showPublishResult("error", "Publish Failed", siteResult.message);
+        return;
+      }
+
+      showPublishResult(
+        "success",
+        "Published",
+        songsToPublish.length === 1
+          ? `${songsToPublish[0]?.title ?? "1 song"} is on the site. Netlify will rebuild the public songbook.`
+          : `${songsToPublish.length} songs are on the site. Netlify will rebuild the public songbook.`,
+      );
     } catch {
-      setPublishResult({
-        status: "error",
-        title: "Publish Failed",
-        message:
-          "Could not publish those songs. Check the connection and try again.",
-      });
-      setPublishDialogOpen(true);
+      showPublishResult(
+        "error",
+        "Publish Failed",
+        "Could not publish those songs. Check git, the network, and try again.",
+      );
     } finally {
       setPublishing(false);
-    }
-  };
-
-  const handlePublishToSite = async () => {
-    setPublishingToSite(true);
-    try {
-      const response = await fetch("/api/published/site", { method: "POST" });
-      const payload: unknown = await response.json().catch(() => null);
-      if (!response.ok) {
-        const message =
-          payload &&
-          typeof payload === "object" &&
-          "error" in payload &&
-          typeof payload.error === "string"
-            ? payload.error
-            : "Could not publish to the site.";
-        setPublishResult({
-          status: "error",
-          title: "Publish Failed",
-          message,
-        });
-        setPublishDialogOpen(true);
-        return;
-      }
-
-      const committed =
-        payload &&
-        typeof payload === "object" &&
-        "committed" in payload &&
-        payload.committed === true;
-      setPublishResult({
-        status: "success",
-        title: "Published to Site",
-        message: committed
-          ? "Song files were committed and pushed. Netlify will rebuild the public songbook."
-          : "Song files were pushed. Netlify will rebuild the public songbook.",
-      });
-      setPublishDialogOpen(true);
-    } catch {
-      setPublishResult({
-        status: "error",
-        title: "Publish Failed",
-        message:
-          "Could not publish to the site. Check git and the network, then try again.",
-      });
-      setPublishDialogOpen(true);
-    } finally {
-      setPublishingToSite(false);
     }
   };
 
@@ -640,6 +607,12 @@ export function SongLibraryApp() {
     anchor.download = "songbook.json";
     anchor.click();
     URL.revokeObjectURL(url);
+  };
+
+  const goEditorHome = () => {
+    setActiveCollectionId(null);
+    setQuery("");
+    setTreeOpen(ALL_SONGS_TREE_ID, true);
   };
 
   const sidebarProps = {
@@ -716,10 +689,8 @@ export function SongLibraryApp() {
     onPublishAll: () => {
       void handlePublishAll();
     },
-    onPublishToSite: () => {
-      void handlePublishToSite();
-    },
-    publishing: publishing || publishingToSite,
+    publishing,
+    onGoHome: goEditorHome,
     onRenameCollection: (collectionId: string) => {
       const collection = library.collections.find(
         (item) => item.id === collectionId,
@@ -855,11 +826,11 @@ export function SongLibraryApp() {
             void handleExportPdf();
           }}
           onExportJson={handleExportJson}
-          canPublishChart={canPublishChart}
           hasUnpublishedChanges={hasUnpublishedChanges}
           onPublishSong={() => {
             void handlePublishSong();
           }}
+          onGoHome={goEditorHome}
         />
 
         {selectedSong ? (
