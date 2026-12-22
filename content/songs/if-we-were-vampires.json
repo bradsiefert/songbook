@@ -1,0 +1,129 @@
+{
+  "id": "if-we-were-vampires",
+  "title": "If We Were Vampires",
+  "artist": "Jason Isbell and the 400 Unit",
+  "collectionIds": [
+    "family-singalong"
+  ],
+  "key": "F",
+  "timeSignature": "4/4",
+  "bpm": "97",
+  "sourceLabel": "Ultimate Guitar. Guitar: tune down 1 step, play G shapes",
+  "sourceUrl": "",
+  "youtubeUrl": "https://www.youtube.com/watch?v=fyiEJaf-IzE",
+  "appleMusicUrl": "https://music.apple.com/us/album/if-we-were-vampires/1216344634?i=1216344997",
+  "spotifyUrl": "https://open.spotify.com/track/69dos3DUWTLpU5yyZXGLvO",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "Dm/G  Am  Bb   Dm/G  Am  Bb",
+        "Dm/G  F   Dm/G  F   Csus4"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "             Dm/G         Am                Bb",
+        "It's not the long flowing dress that you're in",
+        "       Dm/G         Am          Bb",
+        "Or the light coming off of your skin",
+        "            Dm/G                       F",
+        "The fragile heart you protected for so long",
+        "       Dm/G                             F      Csus4",
+        "Or the mercy in your sense of right and wrong"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "              Dm/G             Am          Bb",
+        "It's not your hands, searching slow in the dark",
+        "        Dm/G          Am          Bb",
+        "Or your nails leaving love's watermark",
+        "             Dm/G                    F",
+        "It's not the way you talk me off the roof",
+        "     Dm/G                             F      Csus4",
+        "Your questions like directions to the truth"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "     Bb                               F",
+        "It's knowing that this can't go on forever",
+        "Bb                                  F          Csus4",
+        "Likely one of us will have to spend some days alone",
+        "Bb                            Dm/G",
+        "Maybe we'll get forty years together",
+        "Csus4                    Bb                   Dm/G  Csus4",
+        "But one day I'll be gone or one day you'll be gone"
+      ]
+    },
+    {
+      "label": "[Verse 3]",
+      "lines": [
+        "           Dm/G         Am          Bb",
+        "If we were vampires and death was a joke",
+        "        Dm/G       Am           Bb",
+        "We'd go out on the sidewalk and smoke",
+        "    Dm/G                              F",
+        "And laugh at all the lovers and their plans",
+        "  Dm/G                                F     Csus4",
+        "I wouldn't feel the need to hold your hand"
+      ]
+    },
+    {
+      "label": "[Verse 4]",
+      "lines": [
+        "      Dm/G         Am       Bb",
+        "Maybe time running out is a gift",
+        "          Dm/G          Am        Bb",
+        "I'll work hard 'til the end of my shift",
+        "   Dm/G                        F",
+        "To give you every second I can find",
+        "    Dm/G                          F     Csus4",
+        "And hope it isn't me who's left behind"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "     Bb                               F",
+        "It's knowing that this can't go on forever",
+        "Bb                                  F          Csus4",
+        "Likely one of us will have to spend some days alone",
+        "Bb                            Dm/G",
+        "Maybe we'll get forty years together",
+        "Csus4                    Bb                   Dm/G  Csus4",
+        "But one day I'll be gone or one day you'll be gone"
+      ]
+    },
+    {
+      "label": "[Interlude]",
+      "lines": [
+        "Dm/G  Am  Bb   Dm/G  Am  Bb",
+        "Dm/G  F   Dm/G  F   Csus4"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "     Bb                               F",
+        "It's knowing that this can't go on forever",
+        "Bb                                  F          Csus4",
+        "Likely one of us will have to spend some days alone",
+        "Bb                            Dm/G",
+        "Maybe we'll get forty years together",
+        "Csus4                    Bb                   Dm/G  Csus4",
+        "But one day I'll be gone or one day you'll be gone"
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        "Dm/G  Am  Bb   Dm/G  Am  Bb"
+      ]
+    }
+  ]
+}

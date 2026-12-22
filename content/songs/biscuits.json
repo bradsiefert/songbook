@@ -1,0 +1,120 @@
+{
+  "id": "biscuits",
+  "title": "Biscuits",
+  "artist": "Kacey Musgraves",
+  "collectionIds": [
+    "family-singalong"
+  ],
+  "key": "C",
+  "timeSignature": "4/4",
+  "bpm": "101",
+  "sourceLabel": "Ultimate Guitar (ver 3, 151); Chordify · Household chart — public chords, not official sheet",
+  "sourceUrl": "",
+  "youtubeUrl": "https://www.youtube.com/watch?v=E598KjYyBJI",
+  "appleMusicUrl": "https://music.apple.com/us/album/biscuits/1440872838?i=1440873238",
+  "spotifyUrl": "https://open.spotify.com/track/4Ykg6eWdX080gXOTswI90s",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "  F   C   F   C   (x2)"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "F                  C               F            C",
+        "Takin' down your neighbor won't take you any higher",
+        "F                     C              F              C",
+        "I burned my own damn finger pokin' someone else's fire",
+        "F                  C            E7           Am",
+        "I've never gotten taller makin' someone else feel small",
+        "        D7                          G              G7",
+        "If you ain't got nothin' nice to say don't say nothin' at all"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "Am     G/B   C       G             Am   G/B",
+        "Just hoe your own row and raise your own babies",
+        "C                        G           Am   G/B",
+        "Smoke your own smoke and grow your own daisies",
+        "F             C         E7           Am   G/B",
+        "Mend your own fences and own your own crazy",
+        "C                          G             Am   G/B",
+        "Mind your own biscuits and life will be gravy",
+        "C                          G           C",
+        " Mind your own biscuits and life will be gravy"
+      ]
+    },
+    {
+      "label": "[Instrumental]",
+      "lines": [
+        "    C   F   C   F   G   C"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "F           C               F                  C",
+        "Nobody's perfect, we've all lost and we've all lied",
+        "F                  C          F                C",
+        "Most of us have cheated, the rest of us have tried",
+        "F           C          E7              Am",
+        "The holiest of holies even slip from time to time",
+        "       D7                         G            G7",
+        "We've all got dirty laundry hangin' on the line"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "Am     G/B   C       G             Am   G/B",
+        "So hoe your own row and raise your own babies",
+        "C                        G           Am   G/B",
+        "Smoke your own smoke and grow your own daisies",
+        "F             C         E7           Am   G/B",
+        "Mend your own fences and own your own crazy",
+        "C                          G             Am   G/B",
+        "Mind your own biscuits and life will be gravy",
+        "C                          G           C",
+        "Mind your own biscuits and life will be gravy"
+      ]
+    },
+    {
+      "label": "[Bridge]",
+      "lines": [
+        "C   G/B  Am  G/C#  C           F            C",
+        "Pourin' salt in my sugar won't make yours any sweeter",
+        "F             C                     G",
+        "Pissin' in my yard ain't gonna make yours any greener",
+        "Am    G/B    C             F              C",
+        "I wouldn't know about the rocks in your shoes",
+        "    D7                         G               G7",
+        "So I'll just do me and honey you can just do you"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "Am     G/B   C       G             Am   G/B",
+        "So hoe your own row and raise your own babies",
+        "C                        G           Am   G/B",
+        "Smoke your own smoke and grow your own daisies",
+        "F             C         E7           Am   G/B",
+        "Mend your own fences and own your own crazy",
+        "C                          G             Am   G/B",
+        "Mind your own biscuits and life will be gravy",
+        "C                          G           C",
+        "Mind your own biscuits and life will be gravy"
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        "  F   C   F   C   G   C"
+      ]
+    }
+  ]
+}

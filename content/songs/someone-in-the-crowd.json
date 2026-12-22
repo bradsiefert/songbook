@@ -1,0 +1,129 @@
+{
+  "id": "someone-in-the-crowd",
+  "title": "Someone in the Crowd",
+  "artist": "Emma Stone, Callie Hernandez, Sonoya Mizuno & Jessica Rothe",
+  "collectionIds": [
+    "family-singalong"
+  ],
+  "key": "Eb",
+  "timeSignature": "4/4",
+  "bpm": "~128",
+  "sourceLabel": "Ultimate Guitar. Relative minor: C",
+  "sourceUrl": "",
+  "youtubeUrl": "https://www.youtube.com/watch?v=-62YbRZqxjs",
+  "appleMusicUrl": "https://music.apple.com/us/album/someone-in-the-crowd/1440863506?i=1440863809",
+  "spotifyUrl": "https://open.spotify.com/track/39ncDMVidHOeQgeC5anYZM",
+  "sections": [
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "Eb",
+        "You got the invitation, you got the right address",
+        "Eb",
+        "You need some medication? The answer's always yes",
+        "Fm                                                       Eb",
+        "A little chance encounter could be the one you've waited for",
+        "Just squeeze a bit more"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "Eb",
+        "Tonight we're on a mission, tonight's the casting call",
+        "Eb",
+        "This is the real audition, oh God help us all",
+        "Fm                                                       Eb",
+        "You make the right impression, then everybody knows your name",
+        "We're in the fast lane"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "Ab             Bb7                Eb              C7",
+        "Someone in the crowd could be the one you need to know",
+        "Ab                 Bb7              Eb      C7",
+        "The one to finally lift you off the ground",
+        "Ab             Bb7                  Eb                C7",
+        "Someone in the crowd could take you where you want to go",
+        "   Ab                 Bb7         Cm",
+        "If you're the someone ready to be found",
+        "Cm",
+        "Do what you need to do",
+        "          Ab",
+        "'Til they discover you",
+        "              Bb                      Cm",
+        "And make them more than you're seeing now",
+        "            Cm",
+        "So when the stars align",
+        "             Ab",
+        "I think I'll stay behind",
+        "             Bb",
+        "You've gotta go and find",
+        "That someone in the crowd"
+      ]
+    },
+    {
+      "label": "[Instrumental]",
+      "lines": [
+        "Eb   Eb   Fm7   Fm7  G7",
+        "Cm   Cm/B   Cm/Bb   Cm/A",
+        "Bb   Bb   Bb   Bb",
+        "Bb",
+        "That someone in the crowd"
+      ]
+    },
+    {
+      "label": "[Instrumental]",
+      "lines": [
+        "Ab   Bb7   Eb   Cm",
+        "Ab   Bb7   Cm",
+        "Ab   Bb7   Eb   Cm7",
+        "Ab   Bb7   Gm   Cm   Ab  Bb7  Gm  Cm",
+        "Cm   Cm   G7   C7   C7",
+        "C7   C7   C7   C7",
+        "Dm   Dm   Dm   G"
+      ]
+    },
+    {
+      "label": "[Chorus 2]",
+      "lines": [
+        "Ab                Bb7            Eb               C7",
+        "Is someone in the crowd the only thing you really see?",
+        "Ab                 Bb7                  Eb      C7",
+        "Watching while the world keeps spinning 'round",
+        "Ab                  Bb7                Eb            C7",
+        "Somewhere there's a place where I find who I'm gonna be",
+        "  Ab                    Bb7           Cm",
+        "A somewhere that's just waiting to be found"
+      ]
+    },
+    {
+      "label": "[Instrumental]",
+      "lines": [
+        "Ab   Bb7   Eb   Cm",
+        "Ab   Bb7   Cm   Cm",
+        "Ab   Bb7   Eb   Cm",
+        "Dm   G7   C"
+      ]
+    },
+    {
+      "label": "[Final Chorus]",
+      "lines": [
+        "Ab             Bb7                Eb              C7",
+        "Someone in the crowd could be the one you need to know",
+        "Ab                 Bb7              Eb      C7",
+        "The one to finally lift you off the ground",
+        "Ab             Bb7                  Eb                C7",
+        "Someone in the crowd could take you where you want to go",
+        "Ab             Bb7",
+        "Someone in the crowd will make you",
+        "Ab             Bb7",
+        "Someone in the crowd will take you",
+        "Eb              C7      Ab                Bb          Eb",
+        "Finally off the ground, with only someone ready to be found"
+      ]
+    }
+  ]
+}

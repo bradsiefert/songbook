@@ -1,0 +1,108 @@
+{
+  "id": "country-roads",
+  "title": "Take Me Home, Country Roads",
+  "artist": "John Denver",
+  "collectionIds": [
+    "family-singalong"
+  ],
+  "key": "A",
+  "timeSignature": "4/4",
+  "bpm": "82",
+  "sourceLabel": "Hooktheory; GuitarTuna; jerous; Acoustic Binder",
+  "sourceUrl": "",
+  "youtubeUrl": "https://www.youtube.com/watch?v=1vrEljMfXYo",
+  "appleMusicUrl": "https://music.apple.com/us/album/take-me-home-country-roads-original-version/511074105?i=511074294",
+  "spotifyUrl": "https://open.spotify.com/track/1wHtNNUcCYfCl7UEEzgm7H",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "  A     A/E     A"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "A              F#m",
+        "Almost heaven, West Virginia",
+        "E                         D            A",
+        "Blue Ridge Mountains, Shenandoah River",
+        "A                    F#m",
+        "Life is old there, older than the trees",
+        "E                              D               A",
+        "Younger than the mountains, growin' like a breeze"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "A                  E7           F#m        D",
+        "Country roads, take me home, to the place I belong",
+        "A                   E             D             A",
+        "West Virginia, mountain mama, take me home, country roads"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "A               F#m",
+        "All my memories gather 'round her",
+        "E               D                A",
+        "Miner's lady, stranger to blue water",
+        "A                 F#m",
+        "Dark and dusty, painted on the sky",
+        "E                         D              A",
+        "Misty taste of moonshine, teardrop in my eye"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "A                  E7           F#m        D",
+        "Country roads, take me home, to the place I belong",
+        "A                   E             D             A",
+        "West Virginia, mountain mama, take me home, country roads"
+      ]
+    },
+    {
+      "label": "[Bridge]",
+      "lines": [
+        "F#m          E/G#          A",
+        "I hear her voice in the mornin' hours she calls me",
+        "    D       A              E",
+        "The radio reminds me of my home far away",
+        "    F#m               G            D",
+        "And drivin' down the road I get a feelin'",
+        "        A                         E            E7",
+        "That I should have been home yesterday, yesterday"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "A                  E7           F#m        D",
+        "Country roads, take me home, to the place I belong",
+        "A                   E             D             A",
+        "West Virginia, mountain mama, take me home, country roads"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "A                  E7           F#m        D",
+        "Country roads, take me home, to the place I belong",
+        "A                   E             D             A",
+        "West Virginia, mountain mama, take me home, country roads"
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        "E                    A",
+        "Take me home, (down) country roads",
+        "E                    A",
+        "Take me home, (down) country roads"
+      ]
+    }
+  ]
+}

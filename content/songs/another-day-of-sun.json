@@ -1,0 +1,161 @@
+{
+  "id": "another-day-of-sun",
+  "title": "Another Day of Sun",
+  "artist": "La La Land Cast",
+  "collectionIds": [
+    "family-singalong"
+  ],
+  "key": "Eb",
+  "timeSignature": "4/4 (cut-time feel)",
+  "bpm": "126",
+  "sourceLabel": "Ultimate Guitar",
+  "sourceUrl": "",
+  "youtubeUrl": "https://www.youtube.com/watch?v=WxCz0UNUNeQ",
+  "appleMusicUrl": "https://music.apple.com/us/album/another-day-of-sun/1440863506?i=1440863663",
+  "spotifyUrl": "https://open.spotify.com/track/5kRBzRZmZTXVg8okC7SJFZ",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "Abmaj7  Bb7  Cm7  Gm7  Fm7  Bb  Eb  Gm  Cm9"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "  Fm7                    Bb13",
+        "I think about that day I left him at a Greyhound station",
+        "Ebmaj7               C7        C7b9",
+        "West of Santa Fe, we were seventeen",
+        "           Fm9",
+        "But he was sweet and it was true",
+        "      Bb13                Ebmaj7 Eb7 Cm7",
+        "Still I did what I had to do, 'cause I just knew",
+        "Fm7           Fm9         Bb            Bbadd9",
+        "Summer Sunday nights we'd sink into our seats",
+        "              Ebmaj7",
+        "Right as they dimmed out all the lights",
+        "  C7          C7b9              Fm7",
+        "A Technicolor world made out of music and machine",
+        "   Bb9                     Ebmaj7",
+        "It called me to be on that screen",
+        "    Cm7              C7b9/G",
+        "And live inside each scene"
+      ]
+    },
+    {
+      "label": "[Pre-Chorus]",
+      "lines": [
+        "    Fm7                      Bb7",
+        "Without a nickel to my name, hopped a bus, here I came",
+        "Cm                             Ab            G7",
+        "Could be brave or just insane, we'll have to see",
+        "       Fm7",
+        "'Cause maybe in that sleepy town",
+        "      Bb7",
+        "He'll sit one day, the lights are down",
+        "      Ebsus           Eb              G7",
+        "He'll see my face and think of how he used to know me"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "Ab                     Bb9              Ebmaj7",
+        "Climb these hills, I'm reaching for the heights",
+        "    Fm7             Bb7sus      Ebmaj7",
+        "And chasing all the lights that shine",
+        "    Cm(add4) Cm       Bb7",
+        "And when they let you down",
+        "    Cm(add4) Cm",
+        "You get up off the ground",
+        "Bb7 Cm(add4) Cm",
+        "The mornin' rolls around",
+        "    Bb7                 Ebmaj7 Eb6 G7",
+        "And it's another day of sun"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "  Fm7            Fm9      Bb             Bbadd9",
+        "I hear 'em every day, the rhythms in the canyons",
+        "                    Ebmaj7",
+        "That'll never fade away",
+        "    C7             C7b9             Fm7",
+        "The ballads in the barrooms left by those who came before",
+        "     Bb9                   Ebmaj7",
+        "They say you gotta want it more",
+        "     Cm7           C7b9/G",
+        "So I bang on every door"
+      ]
+    },
+    {
+      "label": "[Pre-Chorus]",
+      "lines": [
+        "    Fm7                        Bb7",
+        "And even when the answer's no, or when my money's running low",
+        "  Cm                      Ab        G7",
+        "A dusty mic and neon glow are all I need",
+        "    Fm7                          Bb7",
+        "And someday as I sing my song, a small-town kid'll come along",
+        "Ebsus          Eb                G7",
+        "That'll be the thing to push him on and go, go"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "Ab                     Bb9              Ebmaj7",
+        "Climb these hills, I'm reaching for the heights",
+        "    Fm7             Bb7sus      Ebmaj7",
+        "And chasing all the lights that shine",
+        "    Cm(add4) Cm       Bb7",
+        "And when they let you down",
+        "    Cm(add4) Cm",
+        "You get up off the ground",
+        "Bb7 Cm(add4) Cm",
+        "The mornin' rolls around",
+        "    Bb7                 Ebmaj7 Eb6 G7",
+        "And it's another day of sun"
+      ]
+    },
+    {
+      "label": "[Interlude]",
+      "lines": [
+        "G7  Ab  G  Gmaj7  G",
+        "Bb7  Cm  Gm  Ab  Bb7",
+        "Eb  Gm  Cm  Bb7"
+      ]
+    },
+    {
+      "label": "[Bridge]",
+      "lines": [
+        "    Cm                Bb7",
+        "And when they let you down, the",
+        "Cm             Bb7           B5",
+        "mornin' rolls around, it's another day of"
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        "(new key: E)",
+        "   A7       B13          C#m",
+        "sun, it's another day of sun",
+        "B13                 A7",
+        "It's another day of sun",
+        "B13                 C#m7 B13",
+        "It's another day of sun, just an-",
+        "             A7   B13",
+        "other day of sun, it's another day of",
+        "C#m  B13                  A",
+        "sun, so the day is just begun",
+        "B13                 A    B7 C#m A G#m",
+        "It's another day of sun",
+        "B7                  E",
+        "It's another day of sun"
+      ]
+    }
+  ]
+}

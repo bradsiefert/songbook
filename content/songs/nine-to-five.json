@@ -1,0 +1,142 @@
+{
+  "id": "nine-to-five",
+  "title": "9 to 5",
+  "artist": "Dolly Parton",
+  "collectionIds": [
+    "family-singalong"
+  ],
+  "key": "F#",
+  "timeSignature": "4/4",
+  "bpm": "105",
+  "sourceLabel": "Ultimate Guitar; Chordify; Hooktheory",
+  "sourceUrl": "",
+  "youtubeUrl": "https://www.youtube.com/watch?v=d_vPJjqWxZM",
+  "appleMusicUrl": "https://music.apple.com/us/album/9-to-5/273166232?i=273166378",
+  "spotifyUrl": "https://open.spotify.com/track/4w3tQBXhn5345eUXDGBWZG",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "  F#          F#/D#   F#/E   F#",
+        "  (typewriter / nail groove — chromatic bass)"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "F#                                      B",
+        "Tumble outta bed and I stumble to the kitchen",
+        "F#                            C#",
+        "Pour myself a cup of ambition",
+        "F#                      C#",
+        "And yawn and stretch and try to come to life",
+        "F#                                    B",
+        "Jump in the shower and the blood starts pumpin'",
+        "F#                                 C#        F#",
+        "Out on the street the traffic starts jumpin'",
+        "F#                      C#          F#",
+        "With folks like me on the job from 9 to 5"
+      ]
+    },
+    {
+      "label": "[Chorus 1]",
+      "lines": [
+        "B7",
+        "Workin' 9 to 5, what a way to make a livin'",
+        "F#7",
+        "Barely gettin' by, it's all takin' and no givin'",
+        "B7",
+        "They just use your mind and they never give you credit",
+        "G#7                         C#7",
+        "It's enough to drive you crazy if you let it",
+        "B7",
+        "9 to 5, for service and devotion",
+        "F#7",
+        "You would think that I would deserve a fair promotion",
+        "B7",
+        "Want to move ahead but the boss won't seem to let me",
+        "G#7                     C#7             F#",
+        "I swear sometimes that man is out to get me"
+      ]
+    },
+    {
+      "label": "[Instrumental]",
+      "lines": [
+        "  F#          F#/D#   F#/E   F#",
+        "  Mmmmmmm..."
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "F#                                    B",
+        "They let you dream just to watch 'em shatter",
+        "F#                              C#",
+        "You're just a step on the boss man's ladder",
+        "F#                          C#",
+        "But you got dreams he'll never take away",
+        "F#                                    B",
+        "In the same boat with a lot of your friends",
+        "F#                                   C#      F#",
+        "Waitin' for the day your ship'll come in",
+        "F#                 C#                         F#",
+        "And the tide's gonna turn an' it's all gonna roll your way"
+      ]
+    },
+    {
+      "label": "[Chorus 2]",
+      "lines": [
+        "B7",
+        "Workin' 9 to 5, what a way to make a livin'",
+        "F#7",
+        "Barely gettin' by, it's all takin' and no givin'",
+        "B7",
+        "They just use your mind and you never get the credit",
+        "G#7                         C#7",
+        "It's enough to drive you crazy if you let it",
+        "B7",
+        "9 to 5, yeah — they got you where they want you",
+        "F#7",
+        "There's a better life and you think about it, don't you?",
+        "B7",
+        "It's a rich man's game no matter what they call it",
+        "G#7                         C#7",
+        "And you spend your life puttin' money in his wallet"
+      ]
+    },
+    {
+      "label": "[Bridge]",
+      "lines": [
+        "  F#    B    F#    F#   (x4 — vamp / band hits)"
+      ]
+    },
+    {
+      "label": "[Chorus 3]",
+      "lines": [
+        "B7",
+        "Workin' 9 to 5, what a way to make a livin'",
+        "F#7",
+        "Barely gettin' by, it's all takin' and no givin'",
+        "B7",
+        "They just use your mind and they never give you credit",
+        "G#7                         C#7",
+        "It's enough to drive you crazy if you let it",
+        "B7",
+        "9 to 5, yeah — they got you where they want you",
+        "F#7",
+        "There's a better life and you think about it, don't you?",
+        "B7",
+        "It's a rich man's game no matter what they call it",
+        "G#7                         C#7             F#",
+        "And you spend your life puttin' money in his wallet"
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        "  F#   F#   F#   B   (repeat / fade)",
+        "  Workin' 9 to 5..."
+      ]
+    }
+  ]
+}
