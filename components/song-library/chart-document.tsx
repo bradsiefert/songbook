@@ -17,7 +17,11 @@ import {
 import { Button } from "@/components/ui/button";
 import { isChordLine } from "@/lib/chords/parse";
 import type { AccidentalPreference } from "@/lib/chords/keys";
-import { capoMetaText, viewSections } from "@/lib/library/ops";
+import {
+  capoMetaText,
+  soundingLineFromCapo,
+  viewSections,
+} from "@/lib/library/ops";
 import type { ChartSection, Song } from "@/lib/library/types";
 
 function lineSelector(sectionId: string, lineIndex: number): string {
@@ -58,7 +62,9 @@ export function ChartDocument({
     preference,
     cowboyChords,
   });
-  const capoNote = editing ? null : capoMetaText(song, preference);
+  const capoNote = capoMetaText(song, preference);
+  const soundingLine = (line: string) =>
+    soundingLineFromCapo(line, song, preference);
   const pendingSection = song.sections.find(
     (section) => section.id === sectionToDelete,
   );
@@ -81,7 +87,7 @@ export function ChartDocument({
       return;
     }
     const lines = [...section.lines];
-    lines[lineIndex] = text;
+    lines[lineIndex] = soundingLine(text);
     updateSection(sectionId, { lines });
   };
 
@@ -98,8 +104,8 @@ export function ChartDocument({
     const before = value.slice(0, caret);
     const after = value.slice(caret);
     const lines = [...section.lines];
-    lines[lineIndex] = before;
-    lines.splice(lineIndex + 1, 0, after);
+    lines[lineIndex] = soundingLine(before);
+    lines.splice(lineIndex + 1, 0, soundingLine(after));
     updateSection(sectionId, { lines });
     focusLine(sectionId, lineIndex + 1);
   };
@@ -212,6 +218,7 @@ export function ChartDocument({
                       onChange={(event) => update({ key: event.target.value })}
                     />
                   </label>
+                  {capoNote ? <span>{capoNote}</span> : null}
                 </span>
               ) : (
                 <span className="chart-meta-left">

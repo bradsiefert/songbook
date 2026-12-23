@@ -3,6 +3,7 @@ import {
   capoMetaText,
   collectionIdsForNewSong,
   commitOriginalKey,
+  soundingLineFromCapo,
   removeCollection,
   renameCollection,
   reorderSongbooks,
@@ -196,12 +197,11 @@ describe("viewSections", () => {
     expect(viewed[0]?.lines[0]).toBe("Am7 G/B");
   });
 
-  it("keeps the sounding chart while editing", () => {
+  it("keeps cowboy chords sounding while editing", () => {
     const viewed = viewSections(
       {
         ...song,
         cowboyChords: true,
-        capo: 2,
         sections: [
           { id: "verse", label: "[Verse]", lines: ["Am7 G/B", "Line"] },
         ],
@@ -209,5 +209,20 @@ describe("viewSections", () => {
       { editing: true },
     );
     expect(viewed[0]?.lines[0]).toBe("Am7 G/B");
+  });
+
+  it("writes capo shapes while editing", () => {
+    const edited = {
+      ...song,
+      key: "A",
+      cowboyChords: true,
+      capo: 2,
+      sections: [
+        { id: "verse", label: "[Verse]", lines: ["A E", "Line"] },
+      ],
+    };
+    const viewed = viewSections(edited, { editing: true });
+    expect(viewed[0]?.lines[0]).toBe("G D");
+    expect(soundingLineFromCapo(viewed[0]!.lines[0]!, edited)).toBe("A E");
   });
 });

@@ -67,6 +67,25 @@ export function capoMetaText(
   return `Capo ${capo} · Sounds in ${song.key} · Play ${capoShapeKey(song, preference)}`;
 }
 
+function capoSpelling(
+  song: Song,
+  preference: AccidentalPreference,
+): "sharp" | "flat" {
+  return spellingForPreference(preference, capoShapeKey(song, preference));
+}
+
+export function soundingLineFromCapo(
+  line: string,
+  song: Song,
+  preference: AccidentalPreference = "auto",
+): string {
+  const capo = clampCapo(song.capo);
+  if (capo === 0) {
+    return line;
+  }
+  return transposeLines([line], capo, capoSpelling(song, preference))[0] ?? line;
+}
+
 export function viewSections(
   song: Song,
   options?: {
@@ -76,17 +95,15 @@ export function viewSections(
   },
 ): ChartSection[] {
   const sections = cloneSections(song.sections);
-  if (options?.editing) {
-    return sections;
-  }
-
   let next = sections;
-  const cowboyChords = options?.cowboyChords ?? song.cowboyChords;
-  if (cowboyChords) {
-    next = next.map((section) => ({
-      ...section,
-      lines: simplifyCowboyLines(section.lines),
-    }));
+  if (!options?.editing) {
+    const cowboyChords = options?.cowboyChords ?? song.cowboyChords;
+    if (cowboyChords) {
+      next = next.map((section) => ({
+        ...section,
+        lines: simplifyCowboyLines(section.lines),
+      }));
+    }
   }
 
   const capo = clampCapo(song.capo);
@@ -95,10 +112,7 @@ export function viewSections(
   }
 
   const preference = options?.preference ?? "auto";
-  const spelling = spellingForPreference(
-    preference,
-    capoShapeKey(song, preference),
-  );
+  const spelling = capoSpelling(song, preference);
   return next.map((section) => ({
     ...section,
     lines: transposeLines(section.lines, -capo, spelling),
