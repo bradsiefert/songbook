@@ -1,4 +1,5 @@
 <!-- BEGIN:nextjs-agent-rules -->
+
 # This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
@@ -22,7 +23,7 @@ Do not rewrite Title Case labels into sentence case.
 
 ## Adding a song
 
-The live library is in the browser. The public songbook is `content/songs`. Publish in the local editor writes those files, then commits `content/songs` and `content/collections.json` and pushes.
+The public songbook is `content/songs` and `content/collections.json`. The local editor loads that catalog, overlays unpublished drafts from gitignored `.data/drafts.json`, and keeps favorites plus view prefs in the browser. Publish is the only catalog write: it saves dirty drafts, applies draft songbooks, removes deleted song files, then commits `content/songs` and `content/collections.json` and pushes.
 
 To add a chart that survives another browser, write a project song file.
 
@@ -32,7 +33,7 @@ pnpm song:import <file-or-url> --songbook potluck --replace
 pnpm song:index
 ```
 
-`--songbook` is a collection id: `family-singalong` or `potluck`. `--replace` overwrites `content/songs/<slug>.json`. On the next load, a changed project file refreshes the stored copy.
+`--songbook` is a collection id: `family-singalong` or `potluck`. `--replace` overwrites `content/songs/<slug>.json`. The editor catalog reads those files. A dirty draft keeps the unpublished chart until Publish or Discard Draft.
 
 Song files are `content/songs/<slug>.json`:
 
@@ -54,7 +55,7 @@ Song files are `content/songs/<slug>.json`:
 }
 ```
 
-After writing or editing a song file by hand, run `pnpm song:index`. On load, the app inserts a bundled song when that id is new, and refreshes a stored bundled song when the project file has changed. The public pages read the same project files.
+After writing or editing a song file by hand, run `pnpm song:index`. The editor and the public pages read the same project files. Unpublished editor work stays in `.data` until Publish.
 
 Accepted inputs: a `.pages` file, PDF, saved HTML page, or one `http`/`https` URL. On a Mac, a Pages file with no preview PDF is converted with `textutil`.
 
