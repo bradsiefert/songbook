@@ -1887,13 +1887,6 @@ body {
   text-align: end;
 }
 
-.public-song-count {
-  margin: 0;
-  color: var(--color-neutral-600);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-}
-
 @media (width >= 48rem) {
   .public-songbook-body {
     grid-template-columns: 14rem minmax(0, 1fr);
@@ -1930,11 +1923,6 @@ body {
     grid-row: 2;
     grid-column: 1 / -1;
   }
-}
-
-.dark .public-song-count,
-.dark-page .public-song-count {
-  color: var(--color-neutral-400);
 }
 
 .public-song-toolbar {

@@ -316,39 +316,36 @@ export function PublicSongList({ catalog }: { catalog: PublishedSongList }) {
               </EmptyContent>
             </Empty>
           ) : (
-            <>
-              <p className="public-song-count">{resultLabel}</p>
-              <Table className="public-song-table">
-                <TableHeader>
-                  <TableRow>
-                    <TableHead scope="col">Title</TableHead>
-                    <TableHead scope="col">Artist</TableHead>
-                    <TableHead scope="col">Key</TableHead>
+            <Table className="public-song-table">
+              <TableHeader>
+                <TableRow>
+                  <TableHead scope="col">Title</TableHead>
+                  <TableHead scope="col">Artist</TableHead>
+                  <TableHead scope="col">Key</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {matchingSongs.map((song) => (
+                  <TableRow key={song.id}>
+                    <TableCell>
+                      <Link
+                        href={`/songs/${song.id}`}
+                        className="public-song-row-link"
+                        transitionTypes={["nav-forward"]}
+                      >
+                        {song.title}
+                      </Link>
+                    </TableCell>
+                    <TableCell className="public-song-artist">
+                      {song.artist.trim() || "Unknown Artist"}
+                    </TableCell>
+                    <TableCell className="public-song-key">
+                      {startingKeyLabel(song.key)}
+                    </TableCell>
                   </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {matchingSongs.map((song) => (
-                    <TableRow key={song.id}>
-                      <TableCell>
-                        <Link
-                          href={`/songs/${song.id}`}
-                          className="public-song-row-link"
-                          transitionTypes={["nav-forward"]}
-                        >
-                          {song.title}
-                        </Link>
-                      </TableCell>
-                      <TableCell className="public-song-artist">
-                        {song.artist.trim() || "Unknown Artist"}
-                      </TableCell>
-                      <TableCell className="public-song-key">
-                        {startingKeyLabel(song.key)}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </>
+                ))}
+              </TableBody>
+            </Table>
           )}
         </main>
       </div>
