@@ -1,0 +1,76 @@
+{
+  "id": "in-the-bleak-midwinter",
+  "title": "In the Bleak Midwinter",
+  "artist": "Traditional (Christina Rossetti, Gustav Holst)",
+  "collectionIds": [
+    "folder-m25phj5i"
+  ],
+  "key": "F",
+  "timeSignature": "4/4",
+  "bpm": "70",
+  "sourceLabel": "Holst 'Cranham' SATB (Mutopia/Cyber Hymnal; IMSLP); Ultimate Guitar (Misc Christmas ver 3 & ver 4)",
+  "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1233",
+  "youtubeUrl": "",
+  "appleMusicUrl": "",
+  "spotifyUrl": "",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "| F | Dm | Bb C7 | F |"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "F      C7sus4 F/A F       Gm   Dm7/C Gm   Dm7/A Gm   C7",
+        "In the bleak  mid-winter, fros-ty    wind made  moan,",
+        "F           C7sus4 F/A Dm    Bb    C7     F",
+        "Earth stood hard   as  iron, water like a stone;",
+        "Bb   F   Bb  F7/C Bb      Dm    F    Am Gm   Bbmaj7",
+        "Snow had fallen,  snow on snow, snow on snow,",
+        "F      C7sus4 F/A Dm      Bb   C7   F",
+        "In the bleak  mid-winter, long ago."
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "F        C7sus4 F/A F             Gm  Dm7/C Gm  Dm7/A Gm C7",
+        "Our God, heaven can-not hold Him, nor earth sus-tain;",
+        "F                      C7sus4 F/A Dm  Bb      C7       F",
+        "Heaven and earth shall flee   a-  way when He comes to reign:",
+        "Bb     F     Bb  F7/C   Bb Dm      F     Am  Gm   Bbmaj7",
+        "In the bleak mid-winter a  sta-ble place suf-ficed",
+        "F   C7sus4 F/A Dm        Bb C7  F",
+        "The Lord   God Almighty, Je-sus Christ."
+      ]
+    },
+    {
+      "label": "[Verse 3]",
+      "lines": [
+        "F          C7sus4 F/A F    Gm  Dm7/C Gm   Dm7/A Gm    C7",
+        "Angels and arch-  an- gels may have  gath-ered  there,",
+        "F            C7sus4 F/A Dm   Bb       C7  F",
+        "Cherubim and se-    ra- phim thronged the air;",
+        "Bb      F    Bb F7/C  Bb Dm  F   Am  Gm    Bbmaj7",
+        "But His moth-er only, in her mai-den bliss,",
+        "F          C7sus4 F/A Dm    Bb   C7 F",
+        "Worshipped the    Be- loved with a  kiss."
+      ]
+    },
+    {
+      "label": "[Verse 4]",
+      "lines": [
+        "F          C7sus4 F/A  F Gm   Dm7/C Gm Dm7/A C7",
+        "What can I give   Him,   poor as    I  am?",
+        "F           C7sus4 F/A  Dm Bb      C7      F",
+        "If I were a shep-  herd    I would bring a lamb,",
+        "Bb F Bb     F7/C Bb   Dm      F  Am Gm   Bbmaj7",
+        "If I were a wise man, I would do my part,",
+        "F   C7sus4   F/A Dm        Bb   C7 F",
+        "Yet what can I   give Him, give my heart."
+      ]
+    }
+  ]
+}
