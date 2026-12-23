@@ -58,6 +58,6 @@ export async function publishSongsToSite(): Promise<{
     committed = true;
   }
 
-  await git(["push"]);
+  await git(["push", "origin", "HEAD"]);
   return { committed, pushed: true };
 }
