@@ -9,9 +9,11 @@ import {
   transposeByStep,
   viewSections,
 } from "@/lib/library/ops";
-import { unpublishedSongs } from "@/lib/published/unpublished-songs";
+import { unpublishedSongs } from "@/lib/editor/pending";
+import { bundledSongFromChart } from "@/lib/published/chart-file";
 import { SONG_DETAIL_DEFAULTS } from "@/lib/library/song-defaults";
 import type { LibraryState, Song } from "@/lib/library/types";
+import type { Catalog } from "@/lib/editor/types";
 
 const song: Song = {
   id: "biscuits",
@@ -124,15 +126,17 @@ describe("reorderSongbooks", () => {
 });
 
 describe("unpublishedSongs", () => {
+  const catalog: Catalog = {
+    collections: [{ id: "family-singalong", name: "Family Songbook" }],
+    songs: [bundledSongFromChart(song)],
+  };
+
   it("keeps songs that are not published", () => {
     const draft = { ...song, id: "draft", title: "Draft" };
-    expect(unpublishedSongs([song, draft], { biscuits: song })).toEqual([
-      draft,
-    ]);
+    expect(unpublishedSongs([song, draft], catalog)).toEqual([draft]);
   });
 
   it("keeps published songs with local chart changes", () => {
-    const published = { ...song };
     const edited = {
       ...song,
       originalSections: [
@@ -140,13 +144,11 @@ describe("unpublishedSongs", () => {
       ],
       sections: [{ id: "verse", label: "[Verse]", lines: ["C G", "Changed"] }],
     };
-    expect(unpublishedSongs([edited], { biscuits: published })).toEqual([
-      edited,
-    ]);
+    expect(unpublishedSongs([edited], catalog)).toEqual([edited]);
   });
 
   it("drops published songs that match the catalog", () => {
-    expect(unpublishedSongs([song], { biscuits: song })).toEqual([]);
+    expect(unpublishedSongs([song], catalog)).toEqual([]);
   });
 });
 
@@ -185,7 +187,9 @@ describe("viewSections", () => {
       {
         ...song,
         cowboyChords: true,
-        sections: [{ id: "verse", label: "[Verse]", lines: ["Am7 G/B", "Line"] }],
+        sections: [
+          { id: "verse", label: "[Verse]", lines: ["Am7 G/B", "Line"] },
+        ],
       },
       { cowboyChords: false },
     );
@@ -198,7 +202,9 @@ describe("viewSections", () => {
         ...song,
         cowboyChords: true,
         capo: 2,
-        sections: [{ id: "verse", label: "[Verse]", lines: ["Am7 G/B", "Line"] }],
+        sections: [
+          { id: "verse", label: "[Verse]", lines: ["Am7 G/B", "Line"] },
+        ],
       },
       { editing: true },
     );

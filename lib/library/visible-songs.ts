@@ -1,39 +1,35 @@
+import { unpublishedSongs } from "@/lib/editor/pending";
 import { songMatches } from "@/lib/library/search";
 import { stepSongId } from "@/lib/library/step-song";
-import { unpublishedSongs } from "@/lib/published/unpublished-songs";
 import {
   FAVORITES_COLLECTION_ID,
   UNPUBLISHED_COLLECTION_ID,
 } from "@/lib/library/seed";
 import type { Collection, Song } from "@/lib/library/types";
-import { hasPublishableChanges } from "@/lib/published/song-publish";
+import type { Catalog } from "@/lib/editor/types";
+import { hasUnpublishedSong } from "@/lib/editor/pending";
 
 export function librarySongsMatchingQuery(
   songs: Song[],
   query: string,
   collections: Collection[],
-  publishedById: Readonly<Record<string, Song>>,
-  publishedReady: boolean,
+  catalog: Catalog,
 ): Song[] {
   const normalized = query.trim().toLowerCase();
   const searching = normalized.length > 0;
-  const queryNamesUnpublished =
-    searching && "unpublished".includes(normalized);
+  const queryNamesUnpublished = searching && "unpublished".includes(normalized);
 
   return songs.filter(
     (song) =>
       songMatches(song, normalized, collections) ||
-      (publishedReady &&
-        queryNamesUnpublished &&
-        hasPublishableChanges(song, publishedById[song.id])),
+      (queryNamesUnpublished && hasUnpublishedSong(song, catalog)),
   );
 }
 
 export function songsInEditorView(
   matchingSongs: Song[],
   collectionId: string | null,
-  publishedById: Readonly<Record<string, Song>>,
-  publishedReady: boolean,
+  catalog: Catalog,
 ): Song[] {
   if (!collectionId) {
     return matchingSongs;
@@ -44,9 +40,7 @@ export function songsInEditorView(
     );
   }
   if (collectionId === UNPUBLISHED_COLLECTION_ID) {
-    return publishedReady
-      ? unpublishedSongs(matchingSongs, publishedById)
-      : [];
+    return unpublishedSongs(matchingSongs, catalog);
   }
   return matchingSongs.filter((song) =>
     song.collectionIds.includes(collectionId),

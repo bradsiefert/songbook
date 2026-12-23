@@ -1,21 +1,25 @@
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { readdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
+import collectionsFile from "@/content/collections.json";
 import { BUNDLED_SONGS } from "@/content/songs";
-import { songFromBundled } from "@/lib/import/to-song";
+import { songFromCatalog } from "@/lib/editor/hydrate";
+import type { Catalog } from "@/lib/editor/types";
 import type { BundledSong } from "@/lib/import/types";
 import {
   FAMILY_SONGBOOK_ID,
-  FAVORITES_COLLECTION_ID,
   POTLUCK_SONGBOOK_ID,
   SEED_COLLECTIONS,
 } from "@/lib/library/seed";
 import type { Collection, Song } from "@/lib/library/types";
-import { writeSongIndex } from "@/lib/songs/write-song-index";
+import {
+  bundledSongFromChart,
+  publicCollections,
+  songFileName,
+} from "@/lib/published/chart-file";
 import { songForPublish } from "@/lib/published/song-publish";
+import { writeSongIndex } from "@/lib/songs/write-song-index";
 
-const SONGS_DIR = path.join(process.cwd(), "content/songs");
-const COLLECTIONS_PATH = path.join(process.cwd(), "content/collections.json");
-const SONG_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
+export { bundledSongFromChart, publicCollections, songFileName };
 
 const DEFAULT_COLLECTIONS: Collection[] = SEED_COLLECTIONS.filter(
   (collection) =>
@@ -23,35 +27,12 @@ const DEFAULT_COLLECTIONS: Collection[] = SEED_COLLECTIONS.filter(
     collection.id === POTLUCK_SONGBOOK_ID,
 );
 
-export function bundledSongFromChart(song: Song): BundledSong {
-  const published = songForPublish(song);
-  return {
-    id: published.id,
-    title: published.title,
-    artist: published.artist,
-    collectionIds: published.collectionIds.filter(
-      (id) => id !== FAVORITES_COLLECTION_ID,
-    ),
-    key: published.key,
-    timeSignature: published.timeSignature,
-    bpm: published.bpm,
-    sourceLabel: published.sourceLabel,
-    sourceUrl: published.sourceUrl,
-    youtubeUrl: published.youtubeUrl,
-    appleMusicUrl: published.appleMusicUrl,
-    spotifyUrl: published.spotifyUrl,
-    sections: published.sections.map((section) => ({
-      label: section.label,
-      lines: [...section.lines],
-    })),
-  };
+function songsDir(root: string): string {
+  return path.join(root, "content/songs");
 }
 
-export function songFileName(songId: string): string {
-  if (!SONG_ID_PATTERN.test(songId)) {
-    throw new Error("That song id cannot be saved as a project file.");
-  }
-  return `${songId}.json`;
+function collectionsPath(root: string): string {
+  return path.join(root, "content/collections.json");
 }
 
 function isCollection(value: unknown): value is Collection {
@@ -63,18 +44,17 @@ function isCollection(value: unknown): value is Collection {
   );
 }
 
-export function publicCollections(collections: Collection[]): Collection[] {
-  return collections.filter(
-    (collection) =>
-      collection.id === FAMILY_SONGBOOK_ID ||
-      collection.id === POTLUCK_SONGBOOK_ID ||
-      collection.id.startsWith("folder-"),
-  );
+function staticCollections(): Collection[] {
+  if (!Array.isArray(collectionsFile) || !collectionsFile.every(isCollection)) {
+    return DEFAULT_COLLECTIONS;
+  }
+  const collections = publicCollections(collectionsFile);
+  return collections.length > 0 ? collections : DEFAULT_COLLECTIONS;
 }
 
-async function readCollectionsFile(): Promise<Collection[] | null> {
+async function readCollectionsFile(root: string): Promise<Collection[] | null> {
   try {
-    const raw = await readFile(COLLECTIONS_PATH, "utf8");
+    const raw = await readFile(collectionsPath(root), "utf8");
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed) || !parsed.every(isCollection)) {
       return null;
@@ -93,80 +73,83 @@ async function readCollectionsFile(): Promise<Collection[] | null> {
   }
 }
 
-export async function readPublishedCollections(): Promise<Collection[]> {
-  const stored = await readCollectionsFile();
+export async function readPublishedCollections(
+  root = process.cwd(),
+): Promise<Collection[]> {
+  if (process.env.NODE_ENV === "production") {
+    return staticCollections();
+  }
+
+  const stored = await readCollectionsFile(root);
   const collections = publicCollections(stored ?? DEFAULT_COLLECTIONS);
   return collections.length > 0 ? collections : DEFAULT_COLLECTIONS;
 }
 
 export async function writePublishedCollections(
   collections: Collection[],
+  root = process.cwd(),
 ): Promise<Collection[]> {
   const next = publicCollections(collections);
-  const saved = next.length > 0 ? next : await readPublishedCollections();
-  await writeFile(COLLECTIONS_PATH, `${JSON.stringify(saved, null, 2)}\n`);
+  const saved = next.length > 0 ? next : await readPublishedCollections(root);
+  await writeFile(collectionsPath(root), `${JSON.stringify(saved, null, 2)}\n`);
   return saved;
 }
 
-async function readSongFilesFromDisk(): Promise<BundledSong[]> {
-  const entries = (await readdir(SONGS_DIR))
+async function readSongFilesFromDisk(root: string): Promise<BundledSong[]> {
+  const dir = songsDir(root);
+  const entries = (await readdir(dir))
     .filter((name) => name.endsWith(".json"))
     .sort((a, b) => a.localeCompare(b));
 
   const songs: BundledSong[] = [];
   for (const name of entries) {
-    const raw = await readFile(path.join(SONGS_DIR, name), "utf8");
+    const raw = await readFile(path.join(dir, name), "utf8");
     songs.push(JSON.parse(raw) as BundledSong);
   }
   return songs;
 }
 
-export async function readBundledSongs(): Promise<BundledSong[]> {
+export async function readBundledSongs(
+  root = process.cwd(),
+): Promise<BundledSong[]> {
   if (process.env.NODE_ENV === "production") {
     return BUNDLED_SONGS;
   }
 
   try {
-    return await readSongFilesFromDisk();
+    return await readSongFilesFromDisk(root);
   } catch {
     return BUNDLED_SONGS;
   }
 }
 
-export async function readPublishedSongs(): Promise<Song[]> {
-  const bundled = await readBundledSongs();
-  return bundled.map((song) => songFromBundled(song));
+export async function readCatalog(root = process.cwd()): Promise<Catalog> {
+  const [songs, collections] = await Promise.all([
+    readBundledSongs(root),
+    readPublishedCollections(root),
+  ]);
+  return { songs, collections };
 }
 
-export async function writePublishedSong(song: Song): Promise<Song> {
-  const bundled = bundledSongFromChart(song);
-  const filePath = path.join(SONGS_DIR, songFileName(bundled.id));
-  await writeFile(filePath, `${JSON.stringify(bundled, null, 2)}\n`);
-  await writeSongIndex();
-  return songFromBundled(bundled);
+export async function readPublishedSongs(
+  root = process.cwd(),
+): Promise<Song[]> {
+  const bundled = await readBundledSongs(root);
+  return bundled.map((song) => songFromCatalog(song));
 }
 
-export async function writePublishedSongs(songs: Song[]): Promise<Song[]> {
-  const published: Song[] = [];
-  for (const song of songs) {
-    published.push(await writePublishedSong(song));
-  }
-  return published;
+async function writeSongFile(
+  song: BundledSong,
+  root: string,
+): Promise<BundledSong> {
+  const filePath = path.join(songsDir(root), songFileName(song.id));
+  await writeFile(filePath, `${JSON.stringify(song, null, 2)}\n`);
+  return song;
 }
 
-export async function updatePublishedSongTitle(
-  songId: string,
-  title: string,
-): Promise<boolean> {
-  const nextTitle = title.trim();
-  if (!nextTitle) {
-    return false;
-  }
-
-  const filePath = path.join(SONGS_DIR, songFileName(songId));
-  let raw: string;
+async function deleteSongFile(songId: string, root: string): Promise<void> {
   try {
-    raw = await readFile(filePath, "utf8");
+    await unlink(path.join(songsDir(root), songFileName(songId)));
   } catch (error) {
     if (
       error &&
@@ -174,13 +157,75 @@ export async function updatePublishedSongTitle(
       "code" in error &&
       error.code === "ENOENT"
     ) {
-      return false;
+      return;
     }
     throw error;
   }
+}
 
-  const song = JSON.parse(raw) as BundledSong;
-  song.title = nextTitle;
-  await writeFile(filePath, `${JSON.stringify(song, null, 2)}\n`);
-  return true;
+function stripMissingCollections(
+  song: BundledSong,
+  collectionIds: ReadonlySet<string>,
+): BundledSong {
+  const nextIds = song.collectionIds.filter((id) => collectionIds.has(id));
+  if (nextIds.length === song.collectionIds.length) {
+    return song;
+  }
+  return { ...song, collectionIds: nextIds };
+}
+
+export async function writeCatalog(
+  input: {
+    songs?: BundledSong[];
+    collections?: Collection[];
+    deletedSongIds?: string[];
+  },
+  root = process.cwd(),
+): Promise<Catalog> {
+  const deleted = new Set(input.deletedSongIds ?? []);
+  for (const songId of deleted) {
+    await deleteSongFile(songId, root);
+  }
+
+  for (const song of input.songs ?? []) {
+    if (!deleted.has(song.id)) {
+      await writeSongFile(song, root);
+    }
+  }
+
+  if (input.collections) {
+    const saved = await writePublishedCollections(input.collections, root);
+    const allowed = new Set(saved.map((collection) => collection.id));
+    const remaining = await readSongFilesFromDisk(root);
+    for (const song of remaining) {
+      const next = stripMissingCollections(song, allowed);
+      if (next !== song) {
+        await writeSongFile(next, root);
+      }
+    }
+  }
+
+  await writeSongIndex(root);
+  return readCatalog(root);
+}
+
+export async function writePublishedSong(
+  song: Song,
+  root = process.cwd(),
+): Promise<Song> {
+  const bundled = bundledSongFromChart(songForPublish(song));
+  await writeSongFile(bundled, root);
+  await writeSongIndex(root);
+  return songFromCatalog(bundled);
+}
+
+export async function writePublishedSongs(
+  songs: Song[],
+  root = process.cwd(),
+): Promise<Song[]> {
+  const published: Song[] = [];
+  for (const song of songs) {
+    published.push(await writePublishedSong(song, root));
+  }
+  return published;
 }

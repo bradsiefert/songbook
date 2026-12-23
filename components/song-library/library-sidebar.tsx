@@ -59,7 +59,8 @@ import {
   SEARCH_FOCUS_EVENT,
   focusSearchField,
 } from "@/lib/keyboard/search-focus";
-import { unpublishedSongs } from "@/lib/published/unpublished-songs";
+import { hasPendingCatalogWork, unpublishedSongs } from "@/lib/editor/pending";
+import type { Catalog } from "@/lib/editor/types";
 import { librarySongsMatchingQuery } from "@/lib/library/visible-songs";
 import {
   FAVORITES_COLLECTION_ID,
@@ -376,8 +377,8 @@ function SortableSongGroup({
 export function LibrarySidebar({
   collections,
   songs,
-  publishedSongs,
-  publishedReady,
+  catalog,
+  pendingDeleted,
   selectedSongId,
   activeCollectionId,
   query,
@@ -396,14 +397,15 @@ export function LibrarySidebar({
   onRenameCollection,
   onDeleteCollection,
   onPublishAll,
+  onRestoreSong,
   publishing,
   onGoHome,
   className,
 }: {
   collections: Collection[];
   songs: Song[];
-  publishedSongs: Record<string, Song>;
-  publishedReady: boolean;
+  catalog: Catalog;
+  pendingDeleted: Catalog["songs"];
   selectedSongId: string | null;
   activeCollectionId: string | null;
   query: string;
@@ -427,6 +429,7 @@ export function LibrarySidebar({
   onRenameCollection: (collectionId: string) => void;
   onDeleteCollection: (collectionId: string) => void;
   onPublishAll: () => void;
+  onRestoreSong: (songId: string) => void;
   publishing: boolean;
   onGoHome: () => void;
 }) {
@@ -453,18 +456,13 @@ export function LibrarySidebar({
     songs,
     query,
     collections,
-    publishedSongs,
-    publishedReady,
+    catalog,
   );
   const favoriteSongs = matchingSongs.filter((song) =>
     song.collectionIds.includes(FAVORITES_COLLECTION_ID),
   );
-  const unpublished = publishedReady
-    ? unpublishedSongs(matchingSongs, publishedSongs)
-    : [];
-  const unpublishedCount = publishedReady
-    ? unpublishedSongs(songs, publishedSongs).length
-    : 0;
+  const unpublished = unpublishedSongs(matchingSongs, catalog);
+  const pendingWork = hasPendingCatalogWork(songs, collections, catalog);
   const selectedInSongs = (groupSongs: Song[]) =>
     groupSongs.some((song) => song.id === selectedSongId);
 
@@ -633,7 +631,9 @@ export function LibrarySidebar({
                 />
               ) : null}
 
-              {publishedReady && (!searching || unpublished.length > 0) ? (
+              {!searching ||
+              unpublished.length > 0 ||
+              pendingDeleted.length > 0 ? (
                 <SongGroup
                   treeId={UNPUBLISHED_COLLECTION_ID}
                   label="Unpublished"
@@ -664,13 +664,34 @@ export function LibrarySidebar({
                         size="sm"
                         variant="outline"
                         className="w-full"
-                        disabled={unpublishedCount === 0}
+                        disabled={!pendingWork}
                         loading={publishing}
                         onClick={onPublishAll}
                       >
                         <Upload />
                         Publish All
                       </Button>
+                      {pendingDeleted.length > 0 ? (
+                        <ul className="text-muted-foreground mt-2 space-y-1 px-1 text-xs">
+                          {pendingDeleted.map((song) => (
+                            <li
+                              key={song.id}
+                              className="flex items-center justify-between gap-2"
+                            >
+                              <span className="truncate">
+                                Removed: {song.title}
+                              </span>
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                onClick={() => onRestoreSong(song.id)}
+                              >
+                                Undo
+                              </Button>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
                     </div>
                   }
                 />

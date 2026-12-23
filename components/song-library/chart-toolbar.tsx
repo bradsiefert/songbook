@@ -113,6 +113,8 @@ export function ChartToolbar({
   onExportPdf,
   onExportJson,
   hasUnpublishedChanges,
+  canDiscardDraft,
+  onDiscardDraft,
   onPublishSong,
   onGoHome,
 }: {
@@ -138,6 +140,8 @@ export function ChartToolbar({
   onExportPdf: () => void;
   onExportJson: () => void;
   hasUnpublishedChanges: boolean;
+  canDiscardDraft: boolean;
+  onDiscardDraft: () => void;
   onPublishSong: () => void;
   onGoHome: () => void;
 }) {
@@ -202,6 +206,11 @@ export function ChartToolbar({
                 <Badge variant="warning" size="lg">
                   Unpublished
                 </Badge>
+              ) : null}
+              {!editing && canDiscardDraft ? (
+                <Button size="sm" variant="outline" onClick={onDiscardDraft}>
+                  Discard Draft
+                </Button>
               ) : null}
               {editing ? (
                 <>

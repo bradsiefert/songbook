@@ -5,17 +5,15 @@ import {
 } from "@/lib/library/visible-songs";
 import { stepSongId } from "@/lib/library/step-song";
 import type { Collection, Song } from "@/lib/library/types";
+import type { Catalog } from "@/lib/editor/types";
+import { bundledSongFromChart } from "@/lib/published/chart-file";
 
 const collections: Collection[] = [
   { id: "favorites", name: "Favorites" },
   { id: "family-singalong", name: "Family Songbook" },
 ];
 
-function song(
-  id: string,
-  collectionIds: string[],
-  title = id,
-): Song {
+function song(id: string, collectionIds: string[], title = id): Song {
   return {
     id,
     title,
@@ -44,29 +42,22 @@ const songs = [
   song("charlie", [], "Charlie"),
 ];
 
-const publishedById = {
-  alpha: songs[0]!,
+const catalog: Catalog = {
+  collections,
+  songs: [bundledSongFromChart(songs[0]!)],
 };
 
 describe("librarySongsMatchingQuery", () => {
   it("filters by title and unpublished searches", () => {
     expect(
-      librarySongsMatchingQuery(
-        songs,
-        "alp",
-        collections,
-        publishedById,
-        true,
-      ).map((item) => item.id),
+      librarySongsMatchingQuery(songs, "alp", collections, catalog).map(
+        (item) => item.id,
+      ),
     ).toEqual(["alpha"]);
     expect(
-      librarySongsMatchingQuery(
-        songs,
-        "unpublished",
-        collections,
-        publishedById,
-        true,
-      ).map((item) => item.id),
+      librarySongsMatchingQuery(songs, "unpublished", collections, catalog).map(
+        (item) => item.id,
+      ),
     ).toEqual(["bravo", "charlie"]);
   });
 
@@ -83,8 +74,7 @@ describe("librarySongsMatchingQuery", () => {
         [editedAlpha, songs[1]!, songs[2]!],
         "unpublished",
         collections,
-        publishedById,
-        true,
+        catalog,
       ).map((item) => item.id),
     ).toEqual(["alpha", "bravo", "charlie"]);
   });
@@ -93,19 +83,15 @@ describe("librarySongsMatchingQuery", () => {
 describe("songsInEditorView", () => {
   it("returns the active songbook, favorites, or unpublished songs", () => {
     expect(
-      songsInEditorView(songs, "family-singalong", publishedById, true).map(
+      songsInEditorView(songs, "family-singalong", catalog).map(
         (item) => item.id,
       ),
     ).toEqual(["alpha", "bravo"]);
     expect(
-      songsInEditorView(songs, "favorites", publishedById, true).map(
-        (item) => item.id,
-      ),
+      songsInEditorView(songs, "favorites", catalog).map((item) => item.id),
     ).toEqual(["alpha"]);
     expect(
-      songsInEditorView(songs, "unpublished", publishedById, true).map(
-        (item) => item.id,
-      ),
+      songsInEditorView(songs, "unpublished", catalog).map((item) => item.id),
     ).toEqual(["bravo", "charlie"]);
   });
 
@@ -121,8 +107,7 @@ describe("songsInEditorView", () => {
       songsInEditorView(
         [editedAlpha, songs[1]!, songs[2]!],
         "unpublished",
-        publishedById,
-        true,
+        catalog,
       ).map((item) => item.id),
     ).toEqual(["alpha", "bravo", "charlie"]);
   });

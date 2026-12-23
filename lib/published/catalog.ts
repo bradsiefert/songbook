@@ -1,14 +1,12 @@
-import type { Collection, Song } from "@/lib/library/types";
 import {
+  readCatalog,
   readPublishedCollections,
   readPublishedSongs,
-  updatePublishedSongTitle as writePublishedSongTitle,
-  writePublishedCollections as savePublishedCollections,
-  writePublishedSongs,
 } from "@/lib/published/files";
+import { withProjectListenLinks } from "@/lib/published/listen-links";
 import {
   clonePublicSong,
-  clonePublishedSong,
+  publishedSongFromChart,
   publishedSongSummary,
 } from "@/lib/published/song-publish";
 import { orderedPublishedSongs } from "@/lib/published/order";
@@ -17,21 +15,18 @@ import type {
   PublishedSongList,
   PublishedSongView,
 } from "@/lib/published/types";
-
 export {
   hasPublishableChanges,
   songForPublish,
-  withProjectListenLinks,
 } from "@/lib/published/song-publish";
 
 export async function readPublishedCatalog(): Promise<PublishedCatalog> {
-  const [songs, collections] = await Promise.all([
-    readPublishedSongs(),
-    readPublishedCollections(),
-  ]);
+  const catalog = await readCatalog();
   return {
-    collections,
-    songs: songs.map((song) => clonePublishedSong(song)),
+    collections: catalog.collections,
+    songs: catalog.songs.map((song) =>
+      withProjectListenLinks(publishedSongFromChart(song)),
+    ),
   };
 }
 
@@ -56,52 +51,14 @@ export async function readPublishedSongView(
   if (!song) {
     return null;
   }
+  const filled = withProjectListenLinks(song);
   const neighbors = orderedPublishedSongs({
     songs: songs.map((item) => publishedSongSummary(item)),
   }).map((item) => ({ id: item.id, title: item.title }));
   return {
-    song: clonePublicSong(song),
+    song: clonePublicSong(filled),
     neighbors,
   };
-}
-
-export async function publishSongs(
-  songsToPublish: Song[],
-  collections: Collection[],
-): Promise<Song[]> {
-  if (songsToPublish.length === 0) {
-    return [];
-  }
-
-  if (collections.length > 0) {
-    await savePublishedCollections(collections);
-  }
-
-  return writePublishedSongs(songsToPublish);
-}
-
-export async function publishSong(
-  song: Song,
-  collections: Collection[],
-): Promise<Song> {
-  const [published] = await publishSongs([song], collections);
-  if (!published) {
-    throw new Error("Could not publish that song.");
-  }
-  return published;
-}
-
-export async function writePublishedCollections(
-  collections: Collection[],
-): Promise<Collection[]> {
-  return savePublishedCollections(collections);
-}
-
-export async function updatePublishedSongTitle(
-  songId: string,
-  title: string,
-): Promise<boolean> {
-  return writePublishedSongTitle(songId, title);
 }
 
 export async function listPublishedSongIds(): Promise<string[]> {

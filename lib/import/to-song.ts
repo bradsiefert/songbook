@@ -10,13 +10,17 @@ function cloneSections(sections: ChartSection[]): ChartSection[] {
   }));
 }
 
+export function catalogSectionId(songId: string, index: number): string {
+  return `${songId}-s-${index}`;
+}
+
 export function songFromDraft(
   draft: ChartDraft,
   collectionIds: string[] = [],
   id = createId("song"),
 ): Song {
-  const sections = draft.sections.map((section) => ({
-    id: createId("section"),
+  const sections = draft.sections.map((section, index) => ({
+    id: catalogSectionId(id, index),
     label: section.label,
     lines: [...section.lines],
   }));

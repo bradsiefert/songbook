@@ -1,7 +1,9 @@
 import { readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const SONGS_DIR = path.join(process.cwd(), "content/songs");
+function songsDir(root: string): string {
+  return path.join(root, "content/songs");
+}
 
 function identifier(filename: string): string {
   const base = filename.replace(/\.json$/i, "");
@@ -9,8 +11,9 @@ function identifier(filename: string): string {
   return `song_${cleaned || "chart"}`;
 }
 
-export async function writeSongIndex(): Promise<void> {
-  const entries = (await readdir(SONGS_DIR))
+export async function writeSongIndex(root = process.cwd()): Promise<void> {
+  const dir = songsDir(root);
+  const entries = (await readdir(dir))
     .filter((name) => name.endsWith(".json"))
     .sort((a, b) => a.localeCompare(b));
 
@@ -24,5 +27,5 @@ ${imports ? `\n${imports}\n` : ""}
 export const BUNDLED_SONGS: BundledSong[] = [${list}];
 `;
 
-  await writeFile(path.join(SONGS_DIR, "index.ts"), source);
+  await writeFile(path.join(dir, "index.ts"), source);
 }

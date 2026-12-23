@@ -10,8 +10,12 @@ import {
   hasPublishableChanges,
   publishedSongSummary,
   songForPublish,
-  withProjectListenLinks,
 } from "@/lib/published/song-publish";
+import { withProjectListenLinks } from "@/lib/published/listen-links";
+import { readPublishedSongs } from "@/lib/published/files";
+import { unpublishedSongs } from "@/lib/editor/pending";
+import { songFromCatalog } from "@/lib/editor/hydrate";
+import type { Catalog } from "@/lib/editor/types";
 import type { Song } from "@/lib/library/types";
 
 const song: Song = {
@@ -86,6 +90,33 @@ describe("published catalog helpers", () => {
     expect(hasPublishableChanges(song, published)).toBe(false);
   });
 
+  it("ignores regenerated section ids", () => {
+    const published = songForPublish(song);
+    const local = {
+      ...song,
+      sections: song.sections.map((section) => ({
+        ...section,
+        id: "section-local",
+      })),
+      originalSections: song.originalSections.map((section) => ({
+        ...section,
+        id: "section-local",
+      })),
+    };
+    const republished = {
+      ...published,
+      sections: published.sections.map((section) => ({
+        ...section,
+        id: "section-published",
+      })),
+      originalSections: published.originalSections.map((section) => ({
+        ...section,
+        id: "section-published",
+      })),
+    };
+    expect(hasPublishableChanges(local, republished)).toBe(false);
+  });
+
   it("detects chart content changes", () => {
     const published = songForPublish(song);
     const edited = {
@@ -135,6 +166,43 @@ describe("published catalog readers", () => {
         key: expect.any(String),
       }),
     );
+  });
+
+  it("hydrates catalog reads with stable section ids", async () => {
+    const first = await readPublishedSongs();
+    const second = await readPublishedSongs();
+    const song = first.find((item) => item.id === "nine-to-five");
+    const again = second.find((item) => item.id === "nine-to-five");
+    expect(song?.sections.map((section) => section.id)).toEqual(
+      again?.sections.map((section) => section.id),
+    );
+    expect(song?.sections[0]?.id).toBe("nine-to-five-s-0");
+    const catalog: Catalog = {
+      collections: [],
+      songs: [
+        {
+          id: "nine-to-five",
+          title: song!.title,
+          artist: song!.artist,
+          collectionIds: song!.collectionIds,
+          key: song!.originalKey,
+          timeSignature: song!.timeSignature,
+          bpm: song!.bpm,
+          sourceLabel: song!.sourceLabel,
+          sourceUrl: song!.sourceUrl,
+          youtubeUrl: song!.youtubeUrl,
+          appleMusicUrl: song!.appleMusicUrl,
+          spotifyUrl: song!.spotifyUrl,
+          sections: song!.originalSections.map((section) => ({
+            label: section.label,
+            lines: section.lines,
+          })),
+        },
+      ],
+    };
+    expect(
+      unpublishedSongs([songFromCatalog(catalog.songs[0]!)], catalog),
+    ).toEqual([]);
   });
 
   it("serves one song and neighbor titles", async () => {

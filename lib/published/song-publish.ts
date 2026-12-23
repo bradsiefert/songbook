@@ -1,35 +1,18 @@
-import { BUNDLED_SONGS } from "@/content/songs";
-import { SEED_SONGS } from "@/lib/library/seed";
+import { chartFingerprint } from "@/lib/editor/fingerprint";
+import { songFromCatalog } from "@/lib/editor/hydrate";
+import type { BundledSong } from "@/lib/import/types";
 import { songDetailFields } from "@/lib/library/song-defaults";
 import type { Song } from "@/lib/library/types";
+import { bundledSongFromChart } from "@/lib/published/chart-file";
 import type { PublishedSongSummary } from "@/lib/published/types";
 
-const PROJECT_LISTEN_LINKS = new Map(
-  [...SEED_SONGS, ...BUNDLED_SONGS].map((song) => [
-    song.id,
-    {
-      youtubeUrl: song.youtubeUrl ?? "",
-      appleMusicUrl: song.appleMusicUrl ?? "",
-      spotifyUrl: song.spotifyUrl ?? "",
-    },
-  ]),
-);
-
-export function withProjectListenLinks(song: Song): Song {
-  const source = PROJECT_LISTEN_LINKS.get(song.id);
-  if (!source) {
-    return song;
-  }
-
-  return {
-    ...song,
-    youtubeUrl: song.youtubeUrl || source.youtubeUrl,
-    appleMusicUrl: song.appleMusicUrl || source.appleMusicUrl,
-    spotifyUrl: song.spotifyUrl || source.spotifyUrl,
-  };
+function isEditorSong(song: Song | BundledSong): song is Song {
+  return "originalKey" in song && Array.isArray(song.originalSections);
 }
 
-export function publishedSongSummary(song: Song): PublishedSongSummary {
+export function publishedSongSummary(
+  song: Song | BundledSong,
+): PublishedSongSummary {
   return {
     id: song.id,
     title: song.title,
@@ -48,13 +31,13 @@ function cloneSections(sections: Song["sections"]): Song["sections"] {
 
 export function clonePublishedSong(song: Song): Song {
   const detail = songDetailFields(song as unknown as Record<string, unknown>);
-  return withProjectListenLinks({
+  return {
     ...song,
     ...detail,
     collectionIds: [...song.collectionIds],
     sections: cloneSections(song.sections),
     originalSections: cloneSections(song.originalSections ?? song.sections),
-  });
+  };
 }
 
 export function clonePublicSong(song: Song): Song {
@@ -80,35 +63,23 @@ export function songForPublish(song: Song): Song {
   };
 }
 
-function publishFingerprint(song: Song): string {
-  return JSON.stringify({
-    id: song.id,
-    title: song.title,
-    artist: song.artist,
-    collectionIds: [...song.collectionIds].sort(),
-    key: song.key,
-    originalKey: song.originalKey,
-    timeSignature: song.timeSignature,
-    bpm: song.bpm,
-    sourceLabel: song.sourceLabel,
-    sourceUrl: song.sourceUrl,
-    youtubeUrl: song.youtubeUrl,
-    appleMusicUrl: song.appleMusicUrl,
-    spotifyUrl: song.spotifyUrl,
-    sections: song.sections,
-    originalSections: song.originalSections,
-  });
+function chartFromComparable(song: Song | BundledSong): BundledSong {
+  return isEditorSong(song) ? bundledSongFromChart(song) : song;
 }
 
 export function hasPublishableChanges(
   local: Song,
-  published: Song | null | undefined,
+  published: Song | BundledSong | null | undefined,
 ): boolean {
   if (!published) {
     return true;
   }
   return (
-    publishFingerprint(songForPublish(local)) !==
-    publishFingerprint(songForPublish(published))
+    chartFingerprint(chartFromComparable(local)) !==
+    chartFingerprint(chartFromComparable(published))
   );
+}
+
+export function publishedSongFromChart(song: BundledSong): Song {
+  return songFromCatalog(song);
 }
