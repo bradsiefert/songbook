@@ -223,6 +223,6 @@ describe("viewSections", () => {
     };
     const viewed = viewSections(edited, { editing: true });
     expect(viewed[0]?.lines[0]).toBe("G D");
-    expect(soundingLineFromCapo(viewed[0]!.lines[0]!, edited)).toBe("A E");
+    expect(soundingLineFromCapo("G D", edited)).toBe("A E");
   });
 });

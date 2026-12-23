@@ -4,7 +4,11 @@ import {
   transposeKeyName,
   type AccidentalPreference,
 } from "@/lib/chords/keys";
-import { keySemitoneDelta, transposeLines } from "@/lib/chords/transpose";
+import {
+  keySemitoneDelta,
+  transposeChordLine,
+  transposeLines,
+} from "@/lib/chords/transpose";
 import { createId } from "@/lib/library/ids";
 import {
   FAVORITES_COLLECTION_ID,
@@ -83,7 +87,7 @@ export function soundingLineFromCapo(
   if (capo === 0) {
     return line;
   }
-  return transposeLines([line], capo, capoSpelling(song, preference))[0] ?? line;
+  return transposeChordLine(line, capo, capoSpelling(song, preference));
 }
 
 export function viewSections(
@@ -94,8 +98,7 @@ export function viewSections(
     cowboyChords?: boolean;
   },
 ): ChartSection[] {
-  const sections = cloneSections(song.sections);
-  let next = sections;
+  let next = cloneSections(song.sections);
   if (!options?.editing) {
     const cowboyChords = options?.cowboyChords ?? song.cowboyChords;
     if (cowboyChords) {
