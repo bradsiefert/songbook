@@ -96,9 +96,6 @@ const FLAT_KEYS = new Set([
   "Fm",
   "Bbm",
   "Ebm",
-  "Abm",
-  "Dbm",
-  "Gbm",
 ])
 
 export const KEY_OPTIONS = [

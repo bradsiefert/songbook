@@ -1,5 +1,6 @@
 import { simplifyCowboyLines } from "@/lib/chords/cowboy";
 import {
+  parseKey,
   spellingForPreference,
   transposeKeyName,
   type AccidentalPreference,
@@ -71,7 +72,7 @@ export function capoMetaText(
   return `Capo ${capo} · Sounds in ${song.key} · Play ${capoShapeKey(song, preference)}`;
 }
 
-function capoSpelling(
+function capoShapeSpelling(
   song: Song,
   preference: AccidentalPreference,
 ): "sharp" | "flat" {
@@ -87,7 +88,11 @@ export function soundingLineFromCapo(
   if (capo === 0) {
     return line;
   }
-  return transposeChordLine(line, capo, capoSpelling(song, preference));
+  return transposeChordLine(
+    line,
+    capo,
+    spellingForPreference(preference, song.key),
+  );
 }
 
 export function viewSections(
@@ -115,7 +120,7 @@ export function viewSections(
   }
 
   const preference = options?.preference ?? "auto";
-  const spelling = capoSpelling(song, preference);
+  const spelling = capoShapeSpelling(song, preference);
   return next.map((section) => ({
     ...section,
     lines: transposeLines(section.lines, -capo, spelling),
@@ -183,11 +188,17 @@ export function transposeToKey(
   if (delta === null) {
     return song;
   }
-  const next = applyTranspose(song, delta, preference);
-  return {
-    ...next,
-    key: transposeKeyName(targetKey, 0, preference),
-  };
+  // The key name comes from the original key, so a minor song stays minor
+  // when the target is picked from a list of major names. In auto mode, honor
+  // an explicit sharp/flat spelling on the chosen target key (e.g. F# vs Gb).
+  const parsedTarget = parseKey(targetKey);
+  const effectivePreference: AccidentalPreference =
+    preference === "auto" && parsedTarget?.accidental
+      ? parsedTarget.accidental === "#"
+        ? "sharp"
+        : "flat"
+      : preference;
+  return applyTranspose(song, delta, effectivePreference);
 }
 
 export function respellSong(
@@ -212,7 +223,9 @@ export function commitSongEdits(
   next: Song,
   preference: AccidentalPreference = "auto",
 ): Song {
-  const inverse = -song.transposeOffset;
+  // A retyped key makes the chart as shown the new original.
+  const keyChanged = next.key !== song.key;
+  const inverse = keyChanged ? 0 : -song.transposeOffset;
   const spelling = spellingForPreference(preference, song.originalKey);
   const originalSections = next.sections.map((section) => ({
     ...section,
@@ -224,9 +237,9 @@ export function commitSongEdits(
 
   return {
     ...next,
-    originalKey: next.key === song.key ? song.originalKey : next.key,
+    originalKey: keyChanged ? next.key : song.originalKey,
     originalSections,
-    transposeOffset: next.key === song.key ? song.transposeOffset : 0,
+    transposeOffset: keyChanged ? 0 : song.transposeOffset,
     sections: cloneSections(next.sections),
   };
 }

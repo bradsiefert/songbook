@@ -3,11 +3,13 @@ import {
   capoMetaText,
   collectionIdsForNewSong,
   commitOriginalKey,
+  commitSongEdits,
   soundingLineFromCapo,
   removeCollection,
   renameCollection,
   reorderSongbooks,
   transposeByStep,
+  transposeToKey,
   viewSections,
 } from "@/lib/library/ops";
 import { unpublishedSongs } from "@/lib/editor/pending";
@@ -224,5 +226,73 @@ describe("viewSections", () => {
     const viewed = viewSections(edited, { editing: true });
     expect(viewed[0]?.lines[0]).toBe("G D");
     expect(soundingLineFromCapo("G D", edited)).toBe("A E");
+  });
+});
+
+describe("soundingLineFromCapo", () => {
+  it("spells the stored chords in the sounding key", () => {
+    const flatKey: Song = { ...song, key: "Bb", originalKey: "Bb", capo: 3 };
+    expect(soundingLineFromCapo("G   C   D", flatKey)).toBe("Bb  Eb  F");
+  });
+});
+
+describe("commitSongEdits", () => {
+  const lines = (chords: string) => [
+    { id: "verse", label: "[Verse]", lines: [chords, "Line"] },
+  ];
+
+  it("keeps the chords shown when the key is retyped on a transposed chart", () => {
+    const transposed = transposeByStep(
+      { ...song, sections: lines("C  F  G"), originalSections: lines("C  F  G") },
+      2,
+      "auto",
+    );
+    expect(transposed.sections[0]?.lines[0]).toBe("D  G  A");
+
+    const saved = commitSongEdits(transposed, { ...transposed, key: "Dm" });
+
+    expect(saved.key).toBe("Dm");
+    expect(saved.originalKey).toBe("Dm");
+    expect(saved.transposeOffset).toBe(0);
+    expect(saved.sections[0]?.lines[0]).toBe("D  G  A");
+    expect(saved.originalSections[0]?.lines[0]).toBe("D  G  A");
+  });
+
+  it("writes chord edits back to the original key when the key is unchanged", () => {
+    const transposed = transposeByStep(song, 2, "auto");
+    const saved = commitSongEdits(transposed, {
+      ...transposed,
+      sections: lines("D  G  A"),
+    });
+
+    expect(saved.originalKey).toBe("C");
+    expect(saved.transposeOffset).toBe(2);
+    expect(saved.originalSections[0]?.lines[0]).toBe("C  F  G");
+  });
+});
+
+describe("transposeToKey", () => {
+  it("keeps a minor song minor when a major key name is picked", () => {
+    const minor: Song = {
+      ...song,
+      key: "Em",
+      originalKey: "Em",
+      sections: [{ id: "verse", label: "[Verse]", lines: ["Em  Am  B7"] }],
+      originalSections: [
+        { id: "verse", label: "[Verse]", lines: ["Em  Am  B7"] },
+      ],
+    };
+    const moved = transposeToKey(minor, "G", "auto");
+
+    expect(moved.key).toBe("Gm");
+    expect(moved.sections[0]?.lines[0]).toBe("Gm  Cm  D7");
+  });
+
+  it("uses the picked name for a major song", () => {
+    expect(transposeToKey(song, "Eb", "auto").key).toBe("Eb");
+    expect(transposeToKey(song, "D", "auto").key).toBe("D");
+    expect(transposeToKey(song, "F#", "auto").key).toBe("F#");
+    expect(transposeToKey(song, "Gb", "auto").key).toBe("Gb");
+    expect(transposeToKey(song, "F#", "flat").key).toBe("Gb");
   });
 });
