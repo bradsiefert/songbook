@@ -1,7 +1,7 @@
 import {
   isChordLine,
   parseChord,
-  tokenizeLine,
+  tokenizeChordLine,
   type ParsedChord,
 } from "@/lib/chords/parse";
 import {
@@ -66,14 +66,17 @@ export function transposeChordLine(
     return line;
   }
 
-  const tokens = tokenizeLine(line);
+  const tokens = tokenizeChordLine(line);
   if (tokens.length === 0) {
     return line;
   }
 
   let result = "";
   for (const token of tokens) {
-    const transposed = transposeChordToken(token.text, semitones, spelling);
+    const transposed =
+      token.prefix +
+      transposeChordToken(token.chord, semitones, spelling) +
+      token.suffix;
     if (result.length < token.start) {
       result += " ".repeat(token.start - result.length);
     } else if (

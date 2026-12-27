@@ -200,3 +200,22 @@ describe("transposeLines", () => {
     ]);
   });
 });
+
+describe("parenthesized chords", () => {
+  it("transposes chords inside a parenthesized aside", () => {
+    expect(transposeChordLine("C (G) Am", 2, "sharp")).toBe("D (A) Bm");
+    expect(transposeChordLine("Gbmaj7 (Fm7 Ebm7)", 1, "sharp")).toBe(
+      "Gmaj7  (F#m7 Em7)",
+    );
+    expect(transposeChordLine("(Fm7 Ebm7)", 1, "sharp")).toBe("(F#m7 Em7)");
+  });
+
+  it("leaves other asides as written", () => {
+    expect(transposeChordLine("C  G  (x2)", 2, "sharp")).toBe("D  A  (x2)");
+    expect(transposeChordLine("C  G  (A cappella)", 2, "sharp")).toBe(
+      "D  A  (A cappella)",
+    );
+    expect(transposeChordLine("(fade)", 2, "sharp")).toBe("(fade)");
+    expect(transposeChordLine("(x)", 2, "sharp")).toBe("(x)");
+  });
+});

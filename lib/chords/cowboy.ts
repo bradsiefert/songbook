@@ -1,19 +1,14 @@
 import {
   isChordLine,
+  isMajorMarkedQuality,
+  isMinorQuality,
   isSpecialChordToken,
   parseChord,
-  tokenizeLine,
+  tokenizeChordLine,
 } from "@/lib/chords/parse"
 
 function chordRoot(parsed: NonNullable<ReturnType<typeof parseChord>>): string {
   return `${parsed.root}${parsed.rootAccidental}`
-}
-
-function isMinorQuality(quality: string): boolean {
-  if (/^maj/i.test(quality) || quality.startsWith("M") || quality.startsWith("Δ")) {
-    return false
-  }
-  return /^(?:m(?!aj)|min|mi|-)/i.test(quality)
 }
 
 function keepAlteredQuality(quality: string): boolean {
@@ -21,10 +16,10 @@ function keepAlteredQuality(quality: string): boolean {
 }
 
 function keepDominantSeventh(quality: string, minor: boolean): boolean {
-  if (minor || /maj7|maj9|maj11|maj13/i.test(quality)) {
+  if (minor || isMajorMarkedQuality(quality)) {
     return false
   }
-  return /(?:^|[^0-9])7/.test(quality) || quality === "7" || /^7/.test(quality)
+  return /(?:^|[^0-9])7/.test(quality)
 }
 
 export function simplifyCowboyChord(token: string): string {
@@ -55,14 +50,15 @@ export function simplifyCowboyLine(line: string): string {
     return line
   }
 
-  const tokens = tokenizeLine(line)
+  const tokens = tokenizeChordLine(line)
   if (tokens.length === 0) {
     return line
   }
 
   let result = ""
   for (const token of tokens) {
-    const simplified = simplifyCowboyChord(token.text)
+    const simplified =
+      token.prefix + simplifyCowboyChord(token.chord) + token.suffix
     if (result.length < token.start) {
       result += " ".repeat(token.start - result.length)
     } else if (

@@ -19,6 +19,16 @@ describe("simplifyCowboyChord", () => {
     expect(simplifyCowboyChord("C5")).toBe("C5")
     expect(simplifyCowboyChord("N.C.")).toBe("N.C.")
   })
+
+  it("reads M7, ma7, and Δ7 as major sevenths", () => {
+    expect(simplifyCowboyChord("CM7")).toBe("C")
+    expect(simplifyCowboyChord("Cma7")).toBe("C")
+    expect(simplifyCowboyChord("CΔ7")).toBe("C")
+    expect(simplifyCowboyChord("Cmin7")).toBe("Cm")
+    expect(simplifyCowboyChord("CMin7")).toBe("Cm")
+    expect(simplifyCowboyChord("Cmi7")).toBe("Cm")
+    expect(simplifyCowboyChord("CMi7")).toBe("Cm")
+  })
 })
 
 describe("simplifyCowboyLine", () => {
@@ -32,5 +42,12 @@ describe("simplifyCowboyLine", () => {
     expect(simplifyCowboyLine("Chord alignment over lyrics")).toBe(
       "Chord alignment over lyrics",
     )
+  })
+})
+
+describe("simplifyCowboyLine with parentheses", () => {
+  it("simplifies chords inside a parenthesized aside", () => {
+    expect(simplifyCowboyLine("Gbmaj7 (Fm7 Ebm7)")).toBe("Gb     (Fm  Ebm)")
+    expect(simplifyCowboyLine("(Fm7 Ebm7)")).toBe("(Fm  Ebm)")
   })
 })

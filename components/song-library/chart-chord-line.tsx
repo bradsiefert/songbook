@@ -5,11 +5,11 @@ import { ChordDiagramPopover } from "@/components/song-library/chord-diagram-pop
 import {
   isSpecialChordToken,
   parseChord,
-  tokenizeLine,
+  tokenizeChordLine,
 } from "@/lib/chords/parse";
 
 export function ChartChordLine({ line }: { line: string }) {
-  const tokens = tokenizeLine(line);
+  const tokens = tokenizeChordLine(line);
   const parts: ReactNode[] = [];
   let cursor = 0;
 
@@ -17,12 +17,14 @@ export function ChartChordLine({ line }: { line: string }) {
     if (token.start > cursor) {
       parts.push(line.slice(cursor, token.start));
     }
-    if (!isSpecialChordToken(token.text) && parseChord(token.text)) {
+    if (!isSpecialChordToken(token.chord) && parseChord(token.chord)) {
       parts.push(
+        token.prefix,
         <ChordDiagramPopover
           key={`${token.start}-${token.text}`}
-          chord={token.text}
+          chord={token.chord}
         />,
+        token.suffix,
       );
     } else {
       parts.push(
