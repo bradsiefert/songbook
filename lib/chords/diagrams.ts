@@ -1,9 +1,11 @@
 import { notePitchClass } from "@/lib/chords/keys";
 import {
   isChordLine,
+  isMajorMarkedQuality,
+  isMinorQuality,
   isSpecialChordToken,
   parseChord,
-  tokenizeLine,
+  tokenizeChordLine,
 } from "@/lib/chords/parse";
 
 export type CagedForm = "C" | "A" | "G" | "E" | "D";
@@ -14,7 +16,14 @@ export type GuitarVoicing = {
   form?: CagedForm;
 };
 
-type VoicingKind = "major" | "minor" | "dom7";
+type VoicingKind =
+  | "major"
+  | "minor"
+  | "dom7"
+  | "sus2"
+  | "sus4"
+  | "dim"
+  | "aug";
 
 const OPEN_VOICINGS: Record<string, GuitarVoicing> = {
   C: { frets: [-1, 3, 2, 0, 1, 0], form: "C" },
@@ -57,13 +66,22 @@ function rootPitchClass(root: string, accidental: "" | "#" | "b"): number {
 }
 
 function voicingKind(quality: string): VoicingKind {
-  if (/^(?:m(?!aj)|min|mi|-)/i.test(quality) && !/^maj/i.test(quality)) {
-    return "minor";
+  if (/sus2/i.test(quality)) {
+    return "sus2";
   }
-  if (
-    !/^maj/i.test(quality) &&
-    (/(?:^|[^0-9])7/.test(quality) || quality === "7" || /^7/.test(quality))
-  ) {
+  if (/sus/i.test(quality)) {
+    return "sus4";
+  }
+  if (/dim|°|ø/i.test(quality)) {
+    return "dim";
+  }
+  if (isMinorQuality(quality)) {
+    return /[b♭]5/.test(quality) ? "dim" : "minor";
+  }
+  if (/aug|\+|[#♯]5/i.test(quality)) {
+    return "aug";
+  }
+  if (!isMajorMarkedQuality(quality) && /(?:^|[^0-9])7/.test(quality)) {
     return "dom7";
   }
   return "major";
@@ -71,12 +89,90 @@ function voicingKind(quality: string): VoicingKind {
 
 type StringSpec = number | "mute";
 
+type Shape = [
+  StringSpec,
+  StringSpec,
+  StringSpec,
+  StringSpec,
+  StringSpec,
+  StringSpec,
+];
+
+type FormSpec = {
+  /** Open pitch class of the string that carries the root. */
+  rootString: number;
+  barre: boolean;
+  /** Fret offsets from the root fret, low E to high E. */
+  shapes: Partial<Record<VoicingKind, Shape>>;
+};
+
+const X = "mute";
+
+const FORM_SPECS: Record<CagedForm, FormSpec> = {
+  C: {
+    rootString: 9,
+    barre: false,
+    shapes: {
+      major: [X, 0, -1, -3, -2, -3],
+      minor: [X, 0, -2, -3, -2, X],
+      dom7: [X, 0, -1, 0, -2, -3],
+      aug: [X, 0, -1, -2, -2, X],
+    },
+  },
+  A: {
+    rootString: 9,
+    barre: true,
+    shapes: {
+      major: [X, 0, 2, 2, 2, 0],
+      minor: [X, 0, 2, 2, 1, 0],
+      dom7: [X, 0, 2, 0, 2, 0],
+      sus2: [X, 0, 2, 2, 0, 0],
+      sus4: [X, 0, 2, 2, 3, 0],
+      dim: [X, 0, 1, 2, 1, X],
+      aug: [X, 0, 3, 2, 2, X],
+    },
+  },
+  G: {
+    rootString: 4,
+    barre: false,
+    shapes: {
+      major: [0, -1, -3, -3, -3, 0],
+      dom7: [0, -1, -3, -3, -3, -2],
+    },
+  },
+  E: {
+    rootString: 4,
+    barre: true,
+    shapes: {
+      major: [0, 2, 2, 1, 0, 0],
+      minor: [0, 2, 2, 0, 0, 0],
+      dom7: [0, 2, 0, 1, 0, 0],
+      sus4: [0, 2, 2, 2, 0, 0],
+      dim: [0, 1, 2, 0, X, X],
+      aug: [0, X, 2, 1, 1, X],
+    },
+  },
+  D: {
+    rootString: 2,
+    barre: false,
+    shapes: {
+      major: [X, X, 0, 2, 3, 2],
+      minor: [X, X, 0, 2, 3, 1],
+      dom7: [X, X, 0, 2, 1, 2],
+      sus2: [X, X, 0, 2, 3, 0],
+      sus4: [X, X, 0, 2, 3, 3],
+      dim: [X, X, 0, 1, 3, 1],
+      aug: [X, X, 0, 3, 3, 2],
+    },
+  },
+};
+
 function fretsFromRoot(
   root: number,
-  specs: [StringSpec, StringSpec, StringSpec, StringSpec, StringSpec, StringSpec],
-): [number, number, number, number, number, number] | null {
+  shape: Shape,
+): GuitarVoicing["frets"] | null {
   const frets: number[] = [];
-  for (const spec of specs) {
+  for (const spec of shape) {
     if (spec === "mute") {
       frets.push(-1);
       continue;
@@ -87,113 +183,16 @@ function fretsFromRoot(
     }
     frets.push(fret);
   }
-  return frets as [number, number, number, number, number, number];
+  return frets as GuitarVoicing["frets"];
 }
 
-/** Root fret on a string: open pitch class → fret for target pitch. */
-function rootFretOnString(openPitch: number, pitchClass: number): number {
-  return (pitchClass - openPitch + 12) % 12;
-}
-
-function eForm(
-  pitchClass: number,
-  kind: VoicingKind,
-): GuitarVoicing | null {
-  const r = rootFretOnString(4, pitchClass);
-  const specs: Parameters<typeof fretsFromRoot>[1] =
-    kind === "minor"
-      ? [0, 2, 2, 0, 0, 0]
-      : kind === "dom7"
-        ? [0, 2, 0, 1, 0, 0]
-        : [0, 2, 2, 1, 0, 0];
-  const frets = fretsFromRoot(r, specs);
-  if (!frets) {
-    return null;
+function barreAt(root: number, shape: Shape): GuitarVoicing["barre"] {
+  const from = shape.indexOf(0);
+  const to = shape.lastIndexOf(0);
+  if (root === 0 || from === to) {
+    return undefined;
   }
-  return {
-    frets,
-    barre: r > 0 ? { fret: r, from: 0, to: 5 } : undefined,
-    form: "E",
-  };
-}
-
-function aForm(
-  pitchClass: number,
-  kind: VoicingKind,
-): GuitarVoicing | null {
-  const r = rootFretOnString(9, pitchClass);
-  const specs: Parameters<typeof fretsFromRoot>[1] =
-    kind === "minor"
-      ? ["mute", 0, 2, 2, 1, 0]
-      : kind === "dom7"
-        ? ["mute", 0, 2, 0, 2, 0]
-        : ["mute", 0, 2, 2, 2, 0];
-  const frets = fretsFromRoot(r, specs);
-  if (!frets) {
-    return null;
-  }
-  return {
-    frets,
-    barre: r > 0 ? { fret: r, from: 1, to: 5 } : undefined,
-    form: "A",
-  };
-}
-
-function cForm(
-  pitchClass: number,
-  kind: VoicingKind,
-): GuitarVoicing | null {
-  const r = rootFretOnString(9, pitchClass);
-  // Open C: [-1, 3, 2, 0, 1, 0] relative to A-root 3
-  const specs: Parameters<typeof fretsFromRoot>[1] =
-    kind === "minor"
-      ? ["mute", 0, -1, -3, -3, -3]
-      : kind === "dom7"
-        ? ["mute", 0, -1, 0, -2, -3]
-        : ["mute", 0, -1, -3, -2, -3];
-  const frets = fretsFromRoot(r, specs);
-  if (!frets) {
-    return null;
-  }
-  return { frets, form: "C" };
-}
-
-function gForm(
-  pitchClass: number,
-  kind: VoicingKind,
-): GuitarVoicing | null {
-  const r = rootFretOnString(4, pitchClass);
-  // Open G: [3, 2, 0, 0, 0, 3] relative to E-root 3
-  const specs: Parameters<typeof fretsFromRoot>[1] =
-    kind === "minor"
-      ? [0, -1, -3, -3, -4, 0]
-      : kind === "dom7"
-        ? [0, -1, -3, -3, -3, -2]
-        : [0, -1, -3, -3, -3, 0];
-  const frets = fretsFromRoot(r, specs);
-  if (!frets) {
-    return null;
-  }
-  return { frets, form: "G" };
-}
-
-function dForm(
-  pitchClass: number,
-  kind: VoicingKind,
-): GuitarVoicing | null {
-  const r = rootFretOnString(2, pitchClass);
-  // Open D: [-1, -1, 0, 2, 3, 2] relative to D-root 0
-  const specs: Parameters<typeof fretsFromRoot>[1] =
-    kind === "minor"
-      ? ["mute", "mute", 0, 2, 3, 1]
-      : kind === "dom7"
-        ? ["mute", "mute", 0, 2, 1, 2]
-        : ["mute", "mute", 0, 2, 3, 2];
-  const frets = fretsFromRoot(r, specs);
-  if (!frets) {
-    return null;
-  }
-  return { frets, form: "D" };
+  return { fret: root, from, to };
 }
 
 function formVoicing(
@@ -201,22 +200,21 @@ function formVoicing(
   pitchClass: number,
   kind: VoicingKind,
 ): GuitarVoicing | null {
-  switch (form) {
-    case "C":
-      return cForm(pitchClass, kind);
-    case "A":
-      return aForm(pitchClass, kind);
-    case "G":
-      return gForm(pitchClass, kind);
-    case "E":
-      return eForm(pitchClass, kind);
-    case "D":
-      return dForm(pitchClass, kind);
-    default: {
-      const _exhaustive: never = form;
-      return _exhaustive;
-    }
+  const spec = FORM_SPECS[form];
+  const shape = spec.shapes[kind];
+  if (!shape) {
+    return null;
   }
+  const root = (pitchClass - spec.rootString + 12) % 12;
+  const frets = fretsFromRoot(root, shape);
+  if (!frets) {
+    return null;
+  }
+  return {
+    frets,
+    barre: spec.barre ? barreAt(root, shape) : undefined,
+    form,
+  };
 }
 
 function neckPosition(voicing: GuitarVoicing): number {
@@ -231,6 +229,27 @@ function fretsKey(voicing: GuitarVoicing): string {
   return voicing.frets.join(",");
 }
 
+/** Suffix of the plain open chord that can stand in, or null when none can. */
+function openFallbackSuffix(kind: VoicingKind): string | null {
+  switch (kind) {
+    case "major":
+      return "";
+    case "minor":
+      return "m";
+    case "dom7":
+      return "7";
+    case "sus2":
+    case "sus4":
+    case "dim":
+    case "aug":
+      return null;
+    default: {
+      const unhandled: never = kind;
+      return unhandled;
+    }
+  }
+}
+
 function openLookupNames(
   root: string,
   accidental: "" | "#" | "b",
@@ -238,12 +257,12 @@ function openLookupNames(
   kind: VoicingKind,
 ): string[] {
   const exact = chordName(root, accidental, quality);
-  const triad = chordName(
-    root,
-    accidental,
-    kind === "minor" ? "m" : kind === "dom7" ? "7" : "",
-  );
-  return exact === triad ? [exact] : [exact, triad];
+  const suffix = openFallbackSuffix(kind);
+  if (suffix === null) {
+    return [exact];
+  }
+  const fallback = chordName(root, accidental, suffix);
+  return exact === fallback ? [exact] : [exact, fallback];
 }
 
 export function lookupGuitarVoicings(chord: string): GuitarVoicing[] {
@@ -299,15 +318,15 @@ export function collectUniqueChords(
       if (!isChordLine(line)) {
         continue;
       }
-      for (const token of tokenizeLine(line)) {
-        if (isSpecialChordToken(token.text) || !parseChord(token.text)) {
+      for (const token of tokenizeChordLine(line)) {
+        if (isSpecialChordToken(token.chord) || !parseChord(token.chord)) {
           continue;
         }
-        if (seen.has(token.text)) {
+        if (seen.has(token.chord)) {
           continue;
         }
-        seen.add(token.text);
-        chords.push(token.text);
+        seen.add(token.chord);
+        chords.push(token.chord);
       }
     }
   }
