@@ -22,11 +22,29 @@ import {
   soundingLineFromCapo,
   viewSections,
 } from "@/lib/library/ops";
+import { clampCapo } from "@/lib/library/song-defaults";
 import type { ChartSection, Song } from "@/lib/library/types";
 
-function lineSelector(sectionId: string, lineIndex: number): string {
-  return `[data-chart-line="${sectionId}-${lineIndex}"]`;
+function lineField(sectionId: string, lineIndex: number): string {
+  return `${sectionId}-${lineIndex}`;
 }
+
+function lineSelector(sectionId: string, lineIndex: number): string {
+  return `[data-chart-line="${lineField(sectionId, lineIndex)}"]`;
+}
+
+/**
+ * The text as typed in the focused line. With a capo on, a line is stored
+ * sounding and shown as shapes, and that round trip realigns chords and drops
+ * trailing spaces, so the input cannot be driven by the stored line mid-edit.
+ */
+type TypedLine = {
+  field: string;
+  typed: string;
+  stored: string;
+  capo: number;
+  preference: AccidentalPreference;
+};
 
 function focusLine(sectionId: string, lineIndex: number): void {
   requestAnimationFrame(() => {
@@ -56,7 +74,12 @@ export function ChartDocument({
   cowboyChords?: boolean;
   onChange?: (song: Song) => void;
 }) {
+  const capo = clampCapo(song.capo);
   const [sectionToDelete, setSectionToDelete] = useState<string | null>(null);
+  const [typedLine, setTypedLine] = useState<TypedLine | null>(null);
+  if (!editing && typedLine !== null) {
+    setTypedLine(null);
+  }
   const displaySections = viewSections(song, {
     editing,
     preference,
@@ -86,9 +109,36 @@ export function ChartDocument({
     if (!section) {
       return;
     }
+    const stored = soundingLine(text);
     const lines = [...section.lines];
-    lines[lineIndex] = soundingLine(text);
+    lines[lineIndex] = stored;
+    if (capo > 0) {
+      setTypedLine({
+        field: lineField(sectionId, lineIndex),
+        typed: text,
+        stored,
+        capo,
+        preference,
+      });
+    } else if (typedLine !== null) {
+      setTypedLine(null);
+    }
     updateSection(sectionId, { lines });
+  };
+
+  const lineValue = (sectionId: string, lineIndex: number, line: string) => {
+    if (
+      !typedLine ||
+      typedLine.field !== lineField(sectionId, lineIndex) ||
+      typedLine.capo !== capo ||
+      typedLine.preference !== preference
+    ) {
+      return line;
+    }
+    const stored = song.sections.find((item) => item.id === sectionId)?.lines[
+      lineIndex
+    ];
+    return stored === typedLine.stored ? typedLine.typed : line;
   };
 
   const insertLine = (
@@ -299,10 +349,11 @@ export function ChartDocument({
                     {editing ? (
                       <input
                         className="chart-line chart-field"
-                        data-chart-line={`${section.id}-${lineIndex}`}
-                        value={line}
+                        data-chart-line={lineField(section.id, lineIndex)}
+                        value={lineValue(section.id, lineIndex, line)}
                         spellCheck={false}
                         aria-label="Chart Line"
+                        onBlur={() => setTypedLine(null)}
                         onChange={(event) =>
                           updateLine(section.id, lineIndex, event.target.value)
                         }
