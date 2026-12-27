@@ -286,3 +286,32 @@ describe("catalog files", () => {
     expect(reloaded.songs).toEqual([]);
   });
 });
+
+describe("songFromCatalog section ids", () => {
+  it("gives every section its own id after a section was deleted", () => {
+    const threeSections: BundledSong = {
+      ...chart,
+      sections: [
+        { label: "[Verse]", lines: ["C G", "Line"] },
+        { label: "[Chorus]", lines: ["F C", "Line"] },
+        { label: "[Bridge]", lines: ["Am G", "Line"] },
+      ],
+    };
+    const published = songFromCatalog(threeSections);
+    const withoutFirst: Song = {
+      ...published,
+      originalSections: published.originalSections.slice(1),
+    };
+
+    const restored = songFromCatalog(threeSections, withoutFirst);
+    const ids = restored.sections.map((section) => section.id);
+
+    expect(restored.sections.map((section) => section.label)).toEqual([
+      "[Verse]",
+      "[Chorus]",
+      "[Bridge]",
+    ]);
+    expect(new Set(ids).size).toBe(3);
+    expect(restored.originalSections.map((section) => section.id)).toEqual(ids);
+  });
+});

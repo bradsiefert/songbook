@@ -11,11 +11,19 @@ function withStableSectionIds(
   sections: ChartSection[],
   previous?: ChartSection[],
 ): ChartSection[] {
-  return sections.map((section, index) => ({
-    id: previous?.[index]?.id ?? catalogSectionId(songId, index),
-    label: section.label,
-    lines: [...section.lines],
-  }));
+  const used = new Set<string>();
+  return sections.map((section, index) => {
+    // After a section is deleted, the remaining ids no longer match their
+    // index, so both the kept id and the catalog id can already be taken.
+    let id = previous?.[index]?.id;
+    let next = index;
+    while (id === undefined || used.has(id)) {
+      id = catalogSectionId(songId, next);
+      next += 1;
+    }
+    used.add(id);
+    return { id, label: section.label, lines: [...section.lines] };
+  });
 }
 
 export function songFromCatalog(
