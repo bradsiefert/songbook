@@ -1,0 +1,82 @@
+{
+  "id": "you-and-i",
+  "title": "You and I",
+  "artist": "Ingrid Michaelson",
+  "collectionIds": [
+    "family-singalong"
+  ],
+  "key": "C",
+  "timeSignature": "4/4",
+  "bpm": "135",
+  "sourceLabel": "Hal Leonard guitar chords; Musicnotes piano/vocal; Ultimate Guitar ukulele and guitar chords; Hooktheory",
+  "sourceUrl": "https://www.sheetmusicdirect.com/se/ID_No/163011/Product.aspx",
+  "youtubeUrl": "https://www.youtube.com/watch?v=t5xJEnWbBpA",
+  "appleMusicUrl": "https://music.apple.com/us/song/you-and-i/1511264861",
+  "spotifyUrl": "https://open.spotify.com/track/7aohwSiTDju51QmC54AUba",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "| C | C | C | C |"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "C                                Csus4",
+        "Don't you worry there, my honey, we might not have any money,",
+        "Am                                F",
+        "but we've got our love to pay the bills.",
+        "C                                    Csus4",
+        "Maybe I think you're cute and funny, maybe I wanna do what bunnies",
+        "Am                              F",
+        "do with you, if you know what I mean."
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "    C                  E7              F                     C",
+        "Oh, let's get rich and buy our parents homes in the South of France",
+        "          C                  E7                      F                 Gsus4",
+        "Let's get rich and give everybody nice sweaters, and teach them how to dance",
+        "G         C                  E7",
+        "Let's get rich and build our house on a mountain,",
+        "       F                   D7",
+        "making everybody look like ants",
+        "            C              F  G       C",
+        "From way up there, you and I, you and I"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "      C                                Csus4",
+        "Well, you might be a bit confused, and you might be a little bit bruised,",
+        "    Am                             F",
+        "but baby, how we spoon like no one else",
+        "   C                                    Csus4",
+        "So I will help you read those books, if you will soothe my worried looks,",
+        "    Am                              F",
+        "and we will put the lonesome on the shelf"
+      ]
+    },
+    {
+      "label": "[Interlude]",
+      "lines": [
+        "C  Csus4  C  Csus4  C"
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        "N.C.",
+        "Oh, let's get rich and buy our parents homes in the South of France",
+        "Let's get rich and give everybody nice sweaters, and teach them how to dance",
+        "Let's get rich and build our house on a mountain,",
+        "making everybody look like ants",
+        "From way up there, you and I, you and I"
+      ]
+    }
+  ]
+}

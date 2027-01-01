@@ -1,0 +1,117 @@
+{
+  "id": "aint-it-fun",
+  "title": "Ain't It Fun",
+  "artist": "Paramore",
+  "collectionIds": [
+    "family-singalong"
+  ],
+  "key": "C#m",
+  "timeSignature": "4/4",
+  "bpm": "104",
+  "sourceLabel": "Hal Leonard piano/vocal/guitar; Musicnotes piano/vocal/guitar; Ultimate Guitar chords; Hooktheory",
+  "sourceUrl": "https://www.sheetmusicdirect.com/se/ID_No/150374/Product.aspx",
+  "youtubeUrl": "https://www.youtube.com/watch?v=2IA7QExh-NQ",
+  "appleMusicUrl": "https://music.apple.com/us/song/aint-it-fun/593148438",
+  "spotifyUrl": "https://open.spotify.com/track/1j8z4TTjJ1YOdoFEDwJTQa",
+  "sections": [
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "        Amaj7 C#m                 E                   Amaj7",
+        "I don't mind, Letting you down easy, but just give it time.",
+        "      C#m                        E                 Amaj7",
+        "If it don't hurt now, well, just wait, just wait a while.",
+        "               C#m             E       Amaj7         C#m                  E",
+        "You're not the big fish in the pond no more. You are what they're feeding on."
+      ]
+    },
+    {
+      "label": "[Pre-Chorus]",
+      "lines": [
+        "   Amaj7                          C#m7              E      Amaj7 C#m E",
+        "So what are you gonna do when the world don't orbit around you?",
+        "   Amaj7                          C#m7              E      Amaj7 C#m",
+        "So what are you gonna do when the world don't orbit around you?"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "         A    C#m    E      A            C#m7 E",
+        "Ain't it fun? Living in the real world?",
+        "         A     C#m7  E    A      C#m7 E",
+        "Ain't it good? Being all alone?"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "             Amaj7 C#m              E                 Amaj7",
+        "Where you're from, you might be the one who's running things.",
+        "              C#m                 E                Amaj7",
+        "Well, you can ring anybody's bell and get what you want.",
+        "              C#m       E        Amaj7            C#m            E",
+        "You see, it's easy to ignore trouble, when you're living in a bubble."
+      ]
+    },
+    {
+      "label": "[Pre-Chorus]",
+      "lines": [
+        "   Amaj7                          C#m7              E      Amaj7 C#m E",
+        "So what are you gonna do when the world don't orbit around you?",
+        "   Amaj7                        C#m7          E         Amaj7 C#m",
+        "So what are you gonna do when nobody wants to fool with you?"
+      ]
+    },
+    {
+      "label": "[Post-Chorus]",
+      "lines": [
+        "         A                                E                       B",
+        "Ain't it good to be on your own? Ain't it fun? You can't count on no one.",
+        "         A    C#m7   E      A            C#m7 E",
+        "Ain't it fun? Living in the real world?"
+      ]
+    },
+    {
+      "label": "[Bridge]",
+      "lines": [
+        "E",
+        "Don't go crying to your mama, 'cause you're on your own in the real world.",
+        "Amaj7                         E",
+        "Don't go crying to your mama, 'cause you're on your own in the real world."
+      ]
+    },
+    {
+      "label": "[Breakdown]",
+      "lines": [
+        "N.C.",
+        "Ain't it fun? Ain't it fun? Baby, now you're one of us",
+        "Ain't it fun? Ain't it fun? Ain't it fun?"
+      ]
+    },
+    {
+      "label": "[Final Chorus]",
+      "lines": [
+        "         A    C#m    E      A            C#m7 E",
+        "Ain't it fun? Living in the real world?",
+        "         A                    C#m7  E    A      C#m7 E",
+        "Ain't it good, ain't it good? Being all alone?",
+        "         A    E      B      A",
+        "Ain't it fun? Living in the real world?",
+        "            E                 B",
+        "('Cause the world don't orbit around you)",
+        "         A                    C#m7  E    A      C#m7 E",
+        "Ain't it good, ain't it good? Being all alone?"
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        "A               C#m     E",
+        "Don't go crying to your mama (run to your mama)",
+        "A                     C#m        E",
+        "'Cause you're on your own in the real world (don't go crying)"
+      ]
+    }
+  ]
+}

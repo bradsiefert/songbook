@@ -1,0 +1,56 @@
+{
+  "id": "pure-imagination",
+  "title": "Pure Imagination",
+  "artist": "Gene Wilder",
+  "collectionIds": [
+    "family-singalong"
+  ],
+  "key": "Db",
+  "timeSignature": "4/4",
+  "bpm": "124",
+  "sourceLabel": "Hooktheory (Gene Wilder, Db); Musicnotes lead sheet and piano/vocal; Ultimate Guitar soundtrack ver 4 & ver 3 (transposed to Db)",
+  "sourceUrl": "https://www.hooktheory.com/theorytab/view/gene-wilder/pure-imagination",
+  "youtubeUrl": "https://www.youtube.com/watch?v=A-DuOmA75lI",
+  "appleMusicUrl": "https://music.apple.com/us/song/pure-imagination/1440841512",
+  "spotifyUrl": "https://open.spotify.com/track/4f4HLo6L9CJNhD4mEYxrCL",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "Ladies and gentlemen, boys and girls, the chocolate room",
+        "Hold your breath, make a wish, count to three"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "          Ebm7          Ab7     Dbmaj7   Ebm7   Edim7 Dbmaj7",
+        "Come with me and you'll be in a world of pure i-mag-i-na-tion",
+        "Bbm7   Ebm7            Ab7      Edim7        Dbmaj7  Db6",
+        "Take a look and you'll see into your i-mag-i-na-tion",
+        "         Ebm7       Ab7             Dbmaj7 Ebm7     Edim7  Fm7",
+        "We'll be-gin with a spin, traveling in the world of my cre-a-tion",
+        "Bbm7       Ebm7        Ab7       Fmaj7",
+        "What we'll see will de-fy ex-pla-na-tion"
+      ]
+    },
+    {
+      "label": "[Chorus]",
+      "lines": [
+        "Gbmaj7              Fm7   Bb7    Ebm7          Ab7       Dbmaj7",
+        "If you want to view par-a-dise,  simply look a-round and view it",
+        "Gm7b5        C7b9     Fm7    Bb7                Eb9            Ebm7     Ab7",
+        "Anything you want to, do it; want to change the world? There's noth-ing to it"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "         Ebm7      Ab7         Dbmaj7    Ebm7   Edim7 Fm7",
+        "There is no life I know to com-pare with pure i-mag-i-na-tion",
+        "Bbm7   Ebm7             Ab7          Fmaj7  Abm7 Ab7 Db6",
+        "Living there, you'll be free, if you tru-ly wish to  be"
+      ]
+    }
+  ]
+}

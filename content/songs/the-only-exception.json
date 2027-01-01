@@ -1,0 +1,111 @@
+{
+  "id": "the-only-exception",
+  "title": "The Only Exception",
+  "artist": "Paramore",
+  "collectionIds": [
+    "family-singalong"
+  ],
+  "key": "B",
+  "timeSignature": "6/8",
+  "bpm": "138",
+  "sourceLabel": "Musicnotes piano/vocal and published score; Hal Leonard Brand New Eyes guitar tab; Ultimate Guitar; Hooktheory",
+  "sourceUrl": "https://www.musicnotes.com/sheetmusic/paramore/the-only-exception/MN0084459",
+  "youtubeUrl": "https://www.youtube.com/watch?v=-J7J_IWUhls",
+  "appleMusicUrl": "https://music.apple.com/us/song/the-only-exception/604800419",
+  "spotifyUrl": "https://open.spotify.com/track/7JIuqL4ZqkpfGKQhYlrirs",
+  "sections": [
+    {
+      "label": "[Intro]",
+      "lines": [
+        "| B | B | F#m6 | Emaj7 |",
+        "| B | B | F#m6 | Emaj7 |"
+      ]
+    },
+    {
+      "label": "[Verse 1]",
+      "lines": [
+        "B                                  F#m6                 Emaj7",
+        "When I was younger, I saw my daddy cry and curse at the wind",
+        "   B                                                F#m6       Emaj7",
+        "He broke his own heart and I watched as he tried to reassemble it",
+        "    B                                       F#m6        Emaj7",
+        "And my momma swore that she would never let herself for-get",
+        "    B                                                  F#m6",
+        "And that was the day that I promised I'd never sing of love",
+        "                  Emaj7",
+        "If it does not ex-ist"
+      ]
+    },
+    {
+      "label": "[Chorus 1]",
+      "lines": [
+        "             B                           F#m6        Emaj7",
+        "But darling, you are the only exception, you are the only exception",
+        "B                           F#m6        Emaj7          B",
+        "You are the only exception, you are the only exception"
+      ]
+    },
+    {
+      "label": "[Verse 2]",
+      "lines": [
+        "B                                 F#m6                 Emaj7",
+        "Maybe I know somewhere deep in my soul that love never lasts",
+        "    B                                       F#m6                     Emaj7",
+        "And we've got to find other ways to make it alone or keep a straight face",
+        "    B                                      F#m6        Emaj7",
+        "And I've always lived like this, keeping a comfortable distance",
+        "    B                                               F#m6              Emaj7",
+        "And up until now I had sworn to myself that I'm con-tent with lone-li-ness",
+        "        B",
+        "Because none of it was ever worth the risk"
+      ]
+    },
+    {
+      "label": "[Chorus 2]",
+      "lines": [
+        "      B                           F#m6        Emaj7",
+        "Well, you are the only exception, you are the only exception",
+        "B                           F#m6        Emaj7          C#madd9",
+        "You are the only exception, you are the only exception"
+      ]
+    },
+    {
+      "label": "[Solo]",
+      "lines": [
+        "| C#madd9 | C#madd9 | B | F#6 |",
+        "| C#madd9 | C#madd9 | B | F#6 |"
+      ]
+    },
+    {
+      "label": "[Bridge]",
+      "lines": [
+        "           C#madd9",
+        "I've got a tight grip on reality, but I can't",
+        "    B                           F#6",
+        "Let go of what's in front of me here",
+        "              C#madd9",
+        "I know you're leaving in the morning when you wake up",
+        "         B                                  F#6    Eadd9",
+        "Leave me with some kind of proof it's not a dream, whoa"
+      ]
+    },
+    {
+      "label": "[Final Chorus]",
+      "lines": [
+        "B                           F#m6        Emaj7",
+        "You are the only exception, you are the only exception",
+        "B                           F#m6        Emaj7",
+        "You are the only exception, you are the only exception"
+      ]
+    },
+    {
+      "label": "[Outro]",
+      "lines": [
+        "    Aadd#11   Emaj7         B",
+        "And I'm on my way to believ-ing",
+        "        Aadd#11   E             B",
+        "Oh, and I'm on my way to believ-ing"
+      ]
+    }
+  ]
+}
