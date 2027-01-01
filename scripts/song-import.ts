@@ -13,6 +13,10 @@ import { PAGES_PREVIEW_MISSING } from "../lib/import/pages";
 import { sourceLabelFromUrl } from "../lib/import/source";
 import { slugifySongTitle } from "../lib/import/to-song";
 import type { BundledSong, ChartParseResult } from "../lib/import/types";
+import {
+  MAX_CHART_LINE_LENGTH,
+  findOverlongChartLines,
+} from "../lib/chart/line-length";
 import { writeSongIndex } from "../lib/songs/write-song-index";
 
 const execFileAsync = promisify(execFile);
@@ -123,6 +127,12 @@ async function main(): Promise<void> {
     for (const warning of parsed.warnings) {
       console.warn(warning);
     }
+  }
+  for (const line of findOverlongChartLines(song.sections)) {
+    const label = line.sectionLabel || "Section";
+    console.warn(
+      `${label} line ${line.lineIndex + 1} is ${line.length} characters, ${line.overflowBy} over the ${MAX_CHART_LINE_LENGTH}-character chart line limit.`,
+    );
   }
   console.log(`Wrote content/songs/${slug}.json`);
 }
