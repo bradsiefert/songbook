@@ -14,7 +14,13 @@ import {
   AlertDialogPopup,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import {
+  MAX_CHART_LINE_LENGTH,
+  chartLineLength,
+  findOverlongChartLines,
+} from "@/lib/chart/line-length";
 import { isChordLine } from "@/lib/chords/parse";
 import type { AccidentalPreference } from "@/lib/chords/keys";
 import {
@@ -91,6 +97,7 @@ export function ChartDocument({
   const pendingSection = song.sections.find(
     (section) => section.id === sectionToDelete,
   );
+  const overlongLines = editing ? findOverlongChartLines(displaySections) : [];
 
   const update = (patch: Partial<Song>) => {
     onChange?.({ ...song, ...patch });
@@ -350,6 +357,12 @@ export function ChartDocument({
                       <input
                         className="chart-line chart-field"
                         data-chart-line={lineField(section.id, lineIndex)}
+                        data-overlong={
+                          chartLineLength(lineValue(section.id, lineIndex, line)) >
+                          MAX_CHART_LINE_LENGTH
+                            ? "true"
+                            : undefined
+                        }
                         value={lineValue(section.id, lineIndex, line)}
                         spellCheck={false}
                         aria-label="Chart Line"
@@ -375,6 +388,28 @@ export function ChartDocument({
       </article>
 
       <div className="chart-extras">
+        {editing && overlongLines.length > 0 ? (
+          <Alert variant="warning" role="status">
+            <AlertTitle>Long Lines</AlertTitle>
+            <AlertDescription>
+              <p>
+                {overlongLines.length === 1
+                  ? "1 line is"
+                  : `${overlongLines.length} lines are`}{" "}
+                longer than {MAX_CHART_LINE_LENGTH} characters and can run off
+                the chart.
+              </p>
+              <ul className="chart-line-warnings">
+                {overlongLines.map((item) => (
+                  <li key={`${item.sectionIndex}-${item.lineIndex}`}>
+                    {item.sectionLabel || "Section"} line {item.lineIndex + 1}:{" "}
+                    {item.length} characters, {item.overflowBy} over
+                  </li>
+                ))}
+              </ul>
+            </AlertDescription>
+          </Alert>
+        ) : null}
         {editing ? (
           <SongListenLinks song={song} editing onChange={onChange} />
         ) : null}

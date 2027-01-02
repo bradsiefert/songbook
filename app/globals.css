@@ -1159,6 +1159,32 @@ body {
   margin-top: 16pt;
 }
 
+/*
+ * Long lines paint past the white page. On the dark stage they disappear,
+ * which looks like the page clipped them. Scroll them inside the page on
+ * screen. Skip editing so the section delete button, which sits left of
+ * the page, stays visible. PDF export does not use this CSS.
+ */
+.chart-page:not([data-editing="true"]):not([data-lyrics-only]) {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.chart-page[data-editing="true"] .chart-line[data-overlong="true"] {
+  background: color-mix(in oklab, var(--warning) 18%, transparent);
+}
+
+.chart-line-warnings {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+}
+
+@media print {
+  .chart-page:not([data-editing="true"]):not([data-lyrics-only]) {
+    overflow: visible;
+  }
+}
+
 .chart-extras {
   grid-row: 2;
   display: grid;
