@@ -14,6 +14,7 @@ import {
 import {
   DEFAULT_THEME,
   THEME_OPTIONS,
+  isThemeOption,
   type ThemeOption,
 } from "@/components/theme-provider";
 import { withThemeViewTransition } from "@/lib/theme/with-view-transition";
@@ -23,10 +24,6 @@ const THEME_LABELS: Record<ThemeOption, string> = {
   dark: "Dark",
   "dark-page": "Dark Page",
 };
-
-function isThemeOption(value: string | undefined): value is ThemeOption {
-  return THEME_OPTIONS.includes(value as ThemeOption);
-}
 
 function subscribeMounted() {
   return () => {};

@@ -10,7 +10,9 @@ export const THEME_OPTIONS = ["light", "dark", "dark-page"] as const;
 export type ThemeOption = (typeof THEME_OPTIONS)[number];
 export const DEFAULT_THEME: ThemeOption = "dark";
 
-function isThemeOption(value: string | undefined): value is ThemeOption {
+export function isThemeOption(
+  value: string | undefined,
+): value is ThemeOption {
   return THEME_OPTIONS.includes(value as ThemeOption);
 }
 

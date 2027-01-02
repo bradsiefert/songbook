@@ -109,47 +109,27 @@ export function SongListenLinks({
   editing?: boolean;
   onChange?: (song: Song) => void;
 }) {
-  if (editing) {
-    return (
-      <section className="song-listen-links" aria-label="Listen Links">
-        <h2 className="song-listen-links-title">Listen Links</h2>
-        <div className="song-listen-links-fields">
-          {LISTEN_LINKS.map((item) => (
-            <Field key={item.key}>
-              <FieldLabel>{item.label}</FieldLabel>
-              <Input
-                value={song[item.key]}
-                placeholder="https://"
-                onChange={(event) =>
-                  onChange?.({ ...song, [item.key]: event.target.value })
-                }
-              />
-            </Field>
-          ))}
-        </div>
-      </section>
-    );
-  }
-
-  const links = songListenLinks(song);
-
-  if (links.length === 0) {
+  if (!editing) {
     return null;
   }
 
   return (
-    <nav className="song-listen-links" aria-label="Listen Links">
+    <section className="song-listen-links" aria-label="Listen Links">
       <h2 className="song-listen-links-title">Listen Links</h2>
-      <ul className="song-listen-links-list">
-        {links.map((item) => (
-          <li key={item.key}>
-            <a href={item.href} target="_blank" rel="noreferrer">
-              {listenIcon(item.key)}
-              {item.label}
-            </a>
-          </li>
+      <div className="song-listen-links-fields">
+        {LISTEN_LINKS.map((item) => (
+          <Field key={item.key}>
+            <FieldLabel>{item.label}</FieldLabel>
+            <Input
+              value={song[item.key]}
+              placeholder="https://"
+              onChange={(event) =>
+                onChange?.({ ...song, [item.key]: event.target.value })
+              }
+            />
+          </Field>
         ))}
-      </ul>
-    </nav>
+      </div>
+    </section>
   );
 }
