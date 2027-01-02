@@ -16,7 +16,6 @@ import {
   publicCollections,
   songFileName,
 } from "@/lib/published/chart-file";
-import { songForPublish } from "@/lib/published/song-publish";
 import { writeSongIndex } from "@/lib/songs/write-song-index";
 
 export { bundledSongFromChart, publicCollections, songFileName };
@@ -207,25 +206,4 @@ export async function writeCatalog(
 
   await writeSongIndex(root);
   return readCatalog(root);
-}
-
-export async function writePublishedSong(
-  song: Song,
-  root = process.cwd(),
-): Promise<Song> {
-  const bundled = bundledSongFromChart(songForPublish(song));
-  await writeSongFile(bundled, root);
-  await writeSongIndex(root);
-  return songFromCatalog(bundled);
-}
-
-export async function writePublishedSongs(
-  songs: Song[],
-  root = process.cwd(),
-): Promise<Song[]> {
-  const published: Song[] = [];
-  for (const song of songs) {
-    published.push(await writePublishedSong(song, root));
-  }
-  return published;
 }

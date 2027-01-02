@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  firstSearchParam,
   publishedListHref,
   resolvedSongbookId,
 } from "@/lib/published/list-params";
@@ -20,12 +19,5 @@ describe("resolvedSongbookId", () => {
       "potluck",
     );
     expect(resolvedSongbookId("missing", ["potluck"])).toBe("");
-  });
-});
-
-describe("firstSearchParam", () => {
-  it("reads the first value", () => {
-    expect(firstSearchParam(["a", "b"])).toBe("a");
-    expect(firstSearchParam(undefined)).toBe("");
   });
 });

@@ -15,10 +15,6 @@ import type {
   PublishedSongList,
   PublishedSongView,
 } from "@/lib/published/types";
-export {
-  hasPublishableChanges,
-  songForPublish,
-} from "@/lib/published/song-publish";
 
 export async function readPublishedCatalog(): Promise<PublishedCatalog> {
   const catalog = await readCatalog();

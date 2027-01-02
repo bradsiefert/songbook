@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { FAMILY_CHARTS } from "@/lib/library/family-charts";
+import { BUNDLED_SONGS } from "@/content/songs";
 import { isChordLine, parseChord, tokenizeLine } from "@/lib/chords/parse";
-import { shortestSemitoneDelta, transposeKeyName } from "@/lib/chords/keys";
+import { transposeKeyName } from "@/lib/chords/keys";
 import {
   keySemitoneDelta,
   transposeChordLine,
@@ -143,14 +143,24 @@ describe("keys", () => {
     expect(transposeKeyName("G", 1, "auto")).toBe("Ab");
     expect(transposeKeyName("F", 1, "auto")).toBe("Gb");
     expect(transposeKeyName("Am", 2, "auto")).toBe("Bm");
-    expect(shortestSemitoneDelta("C", "A")).toBe(-3);
     expect(keySemitoneDelta("C", "D")).toBe(2);
   });
 });
 
+const FAMILY_CHART_IDS = [
+  "nine-to-five",
+  "another-day-of-sun",
+  "biscuits",
+  "if-we-were-vampires",
+  "someone-in-the-crowd",
+  "country-roads",
+];
+
 describe("family charts", () => {
   it("transposes chord symbols and leaves lyric lines in place", () => {
-    for (const chart of FAMILY_CHARTS) {
+    for (const chart of BUNDLED_SONGS.filter((song) =>
+      FAMILY_CHART_IDS.includes(song.id),
+    )) {
       for (const section of chart.sections) {
         for (const line of section.lines) {
           const transposed = transposeChordLine(line, 2, "sharp");

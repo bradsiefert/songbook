@@ -34,7 +34,6 @@ export type LibraryState = {
   collections: Collection[];
   songs: Song[];
   selectedSongId: string | null;
-  bundledFingerprints?: Record<string, string>;
 };
 
-export type AccidentalPreference = "auto" | "sharp" | "flat";
+export type { AccidentalPreference } from "@/lib/chords/keys";

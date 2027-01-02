@@ -221,9 +221,3 @@ export function parseHtmlChart(
 ): ChartParseResult {
   return parseChartText(extractHtmlChartText(html), options);
 }
-
-export function htmlLooksLikeChart(html: string): boolean {
-  return parseHtmlChart(html).draft.sections.some((section) =>
-    section.lines.some((line) => isChordLine(line)),
-  );
-}

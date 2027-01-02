@@ -3,7 +3,6 @@ import {
   draftsFromLibrary,
   emptyPrefs,
   prefsFromLibrary,
-  publishedSongsById,
 } from "@/lib/editor/compose";
 import { emptyDrafts, pruneDrafts } from "@/lib/editor/drafts-model";
 import { migrateLegacyLibrary, readLegacyLibrary } from "@/lib/editor/migrate";
@@ -18,7 +17,6 @@ type EditorStore = {
   drafts: Drafts;
   prefs: EditorPrefs;
   library: LibraryState;
-  publishedById: Record<string, Song>;
 };
 
 const emptyCatalog: Catalog = { collections: [], songs: [] };
@@ -32,7 +30,6 @@ let store: EditorStore = {
     drafts: emptyDrafts(),
     prefs: emptyPrefs(),
   }),
-  publishedById: {},
 };
 let loaded = false;
 let bootstrapped = false;
@@ -57,7 +54,6 @@ function snapshotFrom(
     drafts,
     prefs,
     library: composeLibrary({ catalog, drafts, prefs, previousSongs }),
-    publishedById: publishedSongsById(catalog),
   };
 }
 
@@ -172,10 +168,6 @@ export function getLibrarySnapshot(): LibraryState {
   return getEditorSnapshot().library;
 }
 
-export function getLibraryServerSnapshot(): LibraryState {
-  return store.library;
-}
-
 export function getEditorServerSnapshot(): EditorStore {
   return store;
 }
@@ -192,7 +184,6 @@ export function setLibraryState(
     drafts,
     prefs,
     library: nextLibrary,
-    publishedById: store.publishedById,
   };
   loaded = true;
   scheduleSave();

@@ -1,6 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { createSeedLibrary } from "@/lib/library/seed";
+import { BUNDLED_SONGS } from "@/content/songs";
+import { songFromCatalog } from "@/lib/editor/hydrate";
+import { SEED_COLLECTIONS } from "@/lib/library/seed";
 import { migrateLibrary } from "@/lib/library/storage";
+import type { LibraryState } from "@/lib/library/types";
+
+function catalogLibrary(): LibraryState {
+  const songs = BUNDLED_SONGS.map((song) => songFromCatalog(song));
+  return {
+    collections: SEED_COLLECTIONS.map((collection) => ({ ...collection })),
+    songs,
+    selectedSongId: songs[0]?.id ?? null,
+  };
+}
 
 describe("migrateLibrary", () => {
   it("turns a single collectionId into collectionIds", () => {
@@ -73,7 +85,7 @@ describe("migrateLibrary", () => {
   });
 
   it("keeps an already migrated library", () => {
-    const seed = createSeedLibrary();
+    const seed = catalogLibrary();
     const migrated = migrateLibrary(seed);
     expect(migrated?.songs.map((song) => song.id)).toEqual(
       seed.songs.map((song) => song.id),
@@ -83,17 +95,8 @@ describe("migrateLibrary", () => {
     ).toEqual(["family-singalong"]);
   });
 
-  it("keeps bundled fingerprints", () => {
-    const seed = createSeedLibrary();
-    const migrated = migrateLibrary({
-      ...seed,
-      bundledFingerprints: { "nine-to-five": "abc", skip: 1 },
-    });
-    expect(migrated?.bundledFingerprints).toEqual({ "nine-to-five": "abc" });
-  });
-
   it("does not restore a deleted Potluck Songbook", () => {
-    const seed = createSeedLibrary();
+    const seed = catalogLibrary();
     const migrated = migrateLibrary({
       ...seed,
       collections: seed.collections.filter(

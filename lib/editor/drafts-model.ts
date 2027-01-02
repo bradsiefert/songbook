@@ -122,25 +122,6 @@ export function pruneDrafts(drafts: Drafts, catalog: Catalog): Drafts {
   };
 }
 
-export function draftsHavePendingWork(
-  drafts: Drafts,
-  catalog: Catalog,
-): boolean {
-  if (drafts.deletedSongIds.length > 0) {
-    return true;
-  }
-  if (Object.keys(drafts.songs).length > 0) {
-    return true;
-  }
-  if (
-    drafts.collections &&
-    !collectionsMatch(drafts.collections, catalog.collections)
-  ) {
-    return true;
-  }
-  return false;
-}
-
 export function clearedPublishedDrafts(
   drafts: Drafts,
   publishedIds: readonly string[],

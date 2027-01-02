@@ -39,17 +39,6 @@ export function cloneSong(song: Song): Song {
   };
 }
 
-export function displayedSections(song: Song): ChartSection[] {
-  if (song.transposeOffset === 0) {
-    return cloneSections(song.originalSections);
-  }
-  const spelling = spellingForPreference("auto", song.key);
-  return song.originalSections.map((section) => ({
-    ...section,
-    lines: transposeLines(section.lines, song.transposeOffset, spelling),
-  }));
-}
-
 export function capoShapeKey(
   song: Song,
   preference: AccidentalPreference = "auto",

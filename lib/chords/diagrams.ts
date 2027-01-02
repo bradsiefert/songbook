@@ -1,11 +1,8 @@
 import { notePitchClass } from "@/lib/chords/keys";
 import {
-  isChordLine,
   isMajorMarkedQuality,
   isMinorQuality,
-  isSpecialChordToken,
   parseChord,
-  tokenizeChordLine,
 } from "@/lib/chords/parse";
 
 export type CagedForm = "C" | "A" | "G" | "E" | "D";
@@ -301,35 +298,4 @@ export function lookupGuitarVoicings(chord: string): GuitarVoicing[] {
   return [...byFrets.values()].sort(
     (left, right) => neckPosition(left) - neckPosition(right),
   );
-}
-
-export function lookupGuitarVoicing(chord: string): GuitarVoicing | null {
-  return lookupGuitarVoicings(chord)[0] ?? null;
-}
-
-export function collectUniqueChords(
-  sections: Array<{ lines: string[] }>,
-): string[] {
-  const seen = new Set<string>();
-  const chords: string[] = [];
-
-  for (const section of sections) {
-    for (const line of section.lines) {
-      if (!isChordLine(line)) {
-        continue;
-      }
-      for (const token of tokenizeChordLine(line)) {
-        if (isSpecialChordToken(token.chord) || !parseChord(token.chord)) {
-          continue;
-        }
-        if (seen.has(token.chord)) {
-          continue;
-        }
-        seen.add(token.chord);
-        chords.push(token.chord);
-      }
-    }
-  }
-
-  return chords;
 }

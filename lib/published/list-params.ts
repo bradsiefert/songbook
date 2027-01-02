@@ -1,10 +1,3 @@
-export function firstSearchParam(value: string | string[] | undefined): string {
-  if (Array.isArray(value)) {
-    return value[0] ?? "";
-  }
-  return value ?? "";
-}
-
 export function resolvedSongbookId(
   bookId: string,
   collectionIds: readonly string[],
