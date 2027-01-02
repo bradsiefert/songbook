@@ -25,27 +25,21 @@ function fretWindow(frets: number[]): number {
 export function ChordDiagram({
   chord,
   voicing,
-  formLabel,
 }: {
   chord: string;
   voicing?: GuitarVoicing | null;
-  formLabel?: string;
 }) {
   if (!voicing) {
     return (
       <figure className="chord-diagram">
         <figcaption className="chord-diagram-name">{chord}</figcaption>
-        {formLabel ? (
-          <p className="chord-diagram-form">{formLabel}</p>
-        ) : null}
       </figure>
     );
   }
 
   const baseFret = fretWindow(voicing.frets);
   const showNut = baseFret === 1;
-  const label =
-    formLabel ?? (voicing.form ? `${voicing.form} Form` : undefined);
+  const label = voicing.form ? `${voicing.form} Form` : undefined;
 
   return (
     <figure className="chord-diagram">

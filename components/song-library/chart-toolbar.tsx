@@ -54,15 +54,17 @@ import { CAPO_OPTIONS } from "@/lib/library/capo";
 import { clampCapo } from "@/lib/library/song-defaults";
 import type { Collection, Song } from "@/lib/library/types";
 
-function isAccidentalPreference(value: string): value is AccidentalPreference {
+export function isAccidentalPreference(
+  value: string,
+): value is AccidentalPreference {
   return value === "auto" || value === "sharp" || value === "flat";
 }
 
-function autoAccidentalLabel(key: string): string {
+export function autoAccidentalLabel(key: string): string {
   return spellingForPreference("auto", key) === "flat" ? "Auto b" : "Auto #";
 }
 
-function ZoomButton({
+export function ZoomButton({
   label,
   onClick,
   children,

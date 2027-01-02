@@ -12,14 +12,13 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChartDocument } from "@/components/song-library/chart-document";
+import {
+  ZoomButton,
+  autoAccidentalLabel,
+  isAccidentalPreference,
+} from "@/components/song-library/chart-toolbar";
 import { SongbookMark } from "@/components/song-library/songbook-mark";
 import { SongListenHeader } from "@/components/song-library/song-listen-links";
 import { ThemeSelector } from "@/components/song-library/theme-selector";
@@ -41,16 +40,10 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
 import { Toggle } from "@/components/ui/toggle";
-import {
-  Tooltip,
-  TooltipPopup,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import {
   KEY_OPTIONS,
   parseKey,
-  spellingForPreference,
   type AccidentalPreference,
 } from "@/lib/chords/keys";
 import { shouldIgnoreShortcut } from "@/lib/keyboard/guards";
@@ -67,14 +60,6 @@ import { clampCapo } from "@/lib/library/song-defaults";
 import type { Song } from "@/lib/library/types";
 import { hydratePublicSong } from "@/lib/published/public-song";
 import type { PublishedSongNeighbor } from "@/lib/published/types";
-
-function isAccidentalPreference(value: string): value is AccidentalPreference {
-  return value === "auto" || value === "sharp" || value === "flat";
-}
-
-function autoAccidentalLabel(key: string): string {
-  return spellingForPreference("auto", key) === "flat" ? "Auto b" : "Auto #";
-}
 
 function songHref(songId: string, key: string | null, publishedKey: string) {
   if (!key || key === publishedKey) {
@@ -95,34 +80,6 @@ function applyVisitorKey(
     return respellSong(publishedSong, preference);
   }
   return transposeToKey(publishedSong, requestedKey, preference);
-}
-
-function ZoomButton({
-  label,
-  onClick,
-  children,
-}: {
-  label: string;
-  onClick: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <Button
-            size="icon-sm"
-            variant="outline"
-            aria-label={label}
-            onClick={onClick}
-          />
-        }
-      >
-        {children}
-      </TooltipTrigger>
-      <TooltipPopup>{label}</TooltipPopup>
-    </Tooltip>
-  );
 }
 
 export function PublicSongPage({

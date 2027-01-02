@@ -69,7 +69,6 @@ export function PublicSongList({ catalog }: { catalog: PublishedSongList }) {
   const searchParams = useSearchParams();
   const searchId = useId();
   const searchRef = useRef<HTMLInputElement>(null);
-  const liveRef = useRef<HTMLParagraphElement>(null);
   const collectionIds = useMemo(
     () => catalog.collections.map((collection) => collection.id),
     [catalog.collections],
@@ -118,14 +117,6 @@ export function PublicSongList({ catalog }: { catalog: PublishedSongList }) {
     }
     return resultLabel;
   })();
-
-  useEffect(() => {
-    const live = liveRef.current;
-    if (!live) {
-      return;
-    }
-    live.textContent = liveLabel;
-  }, [liveLabel]);
 
   useEffect(() => {
     const syncFromLocation = () => {
@@ -279,7 +270,9 @@ export function PublicSongList({ catalog }: { catalog: PublishedSongList }) {
         ) : null}
 
         <main id="main-content" tabIndex={-1} className="public-songbook-main">
-          <p ref={liveRef} className="sr-only" aria-live="polite" />
+          <p className="sr-only" aria-live="polite">
+            {liveLabel}
+          </p>
 
           {catalog.songs.length === 0 ? (
             <Empty>
