@@ -245,20 +245,3 @@ export function transposeKeyName(
   const pcNormalized = ((nextPc % 12) + 12) % 12
   return AUTO_FLAT_PITCH_CLASSES.has(pcNormalized) ? flatName : sharpName
 }
-
-export function semitonesBetween(fromKey: string, toKey: string): number | null {
-  const from = keyPitchClass(fromKey)
-  const to = keyPitchClass(toKey)
-  if (from === null || to === null) {
-    return null
-  }
-  return ((to - from) % 12 + 12) % 12
-}
-
-export function shortestSemitoneDelta(fromKey: string, toKey: string): number | null {
-  const delta = semitonesBetween(fromKey, toKey)
-  if (delta === null) {
-    return null
-  }
-  return delta > 6 ? delta - 12 : delta
-}

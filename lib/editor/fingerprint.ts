@@ -28,13 +28,6 @@ export function chartFingerprint(song: BundledSong): string {
   });
 }
 
-export function chartsMatch(
-  left: BundledSong,
-  right: BundledSong | null | undefined,
-): boolean {
-  return Boolean(right) && chartFingerprint(left) === chartFingerprint(right!);
-}
-
 export function collectionsMatch(
   left: readonly { id: string; name: string }[],
   right: readonly { id: string; name: string }[],

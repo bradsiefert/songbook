@@ -174,9 +174,3 @@ export function composeLibrary(input: {
     selectedSongId,
   };
 }
-
-export function publishedSongsById(catalog: Catalog): Record<string, Song> {
-  return Object.fromEntries(
-    catalog.songs.map((song) => [song.id, songFromCatalog(song)]),
-  );
-}

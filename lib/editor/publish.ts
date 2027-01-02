@@ -11,18 +11,13 @@ import { readCatalog, writeCatalog } from "@/lib/published/files";
 import { publishSongsToSite } from "@/lib/published/site";
 import type { BundledSong } from "@/lib/import/types";
 
-function songsToPublish(
-  drafts: Drafts,
-  catalog: Catalog,
-  songId?: string,
-): BundledSong[] {
+function songsToPublish(drafts: Drafts, songId?: string): BundledSong[] {
   if (songId) {
     const draft = drafts.songs[songId];
     if (draft) {
       return [draft];
     }
-    const published = catalogSongsById(catalog)[songId];
-    return published ? [] : [];
+    return [];
   }
   return Object.values(drafts.songs);
 }
@@ -41,7 +36,7 @@ export async function publishEditorDrafts(options?: {
   ]);
   const drafts = pruneDrafts(storedDrafts, catalog);
   const songId = options?.songId;
-  const songs = songsToPublish(drafts, catalog, songId);
+  const songs = songsToPublish(drafts, songId);
   const collections =
     drafts.collections &&
     !collectionsMatch(drafts.collections, catalog.collections)

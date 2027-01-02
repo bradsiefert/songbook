@@ -45,10 +45,7 @@ export async function parseChartFile(
   let result: ChartParseResult;
   if (extension === "pdf" || looksLikePdf(data)) {
     result = await parsePdfChart(data, parseOptions);
-  } else if (
-    extension === "pages" ||
-    (looksLikeZip(data) && extension === "pages")
-  ) {
+  } else if (extension === "pages") {
     result = await parsePagesChart(data, parseOptions);
   } else if (extension === "html" || extension === "htm") {
     const html = new TextDecoder().decode(data);

@@ -1,9 +1,8 @@
 import { BUNDLED_SONGS } from "@/content/songs";
-import { SEED_SONGS } from "@/lib/library/seed";
 import type { Song } from "@/lib/library/types";
 
 const PROJECT_LISTEN_LINKS = new Map(
-  [...SEED_SONGS, ...BUNDLED_SONGS].map((song) => [
+  BUNDLED_SONGS.map((song) => [
     song.id,
     {
       youtubeUrl: song.youtubeUrl ?? "",

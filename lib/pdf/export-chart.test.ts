@@ -2,8 +2,9 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { PDFDict, PDFDocument, PDFName, PDFString } from "pdf-lib";
 import { describe, expect, it } from "vitest";
+import { BUNDLED_SONGS } from "@/content/songs";
 import { PAGE_HEIGHT, PAGE_WIDTH } from "@/lib/chart/layout";
-import { createSeedLibrary } from "@/lib/library/seed";
+import { songFromCatalog } from "@/lib/editor/hydrate";
 import { exportSongPdf } from "@/lib/pdf/export-chart";
 
 async function loadFonts() {
@@ -18,12 +19,12 @@ async function loadFonts() {
 
 describe("exportSongPdf", () => {
   it("writes a US Letter PDF with embedded fonts and a header URI link", async () => {
-    const library = createSeedLibrary();
-    const song = library.songs.find((item) => item.id === "current-template");
-    expect(song).toBeDefined();
-    if (!song) {
+    const bundled = BUNDLED_SONGS.find((item) => item.id === "silent-night");
+    expect(bundled).toBeDefined();
+    if (!bundled) {
       return;
     }
+    const song = songFromCatalog(bundled);
 
     const bytes = await exportSongPdf(song, await loadFonts());
     const pdf = await PDFDocument.load(bytes);
@@ -42,7 +43,7 @@ describe("exportSongPdf", () => {
     const uri = (action as PDFDict).lookup(PDFName.of("URI"));
     expect(uri).toBeInstanceOf(PDFString);
     expect((uri as PDFString).decodeText()).toBe(
-      "https://example.com/current-template",
+      "https://tabs.ultimate-guitar.com/tab/misc-christmas/silent-night-chords-1201071",
     );
 
     const fonts = page.node.Resources()?.lookup(PDFName.of("Font"));
@@ -61,12 +62,12 @@ describe("exportSongPdf", () => {
   });
 
   it("paginates a long chart onto letter pages", async () => {
-    const library = createSeedLibrary();
-    const song = library.songs.find((item) => item.id === "nine-to-five");
-    expect(song).toBeDefined();
-    if (!song) {
+    const bundled = BUNDLED_SONGS.find((item) => item.id === "nine-to-five");
+    expect(bundled).toBeDefined();
+    if (!bundled) {
       return;
     }
+    const song = songFromCatalog(bundled);
 
     const bytes = await exportSongPdf(song, await loadFonts());
     const pdf = await PDFDocument.load(bytes);

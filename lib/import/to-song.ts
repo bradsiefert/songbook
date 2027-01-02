@@ -1,7 +1,7 @@
 import { createId } from "@/lib/library/ids";
 import { SONG_DETAIL_DEFAULTS } from "@/lib/library/song-defaults";
 import type { ChartSection, Song } from "@/lib/library/types";
-import type { BundledSong, ChartDraft } from "@/lib/import/types";
+import type { ChartDraft } from "@/lib/import/types";
 
 function cloneSections(sections: ChartSection[]): ChartSection[] {
   return sections.map((section) => ({
@@ -45,10 +45,6 @@ export function songFromDraft(
     originalSections: cloneSections(sections),
     transposeOffset: 0,
   };
-}
-
-export function songFromBundled(song: BundledSong): Song {
-  return songFromDraft(song, song.collectionIds, song.id);
 }
 
 export function slugifySongTitle(title: string): string {

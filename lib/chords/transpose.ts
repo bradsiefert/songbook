@@ -9,16 +9,7 @@ import {
   keyPitchClass,
   notePitchClass,
   parseKey,
-  spellingForPreference,
-  transposeKeyName,
-  type AccidentalPreference,
 } from "@/lib/chords/keys";
-
-export type TransposeOptions = {
-  semitones: number;
-  preference?: AccidentalPreference;
-  targetKey?: string;
-};
 
 function spellNote(
   note: string,
@@ -100,39 +91,6 @@ export function transposeLines(
   return lines.map((line) =>
     isChordLine(line) ? transposeChordLine(line, semitones, spelling) : line,
   );
-}
-
-export function resolveSpelling(
-  currentKey: string,
-  semitones: number,
-  preference: AccidentalPreference,
-  targetKey?: string,
-): { nextKey: string; spelling: "sharp" | "flat" } {
-  const nextKey = targetKey
-    ? transposeKeyName(targetKey, 0, preference)
-    : transposeKeyName(currentKey, semitones, preference);
-  return {
-    nextKey,
-    spelling: spellingForPreference(preference, nextKey),
-  };
-}
-
-export function transposeChartLines(
-  lines: string[],
-  currentKey: string,
-  options: TransposeOptions,
-): { lines: string[]; key: string } {
-  const preference = options.preference ?? "auto";
-  const { nextKey, spelling } = resolveSpelling(
-    currentKey,
-    options.semitones,
-    preference,
-    options.targetKey,
-  );
-  return {
-    lines: transposeLines(lines, options.semitones, spelling),
-    key: nextKey,
-  };
 }
 
 export function keySemitoneDelta(
