@@ -1,10 +1,5 @@
 @import "tailwindcss";
-@import "./coss-default-preset.css";
 
-/* Palette swatches read every step, including ones no utility uses.
-   @theme inline points each --color-* ramp at --palette-*.
-   Tailwind drops --color-* overrides that sit outside @theme, so the
-   GDS / Tailwind switch writes --palette-* instead. */
 @theme static inline {
   --color-neutral-50: var(--palette-neutral-50);
   --color-neutral-100: var(--palette-neutral-100);
@@ -316,8 +311,7 @@
   --input-border: var(--input);
 }
 
-:root:not([data-ui-preset="coss-default"]),
-[data-ui-preset="custom"] {
+:root {
   --destructive-foreground: var(--color-red-700);
   --destructive-outline-border: var(--destructive);
   --destructive-outline-foreground: var(--destructive-foreground);
@@ -369,10 +363,8 @@
   --sidebar-ring: var(--color-indigo-500);
 }
 
-.dark:not([data-ui-preset="coss-default"]),
-.dark-page:not([data-ui-preset="coss-default"]),
-.dark [data-ui-preset="custom"],
-.dark-page [data-ui-preset="custom"] {
+.dark,
+.dark-page {
   --destructive-foreground: var(--color-red-500);
   --destructive-outline-border: oklch(
     from var(--color-red-400) l calc(c * 0.84) h
@@ -428,7 +420,6 @@
   --sidebar-ring: var(--color-indigo-400);
 }
 
-/* Tailwind ramp. GDS replaces these under html[data-palette="gds"]. */
 :root {
   --palette-neutral-50: oklch(98.5% 0 0);
   --palette-neutral-100: oklch(97% 0 0);
@@ -441,8 +432,6 @@
   --palette-neutral-800: oklch(26.9% 0 0);
   --palette-neutral-900: oklch(20.5% 0 0);
   --palette-neutral-950: oklch(14.5% 0 0);
-  --palette-neutral-lightest: #ffffff;
-  --palette-neutral-darkest: var(--palette-neutral-950);
   --palette-blue-50: oklch(97% 0.014 254.604);
   --palette-blue-100: oklch(93.2% 0.032 255.585);
   --palette-blue-200: oklch(88.2% 0.059 254.128);
@@ -553,160 +542,6 @@
   --palette-indigo-800: oklch(37.1% 0.09 276.203);
   --palette-indigo-900: oklch(30.8% 0.067 275.96);
   --palette-indigo-950: oklch(25% 0.047 277.189);
-}
-
-/* GDS remaps the ramps semantic tokens and utilities read.
-   Steps 50 and 100 share GDS 100. Step 950 uses GDS 1000.
-   blue → primary, red and rose → danger, emerald and teal → success,
-   amber → warning, orange and purple → highlight, cyan → info.
-   Hexes match lib/gds-palette.ts. White and black stay put.
-   Lightest and darkest sit outside the numbered ramp.
-   --palette-* stays outside the --color-* namespace so Tailwind keeps this rule. */
-html[data-palette="gds"] {
-  --neutral-darkest: #121212;
-  --palette-neutral-50: #f7f7f7;
-  --palette-neutral-100: #f7f7f7;
-  --palette-neutral-200: #edeeef;
-  --palette-neutral-300: #d5d7db;
-  --palette-neutral-400: #b7bcc3;
-  --palette-neutral-500: #818791;
-  --palette-neutral-600: #6b7280;
-  --palette-neutral-700: #4f5562;
-  --palette-neutral-800: #343944;
-  --palette-neutral-900: #242831;
-  --palette-neutral-950: #191b22;
-  --palette-neutral-lightest: #ffffff;
-  --palette-neutral-darkest: #121212;
-  --palette-blue-50: #f0f7ff;
-  --palette-blue-100: #f0f7ff;
-  --palette-blue-200: #d9eafe;
-  --palette-blue-300: #abcffd;
-  --palette-blue-400: #66a8fd;
-  --palette-blue-500: #3a89fd;
-  --palette-blue-600: #0c57cd;
-  --palette-blue-700: #063b99;
-  --palette-blue-800: #052b74;
-  --palette-blue-900: #041c4f;
-  --palette-blue-950: #03122f;
-  --palette-red-50: #feecec;
-  --palette-red-100: #feecec;
-  --palette-red-200: #fedcdc;
-  --palette-red-300: #feada9;
-  --palette-red-400: #fc817c;
-  --palette-red-500: #f4534f;
-  --palette-red-600: #d12828;
-  --palette-red-700: #ab1a1d;
-  --palette-red-800: #7e130e;
-  --palette-red-900: #5c0b09;
-  --palette-red-950: #3b0807;
-  --palette-emerald-50: #e2fdee;
-  --palette-emerald-100: #e2fdee;
-  --palette-emerald-200: #c0f6dc;
-  --palette-emerald-300: #71e0b0;
-  --palette-emerald-400: #29c68c;
-  --palette-emerald-500: #1aad74;
-  --palette-emerald-600: #088556;
-  --palette-emerald-700: #086945;
-  --palette-emerald-800: #0a4e35;
-  --palette-emerald-900: #063724;
-  --palette-emerald-950: #052618;
-  --palette-amber-50: #fff3e0;
-  --palette-amber-100: #fff3e0;
-  --palette-amber-200: #ffe4c2;
-  --palette-amber-300: #fec880;
-  --palette-amber-400: #fba94b;
-  --palette-amber-500: #f39129;
-  --palette-amber-600: #d26e16;
-  --palette-amber-700: #a2520c;
-  --palette-amber-800: #753c08;
-  --palette-amber-900: #553008;
-  --palette-amber-950: #3c2109;
-  --palette-orange-50: #fbfbb7;
-  --palette-orange-100: #fbfbb7;
-  --palette-orange-200: #f4f587;
-  --palette-orange-300: #efe752;
-  --palette-orange-400: #d6ce31;
-  --palette-orange-500: #beb71f;
-  --palette-orange-600: #a29f14;
-  --palette-orange-700: #807d0f;
-  --palette-orange-800: #65620a;
-  --palette-orange-900: #494606;
-  --palette-orange-950: #2f2c03;
-  --palette-teal-50: #e2fdee;
-  --palette-teal-100: #e2fdee;
-  --palette-teal-200: #c0f6dc;
-  --palette-teal-300: #71e0b0;
-  --palette-teal-400: #29c68c;
-  --palette-teal-500: #1aad74;
-  --palette-teal-600: #088556;
-  --palette-teal-700: #086945;
-  --palette-teal-800: #0a4e35;
-  --palette-teal-900: #063724;
-  --palette-teal-950: #052618;
-  --palette-cyan-50: #f0f7ff;
-  --palette-cyan-100: #f0f7ff;
-  --palette-cyan-200: #d9eafe;
-  --palette-cyan-300: #abcffd;
-  --palette-cyan-400: #66a8fd;
-  --palette-cyan-500: #3a89fd;
-  --palette-cyan-600: #0c57cd;
-  --palette-cyan-700: #063b99;
-  --palette-cyan-800: #052b74;
-  --palette-cyan-900: #041c4f;
-  --palette-cyan-950: #03122f;
-  --palette-purple-50: #fbfbb7;
-  --palette-purple-100: #fbfbb7;
-  --palette-purple-200: #f4f587;
-  --palette-purple-300: #efe752;
-  --palette-purple-400: #d6ce31;
-  --palette-purple-500: #beb71f;
-  --palette-purple-600: #a29f14;
-  --palette-purple-700: #807d0f;
-  --palette-purple-800: #65620a;
-  --palette-purple-900: #494606;
-  --palette-purple-950: #2f2c03;
-  --palette-rose-50: #feecec;
-  --palette-rose-100: #feecec;
-  --palette-rose-200: #fedcdc;
-  --palette-rose-300: #feada9;
-  --palette-rose-400: #fc817c;
-  --palette-rose-500: #f4534f;
-  --palette-rose-600: #d12828;
-  --palette-rose-700: #ab1a1d;
-  --palette-rose-800: #7e130e;
-  --palette-rose-900: #5c0b09;
-  --palette-rose-950: #3b0807;
-}
-
-/* Neutral tint previews. Same step lightness through 900, less blue.
-   1000 is darker than the current ramp, lifted twice on both tints.
-   50 and 100 share step 100. 950 is step 1000. */
-html[data-palette="gds"][data-neutral="half"] {
-  --palette-neutral-50: #f7f7f7;
-  --palette-neutral-100: #f7f7f7;
-  --palette-neutral-200: #eeeeee;
-  --palette-neutral-300: #d6d7d9;
-  --palette-neutral-400: #babcbf;
-  --palette-neutral-500: #84878c;
-  --palette-neutral-600: #6e7279;
-  --palette-neutral-700: #52555b;
-  --palette-neutral-800: #36393f;
-  --palette-neutral-900: #26282d;
-  --palette-neutral-950: #181a1d;
-}
-
-html[data-palette="gds"][data-neutral="light"] {
-  --palette-neutral-50: #f7f7f7;
-  --palette-neutral-100: #f7f7f7;
-  --palette-neutral-200: #eeeeee;
-  --palette-neutral-300: #d6d7d8;
-  --palette-neutral-400: #bbbbbd;
-  --palette-neutral-500: #858789;
-  --palette-neutral-600: #707275;
-  --palette-neutral-700: #535558;
-  --palette-neutral-800: #38393c;
-  --palette-neutral-900: #27282a;
-  --palette-neutral-950: #191a1c;
 }
 
 @layer base {

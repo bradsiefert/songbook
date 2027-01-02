@@ -9,7 +9,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 Compose screens from `@/components/ui`. Do not add another component library.
 
-Custom tokens live in `app/globals.css`. The COSS default preset is `app/coss-default-preset.css`.
+Custom tokens live in `app/globals.css`.
 
 ## UI copy
 
