@@ -9,8 +9,7 @@ export async function proxy(request: NextRequest) {
     pathname.startsWith("/editor/") ||
     pathname === "/api/import-url" ||
     pathname === "/api/editor/drafts" ||
-    pathname === "/api/published/publish" ||
-    pathname === "/api/published/site";
+    pathname === "/api/published/publish";
 
   if (!needsEditor) {
     return NextResponse.next();
@@ -33,6 +32,5 @@ export const config = {
     "/api/import-url",
     "/api/editor/drafts",
     "/api/published/publish",
-    "/api/published/site",
   ],
 };
