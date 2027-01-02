@@ -1,17 +1,14 @@
 import {
-  readCatalog,
   readPublishedCollections,
   readPublishedSongs,
 } from "@/lib/published/files";
 import { withProjectListenLinks } from "@/lib/published/listen-links";
 import {
   clonePublicSong,
-  publishedSongFromChart,
   publishedSongSummary,
 } from "@/lib/published/song-publish";
 import { orderedPublishedSongs } from "@/lib/published/order";
 import type {
-  PublishedCatalog,
   PublishedSongList,
   PublishedSongView,
 } from "@/lib/published/types";
@@ -19,16 +16,6 @@ export {
   hasPublishableChanges,
   songForPublish,
 } from "@/lib/published/song-publish";
-
-export async function readPublishedCatalog(): Promise<PublishedCatalog> {
-  const catalog = await readCatalog();
-  return {
-    collections: catalog.collections,
-    songs: catalog.songs.map((song) =>
-      withProjectListenLinks(publishedSongFromChart(song)),
-    ),
-  };
-}
 
 export async function readPublishedSongList(): Promise<PublishedSongList> {
   const [songs, collections] = await Promise.all([
